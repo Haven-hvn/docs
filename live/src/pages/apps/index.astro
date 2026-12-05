@@ -1,0 +1,772 @@
+---
+import Base from '../../layouts/Base.astro'
+import Masthead from '../../components/Masthead.astro'
+import Footer from '../../components/Footer.astro'
+import SectionHead from '../../components/SectionHead.astro'
+import Action from '../../components/Action.astro'
+import '../../styles/threshold.css'
+
+interface ViewerApp {
+  id: string
+  name: string
+  whatItDoes: string
+  summary: string
+  formats: string[]
+  highlights: string[]
+  launchHref: string
+  launchLabel: string
+  secondaryHref?: string
+  secondaryLabel?: string
+}
+
+const FEATURED_DESKTOP: ViewerApp = {
+  id: 'desktop',
+  name: 'Desktop',
+  whatItDoes: 'All-in-One Browser Workspace',
+  summary:
+    'Opens every shared file right in a browser tab. Browse community libraries like folders, open the same file in a music player, video player, imageboard, community feed, or rhythm game, and sign once every 30 days to unlock everything your wallet holds.',
+  formats: ['Audio (FLAC, MP3, WAV)', 'Video (MP4)', 'Imageboards', 'Feeds', 'Song Pack ZIPs'],
+  highlights: [
+    'Sign once per 30 days and every open window shares the unlocked session key in memory',
+    'File explorer treats community libraries like drives with an "Open With…" menu across viewers',
+    'Zero backend servers — reads public metadata from Arkiv Network and streams straight from Filecoin',
+  ],
+  launchHref: 'https://web3-desktop.pinme.dev/',
+  launchLabel: 'Open Desktop',
+  secondaryHref: 'https://github.com/Haven-hvn/web3-desktop',
+  secondaryLabel: 'Source',
+}
+
+const BROWSER_APPS: ViewerApp[] = [
+  {
+    id: 'music-player',
+    name: 'Music Player',
+    whatItDoes: 'Audio',
+    summary:
+      'Streams lossless albums, multi-track mixes, and staged audio drops in a browser tab without saving files to your hard drive.',
+    formats: ['FLAC', 'MP3', 'OGG', 'WAV'],
+    highlights: [
+      'Decrypts audio chunks in memory as they arrive from Filecoin',
+      'Automatic playlists grouped by community token or creator',
+      'Local tab cache keeps recent tracks ready for instant replay',
+    ],
+    launchHref: 'https://haven-tunes.pinme.dev/',
+    launchLabel: 'Open in Browser',
+    secondaryHref: 'https://github.com/Haven-hvn/web3-desktop',
+    secondaryLabel: 'Source',
+  },
+  {
+    id: 'video-player',
+    name: 'Video Player',
+    whatItDoes: 'Video',
+    summary:
+      'Streams full-length films, clips, and staged video drops directly in the browser with adaptive chunk decryption.',
+    formats: ['MP4', 'WebM', 'Staged Drops'],
+    highlights: [
+      'Plays encrypted video streams in the tab via Media Source Extensions',
+      'Unlocks an entire collection for 30 days with a single gasless signature',
+      'Local IndexedDB + service-worker caching for smooth playback',
+    ],
+    launchHref: 'https://haven.pinme.dev/',
+    launchLabel: 'Open in Browser',
+    secondaryHref: 'https://github.com/haven-hvn/haven-dapp',
+    secondaryLabel: 'Source',
+  },
+  {
+    id: 'imageboard',
+    name: 'Imageboard',
+    whatItDoes: 'Visual Grid',
+    summary:
+      'Displays shared images, audio, and video releases as a fast chronological imageboard grid.',
+    formats: ['Images', 'Video Threads', 'Audio Posts'],
+    highlights: [
+      'Chronological catalogue view over public and token-gated releases',
+      'Zero accounts or sign-ups — browse freely and unlock gated posts with your wallet',
+      'Reads the exact same on-chain records as the Community Feed and Desktop',
+    ],
+    launchHref: 'https://fairhaven.pinme.dev/',
+    launchLabel: 'Open in Browser',
+    secondaryHref: 'https://github.com/Haven-hvn/web3-desktop',
+    secondaryLabel: 'Source',
+  },
+  {
+    id: 'community-feed',
+    name: 'Community Feed',
+    whatItDoes: 'Ranked List',
+    summary:
+      'Renders the exact same shared files and threads as a ranked forum feed with community sidebars.',
+    formats: ['Ranked Threads', 'Media Previews', 'Collections'],
+    highlights: [
+      'Alternative ranked view over the exact same files shown in the Imageboard',
+      'Compact list layout built for scanning large community archives quickly',
+      'Switch views anytime without moving or re-uploading a single file',
+    ],
+    launchHref: 'https://redhaven.pinme.dev/',
+    launchLabel: 'Open in Browser',
+    secondaryHref: 'https://github.com/Haven-hvn/web3-desktop',
+    secondaryLabel: 'Source',
+  },
+  {
+    id: 'rhythm-game',
+    name: 'Rhythm Game',
+    whatItDoes: 'Interactive Game',
+    summary:
+      'Loads StepMania and DDR song-pack ZIPs straight from Filecoin into a playable rhythm game inside your browser tab.',
+    formats: ['.SM / .SSC Charts', 'Song Pack ZIPs', 'Keyboard & Dance Pad'],
+    highlights: [
+      'Unpacks chart archives directly in memory with zero manual file downloads',
+      'Play immediately with arrow keys or a USB dance pad',
+      'Supports both public song packs and token-gated community packs',
+    ],
+    launchHref: 'https://feetonfire.pinme.dev/',
+    launchLabel: 'Open in Browser',
+    secondaryHref: 'https://github.com/Haven-hvn/web3-desktop',
+    secondaryLabel: 'Source',
+  },
+]
+
+const ANDROID_APPS: ViewerApp[] = [
+  {
+    id: 'android-media-player',
+    name: 'Music & Video Player',
+    whatItDoes: 'Android Phones, Tablets & Laptops',
+    summary:
+      'Native Material 3 music and video player built for Android devices and large-screen Android laptops with full touch, trackpad, and keyboard support.',
+    formats: ['Offline Albums & Chapters', 'Video', 'Playlists'],
+    highlights: [
+      'Chapter-aware album playback, drag-and-drop playlists, and keyboard shortcuts',
+      'Strictly read-only with zero accounts or analytics — history stays on your device',
+      'Caches decrypted albums and videos locally for flights and offline listening',
+    ],
+    launchHref: 'https://github.com/haven-hvn/songbook/actions',
+    launchLabel: 'Get Android APK',
+    secondaryHref: 'https://github.com/haven-hvn/songbook',
+    secondaryLabel: 'Source',
+  },
+  {
+    id: 'android-file-viewer',
+    name: 'Offline File & Media Viewer',
+    whatItDoes: 'Android Phones',
+    summary:
+      'Compact offline-first Android viewer for audio, video, images, PDFs, and generic encrypted archives.',
+    formats: ['FLAC / MP3 / WAV', 'MP4 Video', 'PDFs & Images'],
+    highlights: [
+      'Connects any mobile wallet via WalletConnect v2 and plays back with AndroidX Media3',
+      'Local content-addressed cache with automatic storage quota management',
+      'Wipes local cache and Android Keystore keys automatically on wallet disconnect',
+    ],
+    launchHref: 'https://github.com/haven-hvn/haven-mobile',
+    launchLabel: 'View Android Repo',
+  },
+]
+---
+
+<Base
+  title="Apps"
+  description="Read-only apps that open files fetched by OpenFileBot, organized by Browser (Desktop, Music Player, Video Player, Imageboard, Community Feed, Rhythm Game) and Mobile (Android)."
+>
+  <Masthead slot="masthead" current="apps" />
+
+  <main id="main">
+    {/* ── Hero ────────────────────────────────────────────────────────────── */}
+    <section class="act act-opening" data-tone="void" aria-labelledby="apps-title">
+      <div class="act-body frame">
+        <SectionHead folio="Apps" running="Read-Only Viewers" annotation="Browser & Mobile (Android)" />
+
+        <h1 class="statement-colossus optical-hang" id="apps-title">
+          <span class="mask-line" data-reveal><span>Ask in chat.</span></span>
+          <span class="mask-line" data-reveal style="--delay: 90ms"><span>Open in any <em>viewer</em>.</span></span>
+        </h1>
+
+        <p class="lede" data-reveal style="--delay: 160ms">
+          OpenFileBot handles finding, encrypting, and storing files when you ask in chat. Once a file is stored, open it instantly in your browser with zero install, or cache it offline on Android. Every viewer below is read-only and named plainly for what it does.
+        </p>
+
+        <div class="apps-jump-bar" data-reveal style="--delay: 240ms">
+          <a class="apps-jump-pill" href="#browser-apps">
+            <span>Browser</span>
+            <span class="apps-jump-count">{BROWSER_APPS.length + 1}</span>
+          </a>
+          <a class="apps-jump-pill" href="#mobile-apps">
+            <span>Mobile (Android)</span>
+            <span class="apps-jump-count">{ANDROID_APPS.length}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* ── Category 1: Browser ─────────────────────────────────────────────── */}
+    <section class="act act-pad-tall" data-tone="stock" aria-labelledby="browser-apps">
+      <div class="act-body frame">
+        <SectionHead folio="1 · Browser" running="Open in a tab" annotation="Zero install · Instant playback" />
+
+        <h2 class="statement-headline optical-hang" id="browser-apps" data-reveal>
+          <span class="mask-line"><span>Browser</span></span>
+        </h2>
+
+        <p class="lede" data-reveal style="--delay: 90ms">
+          Nothing to download or install. Click any link below to open shared files directly in a browser tab — either inside the all-in-one Desktop workspace or in a dedicated single-purpose viewer.
+        </p>
+
+        {/* Featured Browser Desktop */}
+        <div class="apps-featured" data-reveal style="--delay: 140ms">
+          <div class="apps-featured-copy">
+            <div class="app-card-top">
+              <span class="label label-seal">{FEATURED_DESKTOP.whatItDoes}</span>
+              <span class="label app-mode">Browser · Zero install</span>
+            </div>
+            <h3 class="statement-headline apps-featured-title">{FEATURED_DESKTOP.name}</h3>
+            <p class="apps-summary">{FEATURED_DESKTOP.summary}</p>
+
+            <ul class="apps-highlights">
+              {FEATURED_DESKTOP.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+
+            <div class="apps-tags" aria-label="Supported formats">
+              {FEATURED_DESKTOP.formats.map((fmt) => (
+                <span class="apps-tag">{fmt}</span>
+              ))}
+            </div>
+
+            <div class="apps-actions">
+              <a
+                class="action action-sealed"
+                href={FEATURED_DESKTOP.launchHref}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <span>{FEATURED_DESKTOP.launchLabel}</span>
+                <span aria-hidden="true"> ↗</span>
+              </a>
+              {FEATURED_DESKTOP.secondaryHref && (
+                <a
+                  class="apps-source-link"
+                  href={FEATURED_DESKTOP.secondaryHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {FEATURED_DESKTOP.secondaryLabel} ↗
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="apps-desktop-preview" aria-hidden="true">
+            <div class="preview-window">
+              <div class="preview-bar">
+                <div class="preview-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <span class="preview-title">Desktop — Shared Files</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-sidebar">
+                  <div class="preview-item is-active">Files</div>
+                  <div class="preview-item">Music Player</div>
+                  <div class="preview-item">Video Player</div>
+                  <div class="preview-item">Imageboard</div>
+                  <div class="preview-item">Community Feed</div>
+                  <div class="preview-item">Rhythm Game</div>
+                </div>
+                <div class="preview-stage">
+                  <div class="preview-card">
+                    <span class="label label-seal">Unlocked in memory</span>
+                    <strong>synthwave-collection.flac</strong>
+                    <span>14 tracks · Streaming from Filecoin · Zero local disk</span>
+                  </div>
+                  <div class="preview-card preview-card-muted">
+                    <span class="label">Open With…</span>
+                    <span>Music Player · Imageboard · Community Feed · Rhythm Game</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Individual Browser Viewers */}
+        <ul class="apps-grid" data-reveal style="--delay: 200ms">
+          {BROWSER_APPS.map((app) => (
+            <li class="app-card" id={app.id}>
+              <div class="app-card-top">
+                <span class="label label-seal">{app.whatItDoes}</span>
+                <span class="label app-mode">Browser</span>
+              </div>
+
+              <h3 class="app-card-title">{app.name}</h3>
+              <p class="app-card-summary">{app.summary}</p>
+
+              <ul class="apps-highlights app-card-highlights">
+                {app.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+
+              <div class="apps-tags">
+                {app.formats.map((fmt) => (
+                  <span class="apps-tag">{fmt}</span>
+                ))}
+              </div>
+
+              <div class="app-card-footer">
+                <a
+                  class="app-launch-link"
+                  href={app.launchHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {app.launchLabel} <span aria-hidden="true">↗</span>
+                </a>
+                {app.secondaryHref && (
+                  <a
+                    class="apps-source-link"
+                    href={app.secondaryHref}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {app.secondaryLabel} ↗
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* ── Category 2: Mobile (Android) ────────────────────────────────── */}
+        <div class="apps-section-spacer" id="mobile-apps">
+          <SectionHead folio="2 · Mobile (Android)" running="Native offline playback" annotation="Phones, tablets & Android laptops" />
+
+          <h2 class="statement-headline optical-hang" data-reveal>
+            <span class="mask-line"><span>Mobile (Android)</span></span>
+          </h2>
+
+          <p class="lede" data-reveal style="--delay: 90ms">
+            When you want albums, videos, and documents cached on your device for offline listening without an internet connection, open the same library in a native Android app.
+          </p>
+
+          <ul class="apps-grid" data-reveal style="--delay: 160ms">
+            {ANDROID_APPS.map((app) => (
+              <li class="app-card" id={app.id}>
+                <div class="app-card-top">
+                  <span class="label label-seal">{app.whatItDoes}</span>
+                  <span class="label app-mode">Android · Offline-ready</span>
+                </div>
+
+                <h3 class="app-card-title">{app.name}</h3>
+                <p class="app-card-summary">{app.summary}</p>
+
+                <ul class="apps-highlights app-card-highlights">
+                  {app.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+
+                <div class="apps-tags">
+                  {app.formats.map((fmt) => (
+                    <span class="apps-tag">{fmt}</span>
+                  ))}
+                </div>
+
+                <div class="app-card-footer">
+                  <a
+                    class="app-launch-link"
+                    href={app.launchHref}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {app.launchLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                  {app.secondaryHref && (
+                    <a
+                      class="apps-source-link"
+                      href={app.secondaryHref}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {app.secondaryLabel} ↗
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* ── Why read-only apps work without a backend ───────────────────────── */}
+    <section class="act act-pad-tall" data-tone="void" aria-labelledby="apps-how-title">
+      <div class="act-body frame">
+        <SectionHead folio="3" running="Open format" annotation="Bring your own viewer" />
+
+        <h2 class="statement-headline optical-hang" id="apps-how-title">
+          <span class="mask-line" data-reveal><span>Files aren't trapped</span></span>
+          <span class="mask-line" data-reveal style="--delay: 90ms"><span>inside one app.</span></span>
+        </h2>
+
+        <p class="lede" data-reveal style="--delay: 140ms">
+          Because encrypted files live on Filecoin and metadata is public on Arkiv Network, browser and Android viewers need no API key, no account database, and no permission from us. Anyone can build a new viewer for the exact same library.
+        </p>
+
+        <div class="threshold-actions" data-reveal style="--delay: 220ms">
+          <Action href="/docs/codex/clients" variant="sealed" size="large">How viewers work</Action>
+          <Action href="/docs/threshold/read" variant="keyline" glyph="none">Check wallet access</Action>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .apps-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .apps-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--fg);
+    font-size: var(--text-small);
+    font-weight: 500;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .apps-jump-pill:hover {
+    border-color: var(--seal);
+    background: var(--seal-wash);
+  }
+
+  .apps-jump-count {
+    font-family: var(--font-ledger);
+    font-size: 0.75rem;
+    color: var(--seal-text);
+    background: rgba(124, 114, 255, 0.16);
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+  }
+
+  #browser-apps,
+  #mobile-apps {
+    scroll-margin-top: 6rem;
+  }
+
+  .apps-featured {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    margin-top: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .apps-featured-copy {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  .apps-featured-title {
+    margin-top: 0.1rem;
+  }
+
+  .apps-summary {
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--fg-2);
+    max-width: 60ch;
+  }
+
+  .apps-highlights {
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    margin: 0.25rem 0;
+  }
+
+  .apps-highlights li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--fg-2);
+  }
+
+  .apps-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--seal);
+  }
+
+  .apps-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+  }
+
+  .apps-tag {
+    font-family: var(--font-ledger);
+    font-size: 0.75rem;
+    color: var(--fg-3);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .apps-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .apps-source-link {
+    font-size: var(--text-fine);
+    color: var(--fg-3);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    transition: color 200ms ease;
+  }
+
+  .apps-source-link:hover {
+    color: var(--seal);
+  }
+
+  /* Coded Browser Desktop Preview */
+  .apps-desktop-preview {
+    background: var(--surface-sunk);
+    border-radius: 10px;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--line);
+  }
+
+  .preview-window {
+    background: #141416;
+    color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2a2a30;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+  }
+
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    background: #1d1d22;
+    border-bottom: 1px solid #2c2c34;
+  }
+
+  .preview-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .preview-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3f3f48;
+  }
+
+  .preview-dots span:nth-child(1) { background: #e03c31; }
+  .preview-dots span:nth-child(2) { background: #f6c342; }
+  .preview-dots span:nth-child(3) { background: #27c346; }
+
+  .preview-title {
+    font-family: var(--font-ledger);
+    font-size: 0.72rem;
+    color: #b4b4be;
+  }
+
+  .preview-body {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    min-height: 15.5rem;
+  }
+
+  .preview-sidebar {
+    padding: 0.75rem;
+    background: #18181c;
+    border-right: 1px solid #27272f;
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+  }
+
+  .preview-item {
+    font-size: 0.74rem;
+    padding: 0.38rem 0.55rem;
+    border-radius: 5px;
+    color: #9ca3af;
+  }
+
+  .preview-item.is-active {
+    background: rgba(98, 87, 255, 0.22);
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .preview-stage {
+    padding: 1rem;
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+  }
+
+  .preview-card {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border-radius: 7px;
+    background: #202027;
+    border: 1px solid #32323d;
+    font-size: 0.8rem;
+  }
+
+  .preview-card strong {
+    font-family: var(--font-ledger);
+    font-size: 0.82rem;
+    color: #ffffff;
+  }
+
+  .preview-card span:last-child {
+    font-size: 0.74rem;
+    color: #a1a1aa;
+  }
+
+  .preview-card-muted {
+    background: #19191f;
+    border-style: dashed;
+  }
+
+  /* Standalone App Cards Grid */
+  .apps-section-spacer {
+    margin-top: clamp(4.5rem, 7vw, 7rem);
+    padding-top: clamp(3rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .apps-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 0;
+  }
+
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.6rem 1.75rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color 200ms ease, transform 200ms ease;
+  }
+
+  .app-card:hover {
+    border-color: var(--seal-edge);
+  }
+
+  .app-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .app-mode {
+    color: var(--fg-4);
+  }
+
+  .app-card-title {
+    font-size: var(--text-title);
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    color: var(--fg);
+  }
+
+  .app-card-summary {
+    font-size: var(--text-small);
+    line-height: 1.6;
+    color: var(--fg-2);
+  }
+
+  .app-card-highlights {
+    margin-bottom: auto;
+  }
+
+  .app-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    margin-top: 0.4rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .app-launch-link {
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--seal-text);
+    transition: color 180ms ease;
+  }
+
+  .app-launch-link:hover {
+    color: var(--seal-deep);
+  }
+
+  @media (max-width: 980px) {
+    .apps-featured {
+      grid-template-columns: 1fr;
+    }
+
+    .apps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .preview-body {
+      grid-template-columns: 1fr;
+    }
+
+    .preview-sidebar {
+      border-right: none;
+      border-bottom: 1px solid #27272f;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

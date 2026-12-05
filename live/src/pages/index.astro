@@ -1,1388 +1,2615 @@
 ---
-import Base from '../layouts/Base.astro'
-import Masthead from '../components/Masthead.astro'
-import Footer from '../components/Footer.astro'
-import Action from '../components/Action.astro'
-import HeroAperture from '../components/react/HeroAperture.tsx'
-import LiveInstrument from '../components/react/LiveInstrument.tsx'
-import ledger from '../data/storage-ledger.json'
-import {
-  CLAIMS,
-  HAVEN,
-  HORIZON,
-  LAYERS,
-  MOVEMENTS,
-  NETWORKS,
-  SURFACES,
-  TOPOLOGY,
-} from '../lib/protocol.ts'
-import { bytesInline, integer } from '../lib/format.ts'
-
-const mainnet = ledger.mainnet
-const calibration = ledger.calibration
-
-const storage = {
-  totalBytes: mainnet?.totalBytes ?? '0',
-  liveDataSets: mainnet?.liveDataSets ?? 0,
-  activeProviders: mainnet?.activeProviders ?? null,
-  providerCount: mainnet?.providers.length ?? 0,
-  usdfcEscrowed: mainnet?.usdfc.escrowed ?? '0',
-  usdfcSupply: mainnet?.usdfc.supply ?? '0',
-  usdfcDecimals: mainnet?.usdfc.decimals ?? 18,
-  usdfcSymbol: mainnet?.usdfc.symbol ?? 'USDFC',
-  blockNumber: mainnet?.blockNumber ?? '0',
-  capturedAt: mainnet?.capturedAt ?? new Date().toISOString(),
-}
-
-const totalPinned = bytesInline(Number(mainnet?.totalBytes ?? 0) + Number(calibration?.totalBytes ?? 0))
-const totalSets = (mainnet?.liveDataSets ?? 0) + (calibration?.liveDataSets ?? 0)
+const base = import.meta.env.BASE_URL;
 ---
-
-<Base
-  title={HAVEN.name}
-  description="Haven is an archive network for communities. Encrypted media on public infrastructure, with the key derived from what you hold — no accounts, no servers, no platform."
->
-  <Masthead slot="masthead" current="record" />
-  <Footer slot="footer" />
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 00 — THE APERTURE
-      Void. One statement, one instrument, two ways in. Everything else on the
-      page exists to substantiate the sentence in this act.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act hero" data-tone="void" aria-labelledby="hero-statement">
-    <div class="stage hero-stage">
-      <HeroAperture client:load label="Four public networks enclosing a protected void" />
-    </div>
-
-    <div class="act-body frame hero-body">
-      <h1 class="statement-colossus hero-statement optical-hang" id="hero-statement">
-        <span class="mask-line" data-reveal style="--delay: 60ms"><span>Ownership is the</span></span>
-        <span class="mask-line" data-reveal style="--delay: 160ms"
-          ><span>only password.</span></span
-        >
-      </h1>
-
-      <div class="hero-columns">
-        <p class="lede hero-lede" data-reveal style="--delay: 300ms">
-          Haven keeps media encrypted on public infrastructure and derives the key to it from what a
-          reader already holds. There is no account to open, no server to trust, and no platform
-          standing between a community and its own archive.
-        </p>
-
-        <div class="hero-actions" data-reveal style="--delay: 400ms">
-          <Action href="/docs/atlas" variant="sealed" size="large">Open the index</Action>
-          <Action href="/docs/codex" variant="keyline" size="large" glyph="none">Read the docs</Action>
-        </div>
-      </div>
-    </div>
-
-    {/* Standing at the foot of the hero: the four networks, with the one that is
-        not operational stated plainly rather than omitted. */}
-    <div class="hero-foot frame" data-reveal style="--delay: 560ms">
-      <dl class="hero-networks">
-        {
-          NETWORKS.map((network) => (
-            <div class="hero-network" data-pending={network.id === 'arkiv' ? 'true' : undefined}>
-              <dt class="hero-network-head">
-                <span class:list={['net-dot', `net-${network.id}`]} aria-hidden="true" />
-                <span class="hero-network-name">{network.name}</span>
-              </dt>
-              <dd class="hero-network-role">{network.role}</dd>
-              <dd class="addr hero-network-id">{network.identifier}</dd>
-              {network.id === 'arkiv' && <dd class="label hero-network-state">Index pending</dd>}
-            </div>
-          ))
-        }
-      </dl>
-      <p class="label hero-scroll">
-        <span>Scroll</span>
-        <svg class="hero-scroll-rule" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none">
-          <path d="M1.5 4.25L6 8.75L10.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </p>
-    </div>
-  </section>
-
-  {/* Sections change field colour outright: nothing fades into anything. */}
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 01 — THE PREMISE
-      Stock. The argument, then five claims the rest of the document has to earn.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act act-pad-tall" data-tone="stock" aria-labelledby="premise-title">
-    <div class="act-body frame">
-      <div class="premise">
-        <h2 class="editorial-headline premise-title" id="premise-title">
-          <span class="mask-line" data-reveal><span>Every platform you have</span></span>
-          <span class="mask-line" data-reveal style="--delay: 90ms"
-            ><span>ever loved was a landlord.</span></span
-          >
-        </h2>
-
-        <div class="premise-argument">
-          <p class="prose-body" data-reveal style="--delay: 160ms">
-            It held your work on its hardware, under its terms, for as long as its business model
-            agreed with your existence. When the terms changed, the archive changed with them. Nothing
-            about that arrangement was malicious. It was structural.
-          </p>
-          <p class="prose-body" data-reveal style="--delay: 220ms">
-            Haven removes the structure rather than improving the landlord. Content is sealed before it
-            is published, its index is a public state trie, its key is derived by a network rather than
-            issued by a company, and the bill for keeping it is settled on-chain. What remains is a
-            rule set — and a rule set has no offices to close.
-          </p>
-          <aside class="marginalia" data-reveal style="--delay: 280ms">
-            <strong>{TOPOLOGY.services} services, {TOPOLOGY.privateDatastores} private datastores.</strong>{' '}
-            Verified by a graph build over the workspace. There is no shared backend for any surface to
-            depend on, which is why each one ships and fails alone.
-          </aside>
-        </div>
-      </div>
-
-      <ol class="claims">
-        {
-          CLAIMS.map((claim, index) => (
-            <li class="claim" data-reveal style={`--delay: ${index * 70}ms`}>
-              <h3 class="statement-title claim-label">{claim.label}</h3>
-              <p class="claim-body">{claim.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 02 — THE MECHANISM
-      Stock, dense. The layer table: what each network provides, and the single
-      thing Haven adds on top of it.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act act-pad" data-tone="stock" aria-labelledby="mechanism-title">
-    <div class="act-body frame">
-      <div class="mechanism-intro">
-        <h2 class="statement-display" id="mechanism-title" data-reveal>The layer above four chains.</h2>
-        <p class="prose-body" data-reveal style="--delay: 120ms">
-          Consensus, storage, settlement and threshold cryptography already exist, operated by networks
-          that predate Haven and will outlast it. Haven specifies only how those four capabilities
-          compose into one guarantee. The layers beneath see bytes, an <code>eth_call</code> and an
-          <code>ecrecover</code> — they have no idea Haven exists, which is precisely why they cannot be
-          leaned on to end it.
-        </p>
-      </div>
-
-      <div class="layers" data-reveal>
-        {
-          LAYERS.map((layer) => (
-            <article class="layer">
-              <header class="layer-head">
-                <h3 class="statement-title layer-title">{layer.title}</h3>
-                <ul class="layer-nets" aria-label="Networks at this layer">
-                  {layer.networks.map((id) => (
-                    <li class:list={['net-dot', `net-${id}`]} title={id} />
-                  ))}
-                </ul>
-              </header>
-              <div class="layer-body">
-                <div class="layer-cell">
-                  <span class="label">Provided by</span>
-                  <p class="layer-text">{layer.provider}</p>
-                </div>
-                <div class="layer-cell layer-cell-defines">
-                  <span class="label label-seal">Haven defines</span>
-                  <p class="layer-text">{layer.havenDefines}</p>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <table class="specimen networks-table" data-reveal>
-        <caption class="networks-caption">
-          The four networks, their responsibilities, and where to verify them
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Network</th>
-            <th scope="col">Role</th>
-            <th scope="col">Authoritative for</th>
-            <th scope="col">Identifier</th>
-            <th scope="col">Verify</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            NETWORKS.map((network) => (
-              <tr data-pending={network.id === 'arkiv' ? 'true' : undefined}>
-                <th scope="row" class="networks-name">
-                  <span class:list={['net-dot', `net-${network.id}`]} aria-hidden="true" />
-                  {network.name}
-                </th>
-                <td>{network.role}</td>
-                <td class="networks-owns">{network.owns}</td>
-                <td>
-                  <span class="label networks-id-label">{network.identifierLabel}</span>
-                  <span class="addr">{network.identifier}</span>
-                </td>
-                <td>
-                  <a class="link-rule networks-link" href={network.explorer} rel="noreferrer noopener" target="_blank">
-                    {network.id === 'arkiv' ? 'Node (503)' : 'Explorer'}
-                  </a>
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  {/* Sections change field colour outright: nothing fades into anything. */}
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-       ACT 03 — THE MOVEMENTS
-       Void, pinned. Four beats, scrubbed by scroll: Encrypt, Register, Unlock, Open.
-      The stage stays put while the argument advances through it.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act movements" data-tone="void" aria-labelledby="movements-title">
-    <div class="movements-stage">
-      <div class="act-body frame movements-inner">
-        <div class="movements-side">
-          <h2 class="statement-headline movements-title" id="movements-title">From disk to screen.</h2>
-
-          <ol class="movements-index" aria-label="The four movements">
-            {
-              MOVEMENTS.map((movement) => (
-                <li class="movements-index-item" data-index={movement.index - 1}>
-                  <span class="movements-index-title">{movement.title}</span>
-                  <span class="label movements-index-actor">{movement.actor}</span>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-
-        <div class="movements-beats">
-          {
-            MOVEMENTS.map((movement) => (
-              <article class="movement">
-                <h3 class="editorial-headline movement-claim">{movement.claim}</h3>
-                <p class="movement-detail">{movement.detail}</p>
-
-                <figure class="movement-evidence" data-ui>
-                  <pre class="code-plate"><code>{movement.code}</code></pre>
-                  <figcaption class="plate-caption">
-                    <span>
-                      Executed by {movement.actor} — {movement.primitive}. Nothing in this step requires a
-                      service Haven operates.
-                    </span>
-                  </figcaption>
-                </figure>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 04 — THE EVIDENCE
-      Void. Claims are cheap; this act measures. Every figure is read live in the
-      reader's browser, and the one network that is down says so.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act act-pad evidence-act" data-tone="void" aria-labelledby="evidence-title">
-    <div class="act-body frame">
-      <div class="evidence-head">
-        <h2 class="statement-display" id="evidence-title" data-reveal>Read the networks, live.</h2>
-        <p class="prose-body" data-reveal style="--delay: 120ms">
-          A page that animates invented activity is easy to build and worth nothing. Every figure below
-          is a real round-trip from your browser to a public endpoint, with no key and no proxy —
-          including the one that fails. Storage is aggregated from the Filecoin pin contracts on FEVM;
-          across both deployments that is <strong>{totalPinned}</strong> under proof in{' '}
-          {integer(totalSets)} live data sets.
-        </p>
-      </div>
-
-      <div class="evidence-panel panel-sunk" data-ui data-reveal style="--delay: 200ms">
-        <LiveInstrument client:visible storage={storage} />
-      </div>
-    </div>
-  </section>
-
-  {/* Sections change field colour outright: nothing fades into anything. */}
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 05 — THE SURFACES
-      Stock. Five independent clients, five languages, no shared code.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act act-pad" data-tone="stock" aria-labelledby="surfaces-title">
-    <div class="act-body frame">
-      <div class="surfaces-head">
-        <h2 class="statement-display" id="surfaces-title" data-reveal>
-          Five clients that have never met.
-        </h2>
-        <p class="prose-body" data-reveal style="--delay: 120ms">
-          Each surface is written in a different language, ships on its own schedule, and shares no
-          database, queue or library with the others. They agree because they obey the same rule set —
-          not because they import the same code. That is the difference between a protocol and a
-          monolith with several front ends.
-        </p>
-      </div>
-
-      <div class="surfaces" data-reveal>
-        {
-          SURFACES.map((surface) => (
-            <article class="surface">
-              <header class="surface-head">
-                <h3 class="surface-name">{surface.name}</h3>
-                <span class="label surface-language">{surface.language}</span>
-              </header>
-
-              <div class="surface-body">
-                <p class="surface-role">{surface.role}</p>
-
-                <dl class="surface-facts">
-                  <div>
-                    <dt class="label">Owns</dt>
-                    <dd>{surface.owns}</dd>
-                  </div>
-                  <div>
-                    <dt class="label">Does not own</dt>
-                    <dd class="surface-not">{surface.doesNotOwn}</dd>
-                  </div>
-                </dl>
-
-                <footer class="surface-foot">
-                  <code class="addr">{surface.artifact}</code>
-                  <ul class="surface-nets" aria-label="Networks this surface talks to">
-                    {surface.talksTo.map((id) => (
-                      <li class:list={['net-dot', `net-${id}`]} title={id} />
-                    ))}
-                  </ul>
-                </footer>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  {/* Sections change field colour outright: nothing fades into anything. */}
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-       ACT 06 — THE INDEX
-       Void. The invitation. Two axes, stated honestly, then the door.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act act-pad-tall atlas-invite" data-tone="void" aria-labelledby="atlas-title">
-    <div class="act-body frame">
-      <div class="atlas-invite-grid">
-        <div class="atlas-invite-copy">
-          <h2 class="editorial-display" id="atlas-title" data-reveal>Every community is a world.</h2>
-          <p class="lede" data-reveal style="--delay: 140ms">
-            The index draws the archive as a system of bodies in motion: real communities, real
-            balances, real storage under proof. Two measures, kept deliberately apart — how much a
-            world keeps, and what a world is worth.
-          </p>
-
-          <dl class="atlas-axes" data-reveal style="--delay: 220ms">
-            <div class="atlas-axis">
-              <dt class="label">Storage</dt>
-              <dd>
-                What a community has pinned under proof, summed over the addresses that paid for it —
-                leaf counts, live data sets, and the {storage.usdfcSymbol} escrowed to keep them, read
-                from the Filecoin pin contracts on FEVM. Not what a provider holds: providers supply
-                the capacity, they do not publish the archive.
-              </dd>
-            </div>
-            <div class="atlas-axis">
-              <dt class="label">Capitalisation</dt>
-              <dd>
-                What the key asset is worth. Supply comes from the contract; price comes from the
-                market, because price is not an on-chain fact.
-              </dd>
-            </div>
-            <div class="atlas-axis atlas-axis-pending">
-              <dt class="label">Attribution, pending</dt>
-              <dd>
-                Every byte above is a real on-chain sum. Which community each uploading address
-                publishes for is not on Filecoin at all — it is metadata, and metadata is Arkiv's job.
-                Until its index answers, that one hop is a documented placeholder and the edges that
-                depend on it are drawn unlit rather than guessed.
-              </dd>
-            </div>
-          </dl>
-
-          <div class="atlas-invite-action" data-reveal style="--delay: 300ms">
-            <Action href="/docs/atlas" variant="sealed" size="large">Open the index</Action>
-            <Action href="/docs/threshold" variant="keyline" glyph="none">Check an address</Action>
-          </div>
-        </div>
-
-        <figure class="atlas-invite-plate" data-reveal style="--delay: 200ms">
-          <div class="atlas-invite-visual" aria-hidden="true">
-            <div class="orbit orbit-1"></div>
-            <div class="orbit orbit-2"></div>
-            <div class="orbit orbit-3"></div>
-            <div class="orbit-core"></div>
-          </div>
-          <figcaption class="plate-caption">
-            <span>
-              The observatory inverts the document: in the index the network is the only light source.
-            </span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  {/* Sections change field colour outright: nothing fades into anything. */}
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 07 — THE HORIZON
-      Stock, editorial. The argument for the future, set in the serif.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act act-pad-tall" data-tone="stock" aria-labelledby="horizon-title">
-    <div class="act-body frame">
-      <blockquote class="manifesto" data-reveal>
-        <p class="manifesto-text" id="horizon-title">
-          The question is not whether a community can publish — it is whether, in thirty years, anyone
-          still can.
-        </p>
-      </blockquote>
-
-      <ol class="horizon">
-        {
-          HORIZON.map((phase, index) => (
-            <li class="phase" data-state={phase.state} data-reveal style={`--delay: ${index * 80}ms`}>
-              <div class="phase-body">
-                <header class="phase-head">
-                  <h3 class="statement-title phase-title">{phase.title}</h3>
-                  <span class="label phase-state">
-                    {phase.state === 'live'
-                      ? 'Standing'
-                      : phase.state === 'active'
-                        ? 'Underway'
-                        : phase.state === 'next'
-                          ? 'Next'
-                          : 'Horizon'}
-                  </span>
-                </header>
-                <p class="phase-text">{phase.body}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  {/* ═══════════════════════════════════════════════════════════════════════
-      ACT 08 — THE CLOSE
-      Void. One sentence, monumental, and the door.
-      ═══════════════════════════════════════════════════════════════════════ */}
-  <section class="act close" data-tone="void" aria-labelledby="close-title">
-    <div class="act-body frame close-body">
-      <h2 class="statement-monument close-title optical-hang" id="close-title">
-        <span class="mask-line" data-reveal><span>Nothing to</span></span>
-        <span class="mask-line" data-reveal style="--delay: 90ms"><span>shut down.</span></span>
-      </h2>
-      <div class="close-actions" data-reveal style="--delay: 220ms">
-        <Action href="/docs/threshold" variant="sealed" size="large">Check if you qualify</Action>
-        <Action href="/docs/atlas" variant="keyline" size="large" glyph="none">Open the index</Action>
-      </div>
-    </div>
-  </section>
-</Base>
-
-<style>
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 00 — HERO
-     ══════════════════════════════════════════════════════════════════════════ */
-  .hero {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    min-height: calc(100dvh - var(--chrome-h));
-    padding-top: clamp(3rem, 2rem + 5vw, 8rem);
-    overflow: clip;
-  }
-
-  .hero-stage {
-    /* The instrument is centred on the void, biased right so the type has the
-       left two-thirds of the sheet to itself. */
-    inset-inline-start: auto;
-    inset-inline-end: -8%;
-    width: min(78vw, 62rem);
-    aspect-ratio: 1;
-    top: 50%;
-    translate: 0 -55%;
-    opacity: 0.95;
-  }
-
-  .hero-body {
-    align-self: center;
-    display: grid;
-    gap: clamp(1.5rem, 1rem + 1.6vw, 2.75rem);
-    max-width: min(100%, 92rem);
-  }
-
-  /* `ch` here is relative to the colossus size, which is the intent: about
-     fourteen characters per line at any viewport. */
-  .hero-statement {
-    max-width: 14ch;
-  }
-
-  .hero-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 34rem) auto;
-    align-items: end;
-    gap: clamp(2rem, 1rem + 3vw, 5rem);
-  }
-
-  .hero-lede {
-    max-width: 46ch;
-  }
-
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  /* ── Standing foot: the four networks ─────────────────────────────────── */
-  .hero-foot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 2rem;
-    padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  }
-
-  .hero-networks {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin: 0;
-  }
-
-  .hero-network {
-    display: grid;
-    gap: 0.35rem;
-    padding-inline: clamp(0.75rem, 1.4vw, 1.75rem);
-  }
-
-  .hero-network:first-child {
-    padding-left: 0;
-  }
-
-  .hero-network-head {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
-
-  .hero-network-name {
-    font-size: var(--text-small);
-    font-weight: 500;
-    color: var(--fg);
-    letter-spacing: -0.014em;
-  }
-
-  .hero-network-role,
-  .hero-network-id,
-  .hero-network-state {
-    margin: 0;
-  }
-
-  .hero-network-role {
-    font-size: var(--text-fine);
-    color: var(--fg-3);
-  }
-
-  .hero-network-id {
-    font-size: 0.8125rem;
-    color: var(--fg-4);
-    overflow-wrap: anywhere;
-  }
-
-  .hero-network-state {
-    color: var(--seal-text);
-  }
-
-  /* The pending network is dimmed but never removed. */
-  .hero-network[data-pending] .hero-network-name {
-    color: var(--fg-3);
-  }
-
-  .hero-scroll {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    color: var(--fg-4);
-  }
-
-  .hero-scroll-rule {
-    color: var(--fg-2);
-    animation: scroll-hint 2.8s var(--ease-in-out-quint) infinite;
-  }
-
-  @keyframes scroll-hint {
-    0%,
-    100% {
-      transform: translateY(-2px);
-      opacity: 0.4;
-    }
-    50% {
-      transform: translateY(2px);
-      opacity: 1;
-    }
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 01 — PREMISE
-     ══════════════════════════════════════════════════════════════════════════ */
-  .premise {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(2rem, 1rem + 4vw, 7rem);
-    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
-  }
-
-  .premise-title {
-    max-width: 26ch;
-  }
-
-  .premise-argument {
-    display: grid;
-    gap: 1.5rem;
-    align-content: start;
-    padding-top: 0.5rem;
-  }
-
-  .claims {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: clamp(1.5rem, 1rem + 1vw, 2.5rem);
-    list-style: none;
-  }
-
-  .claim {
-    display: grid;
-    gap: 0.65rem;
-    align-content: start;
-    min-height: 12rem;
-  }
-
-  .claim-figure {
-    color: var(--fg-4);
-  }
-
-  .claim-label {
-    max-width: 22ch;
-  }
-
-  .claim-body {
-    font-size: var(--text-small);
-    line-height: 1.55;
-    color: var(--fg-3);
-    text-wrap: pretty;
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 02 — MECHANISM
-     ══════════════════════════════════════════════════════════════════════════ */
-  .mechanism-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 1rem + 4vw, 6rem);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
-    align-items: start;
-  }
-
-  .mechanism-intro h2 {
-    max-width: 28ch;
-  }
-
-  .layers {
-    display: grid;
-    gap: 0;
-    margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
-  }
-
-  .layer {
-    display: grid;
-    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
-    gap: clamp(1.5rem, 1rem + 2vw, 4rem);
-    padding-block: clamp(1.5rem, 1rem + 1.4vw, 2.5rem);
-    transition: background-color 400ms var(--ease-out-expo);
-  }
-
-  .layer:hover {
-    background-color: color-mix(in oklab, var(--seal) 2.5%, transparent);
-  }
-
-  .layer-tier {
-    font-size: var(--text-small);
-    color: var(--seal-text);
-  }
-
-  .layer-head {
-    display: grid;
-    gap: 0.6rem;
-    align-content: start;
-  }
-
-  .layer-title {
-    max-width: 18ch;
-  }
-
-  .layer-nets {
-    display: flex;
-    gap: 0.4rem;
-    list-style: none;
-  }
-
-  .layer-body {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: clamp(1.25rem, 1rem + 1.5vw, 3rem);
-  }
-
-  .layer-cell {
-    display: grid;
-    gap: 0.5rem;
-    align-content: start;
-  }
-
-  .layer-text {
-    font-size: var(--text-small);
-    line-height: 1.6;
-    color: var(--fg-2);
-    text-wrap: pretty;
-  }
-
-  .layer-cell-defines .layer-text {
-    color: var(--fg);
-  }
-
-  .networks-caption {
-    text-align: left;
-    color: var(--fg-4);
-    padding-bottom: 0.875rem;
-    font-size: var(--text-fine);
-    line-height: 1.4;
-  }
-
-  .networks-name {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    white-space: nowrap;
-    font-weight: 500;
-    color: var(--fg);
-  }
-
-  .networks-owns {
-    max-width: 24ch;
-  }
-
-  .networks-id-label {
-    display: block;
-    color: var(--fg-4);
-    margin-bottom: 0.2rem;
-  }
-
-  .networks-link {
-    font-size: var(--text-fine);
-    white-space: nowrap;
-  }
-
-  .networks-table tbody tr[data-pending] th,
-  .networks-table tbody tr[data-pending] td {
-    color: var(--fg-3);
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 03 — MOVEMENTS (flowing)
-     The four beats run in sequence down the page. Nothing pins, nothing hides:
-     every beat stays readable from the moment it enters the viewport.
-     ══════════════════════════════════════════════════════════════════════════ */
-  .movements-stage {
-    position: static;
-    height: auto;
-    padding-block: 4rem;
-    align-items: center;
-  }
-
-  .movements-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-    gap: clamp(2rem, 1rem + 4vw, 6rem);
-    width: 100%;
-    align-items: center;
-  }
-
-  .movements-side {
-    display: grid;
-    gap: 2rem;
-    align-content: center;
-  }
-
-  .movements-title {
-    max-width: 26ch;
-  }
-
-  .movements-index {
-    display: grid;
-    gap: 0;
-    list-style: none;
-  }
-
-  .movements-index-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 1rem;
-    padding-block: 0.85rem;
-    transition:
-      opacity 500ms var(--ease-out-expo),
-      padding-left 500ms var(--ease-out-expo);
-  }
-
-  .movements-index-item:hover {
-    padding-left: 0.5rem;
-  }
-
-  .movements-index-title {
-    font-size: var(--text-subtitle);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-  }
-
-  .movements-index-actor {
-    color: var(--fg-4);
-  }
-
-  .movements-beats {
-    display: grid;
-    gap: clamp(3rem, 2rem + 3vw, 5rem);
-    min-width: 0;
-  }
-
-  .movement {
-    grid-area: auto;
-    display: grid;
-    gap: 1.25rem;
-    align-content: start;
-    min-width: 0;
-  }
-
-  .movement-claim {
-    max-width: 26ch;
-  }
-
-  .movement-detail {
-    font-size: var(--text-body);
-    line-height: 1.65;
-    color: var(--fg-2);
-    max-width: 54ch;
-    text-wrap: pretty;
-  }
-
-  .movement-evidence {
-    margin-top: 0.5rem;
-    min-width: 0;
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 04 — EVIDENCE
-     ══════════════════════════════════════════════════════════════════════════ */
-  .evidence-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 1rem + 4vw, 6rem);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
-    align-items: start;
-  }
-
-  .evidence-head h2 {
-    max-width: 26ch;
-  }
-
-  .evidence-head strong {
-    color: var(--fg);
-    font-weight: 500;
-  }
-
-  .evidence-panel {
-    padding: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 05 — SURFACES
-     ══════════════════════════════════════════════════════════════════════════ */
-  .surfaces-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 1rem + 4vw, 6rem);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
-    align-items: start;
-  }
-
-  .surfaces-head h2 {
-    max-width: 16ch;
-  }
-
-  /* A reading list, not a card grid: each client is one row, name on the left,
-     what it owns on the right. */
-  .surfaces {
-    margin-bottom: calc(clamp(2.5rem, 2rem + 3vw, 4.5rem) * -0.35);
-    display: grid;
-    gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-  }
-
-  .surface {
-    display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    gap: clamp(1.5rem, 1rem + 2vw, 4rem);
-    align-items: start;
-  }
-
-  .surface-head {
-    display: grid;
-    gap: 0.45rem;
-    align-content: start;
-  }
-
-  .surface-name {
-    font-family: var(--font-institution);
-    font-size: var(--text-title);
-    font-weight: 500;
-    letter-spacing: -0.021em;
-    color: var(--fg);
-  }
-
-  .surface-language {
-    color: var(--seal-text);
-  }
-
-  .surface-body {
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-  }
-
-  .surface-role {
-    font-size: var(--text-body);
-    font-weight: 500;
-    color: var(--fg);
-    letter-spacing: -0.014em;
-  }
-
-  .surface-facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 1rem;
-    margin: 0;
-  }
-
-  .surface-facts dd {
-    margin: 0;
-    font-size: var(--text-small);
-    line-height: 1.55;
-    color: var(--fg-2);
-    padding-top: 0.25rem;
-    text-wrap: pretty;
-  }
-
-  .surface-not {
-    color: var(--fg-4);
-  }
-
-  .surface-foot {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .surface-foot .addr {
-    font-size: 0.8125rem;
-    color: var(--fg-4);
-  }
-
-  .surface-nets {
-    display: flex;
-    gap: 0.4rem;
-    list-style: none;
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 06 — ATLAS INVITATION
-     ══════════════════════════════════════════════════════════════════════════ */
-  .atlas-invite-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-    gap: clamp(2rem, 1rem + 4vw, 6rem);
-    padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
-    align-items: center;
-  }
-
-  .atlas-invite-copy {
-    display: grid;
-    gap: 1.75rem;
-  }
-
-  .atlas-invite-copy h2 {
-    max-width: 24ch;
-  }
-
-  .atlas-axes {
-    display: grid;
-    gap: 0;
-    margin: 0;
-  }
-
-  .atlas-axis {
-    display: grid;
-    gap: 0.4rem;
-    padding-block: 1.25rem;
-  }
-
-  .atlas-axis dd {
-    margin: 0;
-    font-size: var(--text-small);
-    line-height: 1.55;
-    color: var(--fg-2);
-    max-width: 52ch;
-    text-wrap: pretty;
-  }
-
-  .atlas-axis-pending dd {
-    color: var(--fg-3);
-  }
-
-  .atlas-invite-action {
-    padding-top: 0.5rem;
-  }
-
-  /* A quiet orrery: three rings and a core. Enough to promise the index without
-     shipping the renderer to the landing page. Flat marks, no glow: the rings
-     are drawn, not lit. */
-  .atlas-invite-plate {
-    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
-    background-color: color-mix(in oklab, var(--surface-sunk) 60%, transparent);
-  }
-
-  .atlas-invite-visual {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    display: grid;
-    place-items: center;
-  }
-
-  .orbit {
-    position: absolute;
-    border: 2px solid var(--line-strong);
-    border-radius: 50%;
-    animation: orbit-spin linear infinite;
-  }
-
-  .orbit::after {
-    content: '';
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    top: -5px;
-    left: 50%;
-  }
-
-  .orbit-1 {
-    width: 34%;
-    aspect-ratio: 1;
-    animation-duration: 18s;
-  }
-  .orbit-1::after {
-    background-color: var(--color-icp);
-  }
-
-  .orbit-2 {
-    width: 60%;
-    aspect-ratio: 1;
-    animation-duration: 31s;
-    animation-direction: reverse;
-  }
-  .orbit-2::after {
-    background-color: var(--color-evm);
-  }
-
-  .orbit-3 {
-    width: 86%;
-    aspect-ratio: 1;
-    animation-duration: 47s;
-  }
-  .orbit-3::after {
-    background-color: var(--color-filecoin);
-  }
-
-  .orbit-core {
-    width: 12%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background-color: var(--seal);
-  }
-
-  @keyframes orbit-spin {
-    to {
-      rotate: 360deg;
-    }
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 07 — HORIZON
-     ══════════════════════════════════════════════════════════════════════════ */
-  .manifesto {
-    padding-block: clamp(3rem, 2rem + 4vw, 7rem);
-  }
-
-  /* A statement, not a headline: set at statement size, three lines, in the
-     editorial face. */
-  .manifesto-text {
-    font-family: var(--font-editorial);
-    font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
-    font-weight: 400;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--fg);
-    max-width: 32ch;
-    text-wrap: balance;
-  }
-
-  .horizon {
-    display: grid;
-    gap: 0;
-    list-style: none;
-  }
-
-  .phase {
-    padding-block: clamp(1.75rem, 1.25rem + 1.6vw, 2.75rem);
-  }
-
-  .phase-body {
-    display: grid;
-    gap: 0.6rem;
-    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
-    align-items: baseline;
-    column-gap: clamp(1.5rem, 1rem + 2vw, 4rem);
-  }
-
-  .phase-head {
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .phase-title {
-    max-width: 18ch;
-  }
-
-  .phase-state {
-    color: var(--fg-4);
-  }
-
-  .phase[data-state='live'] .phase-state,
-  .phase[data-state='active'] .phase-state {
-    color: var(--seal-text);
-  }
-
-  .phase-text {
-    font-size: var(--text-small);
-    line-height: 1.65;
-    color: var(--fg-2);
-    max-width: 56ch;
-    text-wrap: pretty;
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACT 08 — CLOSE
-     ══════════════════════════════════════════════════════════════════════════ */
-  .close {
-    min-height: 82vh;
-    display: grid;
-    align-items: center;
-    padding-block: clamp(5rem, 3rem + 8vw, 11rem);
-  }
-
-  .close-body {
-    display: grid;
-    gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-    justify-items: start;
-  }
-
-  .close-eyebrow {
-    color: var(--fg-3);
-  }
-
-  .close-title {
-    max-width: 11ch;
-  }
-
-  .close-actions {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     EVIDENCE BLOCKS (shared)
-     ══════════════════════════════════════════════════════════════════════════ */
-  /* Named `code-plate`, not `evidence`: the section is also called evidence, and
-     a single shared class name silently applied this plate's background, mono
-     font and `white-space: pre` to the whole act. */
-  .code-plate {
-    font-family: var(--font-ledger);
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    color: #eae6dd;
-    background-color: #22242c;
-    border: 1px solid #22242c;
-    border-left: 2px solid var(--seal);
-    padding: 1.15rem 1.35rem;
-    overflow-x: auto;
-    max-width: 100%;
-    tab-size: 2;
-    white-space: pre;
-  }
-
-  code {
-    font-family: var(--font-ledger);
-    font-size: 0.92em;
-    letter-spacing: -0.01em;
-  }
-
-  /* ══════════════════════════════════════════════════════════════════════════
-     RESPONSIVE
-     Desktop-first: these are graceful reductions, not a separate design.
-     ══════════════════════════════════════════════════════════════════════════ */
-  @media (max-width: 1280px) {
-    .hero-stage {
-      opacity: 0.5;
-      inset-inline-end: -22%;
-    }
-    .movements-inner {
-      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    }
-  }
-
-  @media (max-width: 1080px) {
-    .hero-columns,
-    .premise,
-    .mechanism-intro,
-    .evidence-head,
-    .surfaces-head,
-    .atlas-invite-grid,
-    .layer,
-    .phase-body {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .hero-networks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-    .hero-network:nth-child(3) {
-      padding-left: 0;
-    }
-    .hero-scroll {
-      display: none;
-    }
-    .movements {
-      height: auto;
-    }
-    .movements-stage {
-      position: static;
-      height: auto;
-      padding-block: 4rem;
-    }
-    .movements-inner {
-      grid-template-columns: minmax(0, 1fr);
-      /* Stacked: the index must not read as a kicker sitting on the first beat. */
-      gap: 4rem;
-    }
-    .movements-beats {
-      display: grid;
-      gap: 4rem;
-      min-height: 0;
-    }
-    .movement {
-      grid-area: auto;
-      opacity: 1;
-      translate: none;
-      filter: none;
-      pointer-events: auto;
-    }
-    .claim {
-      padding-left: 0;
-      padding-bottom: 1.5rem;
-      min-height: 0;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .hero-networks {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .hero-network {
-      padding-inline: 0;
-    }
-    .hero-foot {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .surface {
-      grid-template-columns: minmax(0, 1fr);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenFileBot — Autonomous Media &amp; File Agent</title>
+  <link rel="icon" href={`${base}mark.svg`} type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Libre+Baskerville:wght@400;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <style is:global>
+    :root {
+      --bg-hero: #141414;
+      --bg-principles: #111214;
+      --bg-body: #fafafa;
+      --bg-panel: #eae8eb;
+      --bg-closing: #111213;
+      --bg-newsletter: #080a0b;
+      --bg-legal: #000000;
+
+      --ink-dark: #151515;
+      --ink-white: #ffffff;
+      --ink-btn-light: #111111;
+      --ink-muted: #686868;
+      --ink-faq: #666666;
+      --ink-note: #999999;
+      --ink-note-dark: #888888;
+      --ink-legal: #444444;
+
+      --line-light: #dddddd;
+      --line-dark: #222222;
+      --line-dark-2: #333333;
+      --line-step: #eeeeee;
+
+      --accent-indigo: #6257ff;
+      --accent-nav: #6557df;
+      --accent-step: #6755fa;
+      --accent-send: #6256ff;
+      --accent-tile: #7061e9;
+
+      --chat-bubble: #f7f7f7;
+      --chat-input: #f1f1f1;
+      --chat-input-border: #eeeeee;
+      --chat-avatar: #e6e6e6;
+      --chat-chip-border: #d8d8d8;
+      --chat-thumb: #e2e4e6;
+
+      --wf-bubble: #f4f4f4;
+      --wf-composer: #f5f5f5;
+      --wf-composer-border: #e4e4e4;
+      --wf-glyph: #c9c9c9;
+
+      --agent-bg: #f8f8f8;
+      --agent-rule: #e5e5e5;
+      --agent-dot: #e8e8e8;
+      --agent-ink: #333333;
+
+      --browser-bg: #f7f6f7;
+      --browser-frame: #e5e3e6;
+      --browser-toolbar: #e0dee1;
+      --browser-tab: #e2dfe3;
+      --browser-addr: #f2f0f2;
+      --browser-ink: #1a1a1a;
+      --browser-back: #2f6fed;
+      --browser-file: #76b900;
+      --browser-dl: #168fd6;
+
+      --orbit-arc: #777777;
+      --orbit-ring: #e8e8e8;
+      --orbit-glyph: #8a8a8a;
+
+      --roadmap-track: #e9e9e9;
+      --roadmap-fill: #141414;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+      --font-serif: 'Libre Baskerville', Georgia, serif;
     }
 
-    /* The specimen table becomes a list: each network a titled entry. The
-       column headers were the only thing requiring a wide grid. */
-    .networks-table {
-      display: block;
-    }
-    .networks-table caption {
-      text-align: left;
-      padding-bottom: 1.25rem;
-    }
-    .networks-table thead {
-      display: none;
-    }
-    .networks-table tbody {
-      display: grid;
-      gap: 1.5rem;
-    }
-    .networks-table tr {
-      display: grid;
-      gap: 0.4rem;
-      padding-bottom: 1.5rem;
-    }
-    .networks-table th,
-    .networks-table td {
-      display: block;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
       padding: 0;
-      border-bottom: none;
     }
-    .networks-name {
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-legal);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      background: var(--bg-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Interactive link underline */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+    .link-underline:hover::after,
+    .link-underline:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      padding: 13px 22px;
+      border-radius: 8px;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease, opacity 150ms ease;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-white {
+      background: #ffffff;
+      color: var(--ink-btn-light);
+    }
+    .btn-white:hover {
+      background: #f0f0f0;
+    }
+    .btn-dark {
+      background: #151515;
+      color: #ffffff;
+    }
+    .btn-dark:hover {
+      background: #292929;
+    }
+    .btn-dark-bordered {
+      background: #151515;
+      color: #ffffff;
+      border: 1px solid #333333;
+    }
+    .btn-dark-bordered:hover {
+      background: #242424;
+      border-color: #4a4a4a;
+    }
+    .btn-nav {
+      background: var(--accent-nav);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .btn-nav:hover {
+      background: #7568e8;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      position: relative;
+      min-height: 1000px;
+      background: var(--bg-hero);
+      padding-top: 26px;
+      padding-bottom: 120px;
+      overflow: hidden;
+      color: var(--ink-white);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      pointer-events: none;
+      transform: scale(1.04);
+      animation: heroBgSettle 1400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes heroBgSettle {
+      to { transform: scale(1); }
+    }
+
+    /* Navigation Pill */
+    .nav-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: navEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+
+    @keyframes navEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-pill {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: var(--text-body);
+      justify-content: space-between;
+      gap: 48px;
+      background: rgba(17, 18, 19, 0.73);
+      border: 1px solid var(--line-dark);
+      border-radius: 50px;
+      padding: 14px 30px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
-    .networks-owns {
-      color: var(--fg-3);
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: #ffffff;
     }
-    .networks-link {
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a:not(.btn-nav) {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: #ffffff;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      margin-top: 136px;
+      padding: 0 24px;
+    }
+
+    .hero-headline {
+      font-size: 82px;
+      line-height: 87px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: #ffffff;
+    }
+
+    .headline-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .headline-line > span {
       display: inline-block;
-      padding-top: 0.25rem;
+      transform: translateY(110%);
+      animation: lineReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-  }
-</style>
+
+    .headline-line:nth-child(1) > span {
+      animation-delay: 200ms;
+    }
+
+    .headline-line:nth-child(2) > span {
+      animation-delay: 320ms;
+    }
+
+    @keyframes lineReveal {
+      to { transform: translateY(0); }
+    }
+
+    .accent-word {
+      color: var(--accent-indigo);
+    }
+
+    .hero-lead-group {
+      opacity: 0;
+      animation: simpleFade 400ms ease 600ms forwards;
+    }
+
+    @keyframes simpleFade {
+      to { opacity: 1; }
+    }
+
+    .hero-lead {
+      max-width: 590px;
+      margin: 34px auto 0;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 400;
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    /* Hero Chat Card */
+    .hero-chat {
+      position: absolute;
+      right: 10%;
+      bottom: 150px;
+      z-index: 8;
+      width: 392px;
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 20px 22px;
+      color: var(--ink-dark);
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(24px);
+      animation: chatCardEnter 600ms cubic-bezier(0.16, 1, 0.3, 1) 800ms forwards;
+    }
+
+    @keyframes chatCardEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--chat-avatar);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .chat-name {
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .agent-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1;
+      color: var(--ink-note-dark);
+      background: #eeeeee;
+      padding: 3px 5px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      margin-top: 24px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .hero-bubble {
+      background: var(--chat-bubble);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-dark);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: msgPop 350ms ease 1000ms forwards;
+    }
+
+    .hero-file-chip {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      border: 1px solid var(--chat-chip-border);
+      border-radius: 5px;
+      padding: 6px 10px;
+      background: #ffffff;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-dark);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: msgPop 350ms ease 1300ms forwards;
+    }
+
+    .hero-file-chip.live-msg,
+    .hero-bubble.live-msg {
+      animation: msgPop 250ms ease forwards;
+    }
+
+    @keyframes msgPop {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chip-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      background: var(--chat-thumb);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      background: var(--chat-input);
+      border: 1px solid var(--chat-input-border);
+      border-radius: 10px;
+      padding: 4px 4px 4px 12px;
+      height: 36px;
+    }
+
+    .chat-form input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .chat-form input::placeholder {
+      color: var(--ink-note);
+    }
+
+    .chat-send {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent-send);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 120ms ease, background-color 150ms ease;
+    }
+
+    .chat-form:focus-within .chat-send {
+      transform: scale(1.04);
+    }
+
+    .chat-send:hover {
+      background: #7368ff;
+    }
+
+    /* ==================== PRINCIPLES ==================== */
+    .principles {
+      background: var(--bg-principles);
+      color: var(--ink-white);
+      padding: 150px 0 160px;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 60px;
+      text-align: center;
+    }
+
+    .principle-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .principle-tile {
+      width: 64px;
+      height: 64px;
+      border-radius: 3px;
+      background: var(--accent-tile);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 78px;
+      transform: scale(0.9);
+      opacity: 0;
+      transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease;
+    }
+
+    .principle-item.is-visible .principle-tile {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .principle-item:nth-child(2) .principle-tile { transition-delay: 90ms; }
+    .principle-item:nth-child(3) .principle-tile { transition-delay: 180ms; }
+
+    .principle-title {
+      font-size: 21px;
+      line-height: 26px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 30px;
+      opacity: 0;
+      transition: opacity 400ms ease 120ms;
+    }
+
+    .principle-copy {
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 400;
+      color: #ffffff;
+      opacity: 0;
+      transition: opacity 400ms ease 180ms;
+    }
+
+    .principle-item.is-visible .principle-title,
+    .principle-item.is-visible .principle-copy {
+      opacity: 1;
+    }
+
+    /* ==================== SHARED LIGHT BODY ==================== */
+    .section-heading {
+      font-size: 50px;
+      line-height: 53px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--ink-dark);
+    }
+
+    .section-lead {
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* ==================== WORKFLOW ==================== */
+    .workflow {
+      background: var(--bg-body);
+      padding: 130px 0 0;
+      overflow-x: clip;
+    }
+
+    .workflow-header {
+      text-align: center;
+    }
+
+    .workflow-header .section-lead {
+      max-width: 580px;
+      margin: 24px auto 0;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: 538px 1fr;
+      gap: 70px;
+      align-items: center;
+      margin-top: 100px;
+    }
+
+    /* Workflow Chat Card */
+    .wf-chat {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      min-height: 384px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wf-chat-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wf-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--chat-avatar);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .wf-chat-title {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .wf-bubble {
+      margin-top: 26px;
+      background: var(--wf-bubble);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-dark);
+    }
+
+    .wf-cover-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 18px;
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .workflow-grid.is-visible .wf-cover-wrap {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .wf-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wf-cover-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 20px;
+      line-height: 22px;
+      font-weight: 500;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .wf-composer {
+      margin-top: 30px;
+      width: 236px;
+      height: 36px;
+      background: var(--wf-composer);
+      border: 1px solid var(--wf-composer-border);
+      border-radius: 8px;
+      padding: 0 6px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wf-composer input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .wf-composer input::placeholder {
+      color: var(--ink-note);
+    }
+
+    .wf-clip-btn {
+      color: var(--wf-glyph);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wf-send-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-indigo);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 120ms ease;
+    }
+
+    .wf-composer:focus-within .wf-send-btn {
+      transform: scale(1.04);
+    }
+
+    /* Agent Panel */
+    .agent-panel {
+      width: 538px;
+      height: 470px;
+      background: var(--agent-bg);
+      border-radius: 12px 0 0 0;
+      border: 1px solid var(--agent-rule);
+      border-right: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agent-toolbar {
+      height: 48px;
+      border-bottom: 1px solid var(--agent-rule);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .agent-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .agent-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--agent-dot);
+    }
+
+    .agent-title {
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-dark);
+    }
+
+    .agent-body {
+      padding: 24px 28px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 14px;
+      color: var(--agent-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .agent-step {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 8px 10px;
+      margin: -8px -10px;
+      border-radius: 6px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 300ms ease, transform 300ms ease;
+    }
+
+    .agent-step.is-active-row {
+      background: #fafafa;
+      border: 1px solid var(--line-step);
+    }
+
+    .workflow-grid.is-visible .agent-step {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .workflow-grid.is-visible .agent-step:nth-child(1) { transition-delay: 0ms; }
+    .workflow-grid.is-visible .agent-step:nth-child(2) { transition-delay: 250ms; }
+    .workflow-grid.is-visible .agent-step:nth-child(3) { transition-delay: 500ms; }
+
+    .step-sq {
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--accent-step);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .agent-log {
+      margin-top: 8px;
+      height: 240px;
+      opacity: 0.65;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .agent-log-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-family: var(--font-sans);
+    }
+
+    .agent-log-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--chat-avatar);
+      object-fit: cover;
+    }
+
+    /* ==================== HAVEN OS BROWSER ==================== */
+    .haven-section {
+      background: var(--bg-body);
+      padding: 160px 0 0;
+      overflow-x: clip;
+    }
+
+    .haven-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .haven-copy h2 {
+      max-width: 490px;
+    }
+
+    .haven-copy h2 .muted-line {
+      display: block;
+      color: var(--ink-muted);
+    }
+
+    .haven-copy .section-lead {
+      max-width: 480px;
+      margin-top: 30px;
+    }
+
+    .haven-copy .btn {
+      margin-top: 40px;
+    }
+
+    /* Right column: Product panel + coded smartphone + robot cutout + overlapping browser */
+    .haven-visual {
+      position: relative;
+      height: 670px;
+    }
+
+    .product-panel {
+      position: relative;
+      width: 100%;
+      height: 670px;
+      background: var(--bg-panel);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Robot cutout on #eae8eb */
+    .panel-robot-cutout {
+      position: absolute;
+      right: -20px;
+      bottom: 0;
+      height: 78%;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    /* Coded Smartphone (Devices rule: aspect-ratio 390/844, live interface) */
+    .device-phone {
+      position: relative;
+      z-index: 2;
+      width: 218px;
+      aspect-ratio: 390 / 844;
+      background: #121214;
+      border-radius: 30px;
+      padding: 8px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      transform: rotate(-11deg) translate(-46px, -42px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      background: #141416;
+      border-radius: 23px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 12px 14px;
+      color: #ffffff;
+    }
+
+    .phone-statusbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 500;
+      color: #d4d4d8;
+      margin-bottom: 14px;
+    }
+
+    .phone-notch {
+      width: 54px;
+      height: 12px;
+      background: #09090b;
+      border-radius: 10px;
+    }
+
+    .phone-chat-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #242428;
+      margin-bottom: 12px;
+    }
+
+    .phone-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--chat-avatar);
+      object-fit: cover;
+    }
+
+    .phone-chat-head span {
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .phone-req {
+      background: #232329;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 9px;
+      line-height: 13px;
+      color: #e4e4e7;
+      margin-bottom: 12px;
+    }
+
+    .phone-result-card {
+      background: #ffffff;
+      color: var(--ink-dark);
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: auto;
+    }
+
+    .phone-result-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .phone-result-meta {
+      min-width: 0;
+    }
+
+    .phone-result-title {
+      font-size: 9px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .phone-result-sub {
+      font-size: 8px;
+      color: #777777;
+    }
+
+    .phone-input-bar {
+      margin-top: 12px;
+      height: 24px;
+      border-radius: 6px;
+      background: #1f1f24;
+      border: 1px solid #2d2d34;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 0 8px;
+      font-size: 8px;
+      color: #71717a;
+    }
+
+    .phone-send-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--accent-indigo);
+    }
+
+    /* Coded Browser Window overlapping lower right */
+    .browser-window {
+      position: absolute;
+      left: 36px;
+      bottom: -36px;
+      z-index: 5;
+      width: 560px;
+      height: 440px;
+      background: var(--browser-bg);
+      border: 1px solid var(--browser-frame);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: var(--browser-ink);
+    }
+
+    .browser-toolbar {
+      height: 44px;
+      background: var(--browser-toolbar);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .browser-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .traffic-lights span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .tl-red { background: #e03c31; }
+    .tl-yellow { background: #f6c342; }
+    .tl-green { background: #27c346; }
+
+    .browser-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--browser-ink);
+    }
+
+    .browser-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #555555;
+    }
+
+    .browser-back {
+      color: var(--browser-back);
+    }
+
+    .browser-tabs {
+      height: 32px;
+      background: var(--browser-toolbar);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .browser-tab-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--browser-tab);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-serif);
+      font-size: 10px;
+      color: var(--browser-ink);
+    }
+
+    .browser-address-row {
+      height: 40px;
+      background: var(--browser-bg);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--browser-frame);
+      flex-shrink: 0;
+    }
+
+    .browser-address-field {
+      flex: 1;
+      height: 26px;
+      background: var(--browser-addr);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--browser-ink);
+    }
+
+    .browser-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #141418;
+    }
+
+    .browser-wallpaper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .browser-file-card {
+      position: relative;
+      z-index: 2;
+      margin: 54px auto 0;
+      width: 82%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .browser-file-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .browser-file-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(118, 185, 0, 0.14);
+      color: var(--browser-file);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .browser-file-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--browser-ink);
+    }
+
+    .browser-file-meta {
+      font-size: 11px;
+      color: var(--ink-note-dark);
+      margin-top: 2px;
+    }
+
+    .browser-dl-track {
+      width: 96px;
+      height: 6px;
+      border-radius: 99px;
+      background: #e2e2e5;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .browser-dl-fill {
+      width: 72%;
+      height: 100%;
+      background: var(--browser-dl);
+      border-radius: 99px;
+    }
+
+    .browser-play-btn {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      border-radius: 4px;
+      background: var(--accent-indigo);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(98, 87, 255, 0.35);
+    }
+
+    /* ==================== ECOSYSTEM ==================== */
+    .ecosystem {
+      background: var(--bg-body);
+      padding: 150px 0 0;
+      text-align: center;
+    }
+
+    .ecosystem .section-lead-top {
+      margin-top: 24px;
+    }
+
+    .orbit-stage {
+      position: relative;
+      height: 340px;
+      margin-top: 120px;
+    }
+
+    .orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .orbit-arc-path {
+      fill: none;
+      stroke: var(--orbit-arc);
+      stroke-width: 1;
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      transition: stroke-dashoffset 1200ms linear;
+    }
+
+    .orbit-stage.is-visible .orbit-arc-path {
+      stroke-dashoffset: 0;
+    }
+
+    .orbit-node {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #fafafa;
+      border: 1px solid var(--orbit-ring);
+      color: var(--orbit-glyph);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 350ms ease;
+    }
+
+    .orbit-stage.is-visible .orbit-node {
+      opacity: 1;
+    }
+
+    .orbit-node.node-1 { left: 4%; top: 82%; transition-delay: 100ms; }
+    .orbit-node.node-2 { left: 24%; top: 34%; transition-delay: 380ms; }
+    .orbit-node.node-3 {
+      left: 50%;
+      top: 14%;
+      width: 78px;
+      height: 78px;
+      transition-delay: 640ms;
+    }
+    .orbit-node.node-4 { left: 76%; top: 34%; transition-delay: 900ms; }
+    .orbit-node.node-5 { left: 96%; top: 82%; transition-delay: 1120ms; }
+
+    .filecoin-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .filecoin-caption {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .ecosystem-desc {
+      max-width: 600px;
+      margin: 24px auto 0;
+    }
+
+    .ecosystem .btn {
+      margin-top: 50px;
+    }
+
+    /* ==================== ROADMAP ==================== */
+    .roadmap {
+      background: var(--bg-body);
+      padding: 150px 0 100px;
+      text-align: center;
+    }
+
+    .roadmap-block {
+      max-width: 580px;
+      margin: 80px auto 0;
+      text-align: left;
+    }
+
+    .roadmap-title {
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .roadmap-copy {
+      margin-top: 24px;
+      font-size: 18px;
+      line-height: 25px;
+      color: var(--ink-muted);
+    }
+
+    .roadmap-track {
+      position: relative;
+      height: 4px;
+      background: var(--roadmap-track);
+      border-radius: 99px;
+      margin-top: 60px;
+    }
+
+    .roadmap-fill {
+      position: relative;
+      width: 0%;
+      height: 100%;
+      background: var(--roadmap-fill);
+      border-radius: 99px;
+      transition: width 800ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .roadmap-block.is-visible .roadmap-fill {
+      width: 32%;
+    }
+
+    .roadmap-dot {
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--roadmap-fill);
+    }
+
+    /* ==================== FAQ ==================== */
+    .faq {
+      background: var(--bg-body);
+      padding: 150px 0 160px;
+    }
+
+    .faq .section-heading {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line-light);
+      border-radius: 10px;
+      background: #fafafa;
+      transition: border-color 150ms ease;
+    }
+
+    .faq-item:hover {
+      border-color: #999999;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      min-height: 68px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 17px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .faq-plus {
+      font-size: 20px;
+      line-height: 1;
+      color: var(--ink-dark);
+      transition: transform 200ms ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 250ms ease;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 24px 22px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-faq);
+    }
+
+    /* ==================== CLOSING CALL ==================== */
+    .closing-call {
+      background: var(--bg-closing);
+      color: var(--ink-white);
+      padding: 160px 24px 120px;
+      text-align: center;
+    }
+
+    .closing-headline {
+      font-size: 62px;
+      line-height: 65px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: #ffffff;
+    }
+
+    .closing-copy {
+      max-width: 510px;
+      margin: 30px auto 0;
+      font-size: 16px;
+      line-height: 22px;
+      color: var(--ink-muted);
+    }
+
+    .closing-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    /* ==================== NEWSLETTER ==================== */
+    .newsletter {
+      background: var(--bg-newsletter);
+      color: var(--ink-white);
+      padding: 80px 0 100px;
+    }
+
+    .newsletter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .newsletter-heading {
+      font-size: 38px;
+      line-height: 40px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .newsletter-sub {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-note);
+    }
+
+    .newsletter-form {
+      width: 460px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #292929;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--ink-note);
+    }
+
+    .newsletter-input:focus {
+      border-color: #555555;
+    }
+
+    .newsletter-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #a5a0ff;
+      min-height: 17px;
+    }
+
+    /* ==================== PORTRAIT ==================== */
+    .portrait-band {
+      width: 100%;
+      height: 820px;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      background: var(--bg-legal);
+      color: var(--ink-white);
+      padding-top: 40px;
+      padding-bottom: 48px;
+      overflow: hidden;
+    }
+
+    .footer-links-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .footer-link-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-wordmark {
+      font-size: clamp(64px, 12.1vw, 174px);
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: -0.068em;
+      color: #161616;
+      text-align: center;
+      margin: 48px 0 36px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 20px;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--ink-legal);
+      text-align: center;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1100px) {
+      .container {
+        width: 86%;
+      }
+
+      .hero-chat {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin: 40px auto 0;
+      }
+
+      .workflow-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        justify-items: center;
+      }
+
+      .wf-chat {
+        width: 100%;
+        max-width: 480px;
+      }
+
+      .agent-panel {
+        width: 100%;
+        max-width: 538px;
+        border-radius: 12px;
+        border-right: 1px solid var(--agent-rule);
+      }
+
+      .haven-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .haven-visual {
+        height: auto;
+      }
+
+      .browser-window {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 560px;
+        height: 420px;
+        margin: -110px auto 0;
+      }
+
+      .orbit-node {
+        width: 48px;
+        height: 48px;
+      }
+
+      .orbit-node.node-3 {
+        width: 56px;
+        height: 56px;
+      }
+
+      .filecoin-img {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 850px;
+      }
+
+      .nav-pill {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+        padding: 12px 18px;
+        border-radius: 24px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .nav-links a:not(.btn-nav) {
+        font-size: 12px;
+      }
+
+      .btn-nav {
+        font-size: 11px;
+        padding: 8px 14px;
+      }
+
+      .hero-content {
+        margin-top: 72px;
+      }
+
+      .hero-headline {
+        font-size: 46px;
+        line-height: 50px;
+        letter-spacing: -1.5px;
+      }
+
+      .hero-chat {
+        width: 100%;
+        max-width: 392px;
+      }
+
+      .section-heading {
+        font-size: 34px;
+        line-height: 38px;
+        letter-spacing: -1px;
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+        gap: 64px;
+      }
+
+      .orbit-stage {
+        height: 220px;
+      }
+
+      .orbit-node {
+        width: 38px;
+        height: 38px;
+      }
+
+      .orbit-node.node-3 {
+        width: 48px;
+        height: 48px;
+      }
+
+      .closing-headline {
+        font-size: 40px;
+        line-height: 44px;
+      }
+
+      .newsletter-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .newsletter-form {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .portrait-band {
+        height: 500px;
+      }
+
+      .footer-links-row {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .footer-wordmark {
+        font-size: 64px;
+        letter-spacing: -4px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+      }
+      .hero-bg { transform: scale(1); }
+      .nav-wrap, .hero-lead-group, .hero-chat, .hero-bubble, .hero-file-chip,
+      .principle-tile, .principle-title, .principle-copy, .agent-step, .orbit-node {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .headline-line > span { transform: none !important; }
+      .wf-cover-wrap { clip-path: inset(0 0 0 0) !important; }
+      .orbit-arc-path { stroke-dashoffset: 0 !important; }
+      .roadmap-fill { width: 32% !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="top">
+    <img
+      class="hero-bg"
+      src={`${base}assets/0.jpg`}
+      alt="Dark blue cloudlike folds sweeping from upper left toward right with a pale curved horizon glow low in the frame and tiny stars in the black upper right"
+      data-img="0"
+    >
+
+    <div class="nav-wrap">
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#top" class="nav-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="8" width="16" height="12" rx="4"/>
+            <line x1="8" y1="4" x2="8" y2="8"/>
+            <line x1="16" y1="4" x2="16" y2="8"/>
+            <circle cx="9.5" cy="14" r="1.5"/>
+            <circle cx="14.5" cy="14" r="1.5"/>
+          </svg>
+          <span>openfilebot</span>
+        </a>
+        <div class="nav-links">
+          <a href="#workflow" class="link-underline">How It Works</a>
+          <a href={`${base}apps/`} class="link-underline">Apps</a>
+          <a href={`${base}atlas/`} class="link-underline">Network</a>
+          <a href={`${base}codex/`} class="link-underline">Docs</a>
+          <a href="#hero-chat-input" class="btn-nav">Get Started</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-headline">
+        <span class="headline-line"><span>Every file you</span></span>
+        <span class="headline-line"><span>want, <span class="accent-word">delivered.</span></span></span>
+      </h1>
+      <div class="hero-lead-group">
+        <p class="hero-lead">
+          OpenFileBot is an autonomous media and file agent that fetches, organizes, and delivers anything you need. No servers to manage, no hard drives to buy, no apps to fill up. Just ask and it's done.
+        </p>
+        <div class="hero-actions">
+          <a href="#hero-chat-input" class="btn btn-white">Get Started</a>
+          <a href="#workflow" class="btn btn-dark">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Hero Chat Card -->
+    <aside class="hero-chat" aria-label="Live OpenFileBot chat">
+      <div class="chat-header">
+        <img
+          class="chat-avatar"
+          src={`${base}assets/1.jpg`}
+          alt="illustration: square cartoon head of a white robot with two standing ears, round black goggles and a calm face on a pale gray ground"
+          data-img="1"
+        >
+        <span class="chat-name">OpenFileBot</span>
+        <span class="agent-badge">AGENT</span>
+      </div>
+
+      <div class="chat-messages" id="hero-chat-messages">
+        <div class="hero-bubble">
+          Find me the latest synthwave drop from Neon Dreams so I can send it to a friend
+        </div>
+        <div class="hero-file-chip">
+          <img
+            class="chip-thumb"
+            src={`${base}assets/9.jpg`}
+            alt="Monochrome record-sleeve graphic in soft grays"
+            data-img="2"
+          >
+          <span>neon-dreams-latest-drop.flac</span>
+        </div>
+      </div>
+
+      <form class="chat-form" id="hero-chat-form">
+        <input
+          id="hero-chat-input"
+          type="text"
+          placeholder="Ask for anything..."
+          aria-label="Ask OpenFileBot for a file"
+          autocomplete="off"
+        >
+        <button type="submit" class="chat-send" aria-label="Send request">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"/>
+            <polyline points="5 12 12 5 19 12"/>
+          </svg>
+        </button>
+      </form>
+    </aside>
+  </header>
+
+  <main>
+    <!-- ==================== PRINCIPLES ==================== -->
+    <section class="principles" aria-label="Core principles">
+      <div class="container">
+        <div class="principles-grid">
+          <article class="principle-item reveal-item">
+            <div class="principle-tile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h2 class="principle-title">Agent-First</h2>
+            <p class="principle-copy">
+              A single agent handles the entire lifecycle. Finding, fetching, organizing, and delivering files across any protocol. No context switching, no tool fatigue.
+            </p>
+          </article>
+
+          <article class="principle-item reveal-item">
+            <div class="principle-tile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                <line x1="12" y1="11" x2="12" y2="17"/>
+                <line x1="9" y1="14" x2="15" y2="14"/>
+              </svg>
+            </div>
+            <h2 class="principle-title">Zero Local Storage</h2>
+            <p class="principle-copy">
+              Everything lives on distributed networks. No hard drives to buy, no servers to maintain, no storage worries. Your files are always available, everywhere.
+            </p>
+          </article>
+
+          <article class="principle-item reveal-item">
+            <div class="principle-tile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <h2 class="principle-title">Easy to Share</h2>
+            <p class="principle-copy">
+              Every file gets a reliable, shareable link that isn't tied to a single server. Send it to a friend, play it in the browser, or open it from any device.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKFLOW ==================== -->
+    <section class="workflow" id="workflow">
+      <div class="container">
+        <div class="workflow-header">
+          <h2 class="section-heading">One <span class="accent-word">chat</span> to rule them all.</h2>
+          <p class="section-lead">
+            OpenFileBot is your autonomous file agent. Tell it what you need in private chat and walk away. It finds the source, verifies and encrypts the files, stores them on open networks, and replies with a link you can share.
+          </p>
+        </div>
+
+        <div class="workflow-grid reveal-item">
+          <!-- Left: Workflow Chat -->
+          <div class="wf-chat">
+            <div>
+              <div class="wf-chat-top">
+                <img
+                  class="wf-avatar"
+                  src={`${base}assets/2.jpg`}
+                  alt="illustration: square cartoon head of a white robot with two standing ears, round black goggles and a calm face on a pale gray ground"
+                  data-img="1"
+                >
+                <h3 class="wf-chat-title">Synthwave album drop</h3>
+              </div>
+
+              <div class="wf-bubble" id="wf-chat-body">
+                <p>Find me the latest synthwave album drop so I can share it with a friend</p>
+                <div class="wf-cover-wrap">
+                  <img
+                    class="wf-cover-img"
+                    src={`${base}assets/3.jpg`}
+                    alt="illustration: dark figure silhouetted against luminous pink and violet light with a hint of green at the edges"
+                    data-img="3"
+                  >
+                  <span class="wf-cover-label">Neon Dreams</span>
+                </div>
+              </div>
+            </div>
+
+            <form class="wf-composer" id="wf-chat-form">
+              <input type="text" id="wf-chat-input" placeholder="Ask for anything..." aria-label="Ask OpenFileBot in workflow chat" autocomplete="off">
+              <button type="button" class="wf-clip-btn" aria-label="Attach reference">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                </svg>
+              </button>
+              <button type="submit" class="wf-send-btn" aria-label="Send workflow request">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="19" x2="12" y2="5"/>
+                  <polyline points="5 12 12 5 19 12"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Agent Panel -->
+          <div class="agent-panel" aria-label="OpenFileBot autonomous agent activity">
+            <div class="agent-toolbar">
+              <div class="agent-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="agent-title">openfilebot</span>
+            </div>
+
+            <div class="agent-body">
+              <div class="agent-step">
+                <span class="step-sq">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span>Searching public index &amp; sources</span>
+              </div>
+
+              <div class="agent-step is-active-row">
+                <span class="step-sq">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    <line x1="12" y1="11" x2="12" y2="17"/>
+                    <line x1="9" y1="14" x2="15" y2="14"/>
+                  </svg>
+                </span>
+                <span>Encrypted &amp; stored on Filecoin</span>
+              </div>
+
+              <div class="agent-step">
+                <span class="step-sq">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </span>
+                <span>Indexed &amp; link ready</span>
+              </div>
+
+              <div class="agent-log">
+                <div class="agent-log-header">
+                  <img
+                    class="agent-log-avatar"
+                    src={`${base}assets/4.jpg`}
+                    alt="illustration: square cartoon head of a white robot with two standing ears, round black goggles and a calm face on a pale gray ground"
+                    data-img="1"
+                  >
+                  <span class="chat-name">OpenFileBot</span>
+                  <span class="agent-badge">AGENT</span>
+                </div>
+                <div>Acquiring release from external sources...</div>
+                <div>Verifying integrity &amp; encrypting files...</div>
+                <div>Storing on Filecoin...</div>
+                <div>Updating public search index...</div>
+                <div>Shareable link sent back in chat</div>
+                <div>Monitoring for new requests</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BUILT-IN BROWSER DESKTOP ==================== -->
+    <section class="haven-section" id="desktop">
+      <div class="container">
+        <div class="haven-grid">
+          <div class="haven-copy">
+            <h2 class="section-heading">
+              Open anything, right in a tab.
+              <span class="muted-line">No download required.</span>
+            </h2>
+            <p class="section-lead">
+              OpenFileBot includes a built-in browser desktop and plain read-only viewers that open any file type right in a tab. Music player, video player, rhythm game, imageboard, community feed. No apps to install, no local drives to fill. Just open the link or send it to a friend.
+            </p>
+            <a href={`${base}apps/`} class="btn btn-dark">Browse Apps</a>
+          </div>
+
+          <div class="haven-visual">
+            <div class="product-panel">
+              <img
+                class="panel-robot-cutout"
+                src={`${base}assets/5.jpg`}
+                alt="illustration: cutout front-facing cartoon robot head, white with two tall upright ears, smooth rounded face, small pale nose and friendly dark mouth, no goggles"
+                data-img="6"
+              >
+
+              <!-- Coded Smartphone displaying live dark chat interface -->
+              <div class="device-phone" aria-label="OpenFileBot mobile chat preview">
+                <div class="phone-screen">
+                  <div class="phone-statusbar">
+                    <span>9:41</span>
+                    <span class="phone-notch" aria-hidden="true"></span>
+                    <span>5G</span>
+                  </div>
+                  <div class="phone-chat-head">
+                    <img
+                      class="phone-avatar"
+                      src={`${base}assets/6.jpg`}
+                      alt="illustration: square cartoon head of a white robot with two standing ears, round black goggles and a calm face on a pale gray ground"
+                      data-img="1"
+                    >
+                    <span>OpenFileBot</span>
+                  </div>
+                  <div class="phone-req">
+                    Grab the lossless Synthwave Collection and send me a link I can share.
+                  </div>
+                  <div class="phone-result-card">
+                    <img
+                      class="phone-result-thumb"
+                      src={`${base}assets/10.jpg`}
+                      alt="Monochrome record-sleeve graphic in soft grays"
+                      data-img="2"
+                    >
+                    <div class="phone-result-meta">
+                      <div class="phone-result-title">synthwave-collection.zip</div>
+                      <div class="phone-result-sub">2.4 GB · Ready to share</div>
+                    </div>
+                  </div>
+                  <div class="phone-input-bar">
+                    <span>Ask for anything...</span>
+                    <span class="phone-send-dot" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coded Built-in Browser Desktop Window -->
+            <div class="browser-window" aria-label="OpenFileBot built-in browser desktop">
+              <div class="browser-toolbar">
+                <div class="browser-left">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl-red"></span>
+                    <span class="tl-yellow"></span>
+                    <span class="tl-green"></span>
+                  </div>
+                  <div class="browser-brand">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="8" width="16" height="12" rx="4"/>
+                      <line x1="8" y1="4" x2="8" y2="8"/>
+                      <line x1="16" y1="4" x2="16" y2="8"/>
+                      <circle cx="9.5" cy="14" r="1.5"/>
+                      <circle cx="14.5" cy="14" r="1.5"/>
+                    </svg>
+                    <span>openfilebot</span>
+                  </div>
+                </div>
+                <div class="browser-tools" aria-hidden="true">
+                  <svg class="browser-back" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="browser-tabs">
+                <div class="browser-tab-active">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15 15"/>
+                  </svg>
+                  <span>OpenFileBot — Synthwave Collection</span>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </div>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </div>
+
+              <div class="browser-address-row">
+                <div class="browser-address-field">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                  <span>openfilebot.com</span>
+                </div>
+                <div class="browser-tools" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                    <polyline points="16 6 12 2 8 6"/>
+                    <line x1="12" y1="2" x2="12" y2="15"/>
+                  </svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="browser-viewport">
+                <img
+                  class="browser-wallpaper"
+                  src={`${base}assets/7.jpg`}
+                  alt="illustration: flowing ribbons of blue, violet, pink and orange light sweeping across a dark ground with a pale curved horizon low in the frame"
+                  data-img="5"
+                >
+                <div class="browser-file-card">
+                  <div class="browser-file-left">
+                    <div class="browser-file-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="browser-file-name">synthwave-collection.zip</div>
+                      <div class="browser-file-meta">2.4 GB · FLAC · 14 tracks</div>
+                    </div>
+                  </div>
+                  <div class="browser-dl-track" aria-label="Download progress 72%">
+                    <div class="browser-dl-fill"></div>
+                  </div>
+                </div>
+
+                <button type="button" class="browser-play-btn" aria-label="Play Synthwave Collection">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                    <polygon points="7 4 20 12 7 20 7 4"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ECOSYSTEM ==================== -->
+    <section class="ecosystem" id="ecosystem">
+      <div class="container">
+        <h2 class="section-heading">Open rails underneath.</h2>
+        <p class="section-lead section-lead-top">
+          Public networks handle the heavy lifting.<br>
+          No company owns your library, and no single server can take it offline.
+        </p>
+
+        <div class="orbit-stage reveal-item" aria-label="OpenFileBot protocol ecosystem orbit">
+          <svg class="orbit-svg" viewBox="0 0 1020 340" preserveAspectRatio="none" aria-hidden="true">
+            <path class="orbit-arc-path" d="M 40 280 A 470 232 0 0 1 980 280"/>
+          </svg>
+
+          <div class="orbit-node node-1" title="Arkiv Network (Public Index)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+
+          <div class="orbit-node node-2" title="DFINITY ICP (VetKD Keys)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </div>
+
+          <div class="orbit-node node-3" title="Filecoin (Verifiable Storage)">
+            <svg class="filecoin-img" viewBox="0 0 32 32" aria-label="Filecoin logo" role="img">
+              <circle cx="16" cy="16" r="16" fill="#0090FF"/>
+              <path fill="#FFFFFF" d="M15.932 12.908c.372-1.563.82-2.968 1.296-3.885.175-.438.885-1.487 1.664-2.18 1.297-1.155 2.752-1.448 4.267-.497l-.133.211.133-.211c.773.485 1.083.984.947 1.454-.1.35-.483.63-.688.601-.3.03-.602-.03-.89-.242a1.685 1.685 0 01-.541-.721c-.212-.5-.49-.67-.831-.63-.247.028-.534.186-.625.292l-.235.26a3.894 3.894 0 00-.484.635c-.476.793-.915 2.246-1.524 5.257l4.036.591-.222 1.617-4.096-.6-.175 1.064-.045.266c-.024.138-.05.288-.08.448l4.136.606-.237 1.615-4.233-.62c-.489 2.078-1.133 4.305-1.588 5.184-.176.439-.885 1.486-1.664 2.18-1.297 1.154-2.752 1.448-4.267.497-.773-.485-1.083-.985-.947-1.455.1-.35.483-.629.688-.6.3-.03.602.03.89.241.222.164.406.402.541.722.212.499.49.67.831.63.247-.029.534-.187.625-.293.907-1.01 1.626-2.956 2.535-7.45l-4.036-.592.222-1.617 4.096.6.176-1.063a31.19 31.19 0 01.125-.715l-4.12-.603.236-1.615 4.217.618z"/>
+            </svg>
+            <span class="filecoin-caption">Filecoin</span>
+          </div>
+
+          <div class="orbit-node node-4" title="Any EVM Layer 2 (Token-Gated DataDAOs)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="12" x2="12" y2="18"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+
+          <div class="orbit-node node-5" title="XMTP (Encrypted Agent Chat)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="section-lead ecosystem-desc">
+          Your chat stays private and end-to-end encrypted, and your files are encrypted before they're stored on Filecoin. Share a link with one friend, or create a shared library for your community—with zero accounts or lock-in.
+        </p>
+        <a href={`${base}codex/`} class="btn btn-dark">Read the Docs</a>
+      </div>
+    </section>
+
+    <!-- ==================== ROADMAP ==================== -->
+    <section class="roadmap" id="roadmap">
+      <div class="container">
+        <h2 class="section-heading">Where we're going next.</h2>
+        <div class="roadmap-block reveal-item">
+          <h3 class="roadmap-title">Automated content discovery</h3>
+          <p class="roadmap-copy">
+            The agent learns to find what you need before you ask. Pattern recognition across your requests, proactive suggestions, and intelligent curation based on your preferences.
+          </p>
+          <div class="roadmap-track" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" aria-label="Roadmap progress">
+            <div class="roadmap-fill">
+              <span class="roadmap-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2 class="section-heading">Frequently asked questions.</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is OpenFileBot?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">An autonomous media and file agent: tell it what you want in chat, walk away while it hunts, verifies, and pins it in the background, and get back a playable link you can open or send to a friend.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Where do my files live, and are they private?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Your chat is end-to-end encrypted, and files are encrypted before being stored on open networks like Filecoin—so no company holds your library or can pull your links offline. See the Docs if you want the full technical breakdown.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is it instant?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Anything already on the network opens right away; for brand-new requests, OpenFileBot works asynchronously in the background—acquiring, verifying, and pinning to Filecoin—then drops the finished link back in chat when it's ready.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How is this different from self-hosting or torrent stacks?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">You never run a home server, configure indexers, babysit torrents, or fill local hard drives—the autonomous agent runs with its own wallet and storage pipeline and hands you a link any friend can open.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I or my friends need to install anything?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Nothing to install and no account to create—chat, playback, sharing, and the built-in desktop view all work directly in the browser.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING CALL ==================== -->
+    <section class="closing-call">
+      <h2 class="closing-headline">Just ask. It's <span class="accent-word">done.</span></h2>
+      <p class="closing-copy">
+        OpenFileBot is your autonomous file agent. Tell it what you need, and it finds it, encrypts it, and replies with a link you can open or share anywhere. No servers to manage. No hard drives to buy. No apps to download.
+      </p>
+      <div class="closing-actions">
+        <a href="#hero-chat-input" class="btn btn-white">Get Started</a>
+        <a href="#workflow" class="btn btn-dark-bordered">Learn More</a>
+      </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-row">
+          <div>
+            <h2 class="newsletter-heading">Stay up to date.</h2>
+            <p class="newsletter-sub">
+              Get product updates, ecosystem news, and more.<br>
+              No spam, unsubscribe anytime.
+            </p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletter-form">
+              <input
+                type="email"
+                class="newsletter-input"
+                id="newsletter-email"
+                placeholder="you@email.com"
+                aria-label="Email address"
+                required
+              >
+              <button type="submit" class="btn btn-white">Subscribe</button>
+            </form>
+            <div class="newsletter-msg" id="newsletter-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTRAIT ==================== -->
+    <section class="portrait-band" aria-label="Portrait">
+      <img
+        class="portrait-img"
+        src={`${base}assets/8.jpg`}
+        alt="Dark low-key portrait of a hooded figure in black facing forward with faint cool highlights on the hood and one hand against pure black"
+        data-img="8"
+      >
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-links-row">
+      <div class="footer-link-group">
+        <a href="https://github.com/Haven-hvn" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>
+        <a href={`${base}apps/`} class="link-underline">Apps</a>
+        <a href={`${base}atlas/`} class="link-underline">Network</a>
+        <a href={`${base}codex/`} class="link-underline">Docs</a>
+        <a href={`${base}threshold/`} class="link-underline">Start</a>
+      </div>
+      <div class="footer-link-group">
+        <a href="#top" class="link-underline">Terms of Use</a>
+        <a href="#top" class="link-underline">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">openfilebot</div>
+
+    <div class="footer-legal">
+      <span>OpenFileBot is an autonomous media and file agent.</span>
+      <span>Built on open networks · Zero lock-in</span>
+      <span>© 2026 OpenFileBot.</span>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ base }}>
+    (function () {
+      // 1. Scroll reveals via IntersectionObserver
+      try {
+        var revealItems = document.querySelectorAll('.reveal-item');
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.18 });
+          revealItems.forEach(function (el) { observer.observe(el); });
+        } else {
+          revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+      } catch (e) {
+        document.querySelectorAll('.reveal-item').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // 2. FAQ accordion
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          var isOpen = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      // 3. Interactive Hero Live Chat
+      var heroForm = document.getElementById('hero-chat-form');
+      var heroInput = document.getElementById('hero-chat-input');
+      var heroMessages = document.getElementById('hero-chat-messages');
+
+      if (heroForm && heroInput && heroMessages) {
+        heroForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = heroInput.value.trim();
+          if (!text) return;
+
+          var bubble = document.createElement('div');
+          bubble.className = 'hero-bubble live-msg';
+          bubble.style.marginTop = '12px';
+          bubble.textContent = text;
+          heroMessages.appendChild(bubble);
+          heroInput.value = '';
+          heroMessages.scrollTop = heroMessages.scrollHeight;
+
+          var slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 22) || 'archive';
+          setTimeout(function () {
+            var chip = document.createElement('div');
+            chip.className = 'hero-file-chip live-msg';
+            chip.innerHTML = '<img class="chip-thumb" src="' + base + 'assets/9.jpg" alt="File preview" data-img="2"><span>' + slug + ' · agent queued, will reply with link</span>';
+            heroMessages.appendChild(chip);
+            heroMessages.scrollTop = heroMessages.scrollHeight;
+          }, 650);
+        });
+      }
+
+      // 4. Interactive Workflow Chat
+      var wfForm = document.getElementById('wf-chat-form');
+      var wfInput = document.getElementById('wf-chat-input');
+      var wfBody = document.getElementById('wf-chat-body');
+
+      if (wfForm && wfInput && wfBody) {
+        wfForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = wfInput.value.trim();
+          if (!text) return;
+          var note = document.createElement('p');
+          note.style.marginTop = '12px';
+          note.style.color = '#6257ff';
+          note.textContent = 'Agent working in background: "' + text + '" — encrypting & storing on Filecoin...';
+          wfBody.appendChild(note);
+          wfInput.value = '';
+        });
+      }
+
+      // 5. Newsletter form
+      var nlForm = document.getElementById('newsletter-form');
+      var nlEmail = document.getElementById('newsletter-email');
+      var nlMsg = document.getElementById('newsletter-msg');
+
+      if (nlForm && nlEmail && nlMsg) {
+        nlForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!nlEmail.value.trim()) return;
+          nlMsg.textContent = 'Subscribed. Welcome to OpenFileBot.';
+          nlEmail.value = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

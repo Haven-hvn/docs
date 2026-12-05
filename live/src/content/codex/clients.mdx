@@ -1,61 +1,40 @@
 ---
-title: dapp, cli, mobile — the clients
-summary: Three independent clients obey the same rule set in three languages. They share no library, no backend, and no database — only the contracts defined by the access rule and the entity shape.
-part: Surfaces
-folio: 'III.03'
-order: 3
-status: settled
-sources:
-  - docs/architecture/02-haven-dapp.md
-  - docs/architecture/03-haven-cli.md
-  - docs/architecture/04-haven-mobile.md
-  - docs/decisions/ADR-001-decoupled-boundaries.md
+title: Browser desktop, CLI, and mobile
+summary: Every way to use OpenFileBot — from XMTP chat and the zero-install browser desktop to the Python batch CLI and Android offline player.
+part: Clients & Reference
+order: 1
 ---
 
-## Three surfaces, one rule set
+Most users only ever need **XMTP chat** and a **web browser**: ask OpenFileBot for what you want in chat, click the returned link, and play or share it right in a browser tab. Under the hood, four independent interfaces speak to the exact same Filecoin CIDs, Arkiv Network records, and DFINITY ICP VetKD canister.
 
-Haven's client layer is deliberately polyglot. Each surface is written in a different language, deployed through a different channel, and operates against a different runtime assumption. What they share is not code but contracts: the Candid methods of `haven-aol`, the entity shape of `arkiv-chain`, and the EIP-712 typed data that binds them.
+## Overview of interfaces
 
-| Surface | Language | Runtime | Deploys via |
-| --- | --- | --- | --- |
-| `haven-dapp` | TypeScript (Next.js 15) | Browser | Static export to IPFS (`pinme`) |
-| `haven-cli` | Python 3.11+ | Local machine | `pip install haven-cli` or Docker |
-| `haven-mobile` | Kotlin (Compose, Media3, Room) | Android | APK / Play Store |
+| Category | Name | What it does |
+| --- | --- | --- |
+| **Chat (XMTP)** | **OpenFileBot Agent** | Hands-free file requests in encrypted chat: autonomous search, acquisition, encryption, Filecoin storage, and Arkiv indexing. |
+| **Browser** | **[Desktop, Music Player, Video Player, Imageboard, Community Feed, Rhythm Game](/docs/apps#browser-apps)** | Read-only viewers that open shared links right in a browser tab with zero install. |
+| **Mobile (Android)** | **[Music & Video Player, Offline File Viewer](/docs/apps#mobile-apps)** | Native Android apps for phones, tablets, and laptops with local encrypted caching for offline playback. |
+| **CLI** | **Publisher CLI** | Local Python/Docker tool for encrypting and storing large masters directly from disk. |
 
-No surface depends on another. There is no shared backend between them, no shared queue, and no shared library — ADR-001 mandates this explicitly.
+## Built-in browser desktop & web player
 
-## haven-dapp — the web client
+When you open an OpenFileBot link, everything runs inside your browser tab with no central server:
 
-The dapp is a discovery, playback, and publishing client. It connects a wallet, queries Arkiv for gated content, requests decryption keys from `haven-aol` via the TypeScript SDK, and decrypts ciphertext entirely in the browser. It also publishes: the drip wizard encrypts and pins releases, sets market-cap unlock stages, and mints bonding-curve tokens for archives that need one. Playback uses a standard Media Source Extensions pipeline.
+- **Zero-install file apps:** Plays lossless audio (`FLAC`, `MP3`, `WAV`), streams video via Media Source Extensions, renders PDFs and imageboards, and opens rhythm-game packs directly over the same public Arkiv entities.
+- **Shared VetKD keyring:** Sign `GateRequestV3` once per DataDAO per 30-day epoch — every open window in the browser desktop shares the unlocked session key in memory.
+- **Offline tab caching:** A service worker and IndexedDB cache decrypted chunks locally with automatic LRU and quota management.
 
-Key architectural properties:
+## Command-line publisher (`publisher-cli`)
 
-- **Offline-first caching.** A service worker (`haven-sw.js`) and IndexedDB store decrypted media bytes with LRU eviction, TTL, and quota policies.
-- **Batch V3 decryption.** A single `batchRequestDecryptionKeyV3` call returns one epoch-scoped key replicated across up to 20 CIDs — the entire library unlocks in a single round trip.
-- **Attestation verification.** Ed25519 attestations (`lib/attestation.ts`) render verified badges without re-deriving keys.
-- **Static deployment.** The build output is a static `out/` directory pinned to IPFS. There is no server to seize.
+While OpenFileBot handles everyday requests automatically in chat, creators uploading raw studio masters or multi-gigabyte archives from disk can run the local CLI:
 
-## haven-cli — the publisher
+- Encrypts files locally on your machine using Filecoin Encryption Envelope (`FRC-0120` `AES-256-GCM` chunks) before a single byte touches the network.
+- Submits deals directly to Filecoin Warm Storage settled in USDFC and writes the resulting entity record to Arkiv Network.
+- Uses a purely local SQLite state file — no accounts, no hosted queues, and no cloud intermediary.
 
-The CLI is the only surface that encrypts. A publisher runs it on their own machine; it takes plaintext media, encrypts it locally under AES with gate parameters, submits the ciphertext to Filecoin, and writes entity metadata to Arkiv. It never decrypts — that path belongs to clients.
+## Android offline player (`mobile-client`)
 
-Key architectural properties:
+For listening or watching on the go without an internet connection:
 
-- **Event-driven pipeline.** Media processing (transcoding, perceptual hashing, VLM analysis, thumbnail extraction) is a DAG of stages, not a monolith.
-- **Permissionless-local.** The CLI uses a local SQLite database. There is no shared Postgres, no hosted queue, and no remote state.
-- **Filecoin pin submission.** Ciphertext is pinned via the Onchain Cloud contracts on Filecoin FEVM. Payment is in USDFC.
-- **`haven-aol` Python SDK.** Used only for encryption (deriving the key to encrypt under). The CLI does not perform balance checks or gating logic.
-
-## haven-mobile — the offline viewer
-
-The mobile client is a port of the dapp's core flows to Android, not a superset. It connects a wallet (Reown AppKit, WalletConnect v2), derives keys via `ic-kotlin`, decrypts, and plays back with Media3 (ExoPlayer). It supports offline playback from a Room-backed local cache.
-
-Key architectural properties:
-
-- **Generalised `MediaKind`.** Not just video: audio (MP3, FLAC, OGG, WAV), images, PDFs, and generic files follow the same encrypt–cache–play pipeline.
-- **FOC cache.** A local-first caching layer (`foc-cache`) with LRU + TTL + quota + hedged-race fetch — independent of the dapp's IndexedDB/service-worker strategy.
-- **Security cleanup.** On wallet disconnect, the app purges Room, FOC cache, and Android Keystore material. No residual plaintext survives a session end.
-
-## The cost of decoupling
-
-Duplication. Each surface implements its own caching policy, its own EIP-712 signing path, its own error handling. The benefit that pays for this cost: any surface can ship, scale, and fail alone. A canister upgrade does not block a mobile release. A dapp regression does not affect the CLI. The protocol's reliability is the product of independent failure domains, not the weakest link in a shared dependency chain.
+- Connects any mobile wallet via WalletConnect v2, derives VetKD keys through `ic-kotlin`, and plays audio, video, images, and documents via AndroidX Media3 (`ExoPlayer`).
+- Stores offline media in a local `foc-cache` + Room database and wipes all cached plaintext and Android Keystore material the moment you disconnect your wallet.

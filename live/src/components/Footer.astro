@@ -8,23 +8,24 @@ const YEAR = new Date().getFullYear()
 
 const COLUMNS = [
   {
-    heading: 'Home',
+    heading: 'OpenFileBot',
     links: [
-      { label: 'The premise', href: '/docs/#premise-title' },
-      { label: 'The mechanism', href: '/docs/#mechanism-title' },
-      { label: 'The movements', href: '/docs/#movements-title' },
-      { label: 'The evidence', href: '/docs/#evidence-title' },
-      { label: 'The horizon', href: '/docs/#horizon-title' },
+      { label: 'Overview', href: '/docs/' },
+      { label: 'How it works', href: '/docs/#workflow' },
+      { label: 'Browser desktop', href: '/docs/#desktop' },
+      { label: 'Ecosystem', href: '/docs/#ecosystem' },
+      { label: 'Roadmap', href: '/docs/#roadmap' },
+      { label: 'FAQ', href: '/docs/#faq' },
     ],
   },
   {
     heading: 'Docs',
     links: [
-      { label: 'What Haven is', href: '/docs/codex/what-haven-is' },
-      { label: 'Four networks, one rule set', href: '/docs/codex/layers' },
-      { label: 'The access rule', href: '/docs/codex/the-gate' },
-      { label: 'Key derivation and epochs', href: '/docs/codex/key-derivation' },
-      { label: 'The entity shape', href: '/docs/codex/entity-shape' },
+      { label: 'What OpenFileBot is', href: '/docs/codex/what-haven-is' },
+      { label: 'Open networks underneath', href: '/docs/codex/layers' },
+      { label: 'Token-gated DataDAOs', href: '/docs/codex/the-gate' },
+      { label: 'Serverless encryption (VetKD)', href: '/docs/codex/key-derivation' },
+      { label: 'Arkiv metadata schema', href: '/docs/codex/entity-shape' },
       { label: 'Verify it yourself', href: '/docs/codex/verify-it-yourself' },
     ],
   },
@@ -32,27 +33,32 @@ const COLUMNS = [
     heading: 'Start',
     links: [
       { label: 'Choose a path', href: '/docs/threshold' },
-      { label: 'Read an archive', href: '/docs/threshold/read' },
-      { label: 'Publish an archive', href: '/docs/threshold/publish' },
-      { label: 'Start an archive', href: '/docs/threshold/found' },
+      { label: 'Open a shared archive', href: '/docs/threshold/read' },
+      { label: 'Publish & pin files', href: '/docs/threshold/publish' },
+      { label: 'Start a DataDAO', href: '/docs/threshold/found' },
     ],
   },
   {
-    heading: 'Surfaces',
-    links: SURFACES.map((surface) => ({
-      label: `${surface.name} · ${surface.language}`,
-      href: `/docs/codex/${surface.id === 'haven-aol' ? 'haven-aol' : surface.id === 'arkiv-chain' ? 'arkiv-chain' : 'clients'}`,
-    })),
+    heading: 'Apps',
+    links: [
+      { label: 'Browser apps', href: '/docs/apps#browser-apps' },
+      { label: 'Mobile (Android)', href: '/docs/apps#mobile-apps' },
+      { label: 'Desktop', href: 'https://web3-desktop.pinme.dev/', external: true },
+      { label: 'Music player', href: 'https://haven-tunes.pinme.dev/', external: true },
+      { label: 'Video player', href: 'https://haven.pinme.dev/', external: true },
+      { label: 'Imageboard', href: 'https://fairhaven.pinme.dev/', external: true },
+      { label: 'Rhythm game', href: 'https://feetonfire.pinme.dev/', external: true },
+    ],
   },
   {
     heading: 'Verify',
     links: [
-      { label: 'Ethereum', href: CHAINS.ethereum.explorer, external: true },
+      { label: 'Ethereum & L2s', href: CHAINS.ethereum.explorer, external: true },
       { label: 'Filecoin', href: CHAINS.filecoin.explorer, external: true },
-      { label: 'Access canister', href: ICP.dashboard, external: true },
-      { label: 'Pin contract', href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.warmStorage), external: true },
-      { label: 'Payment rails', href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.filecoinPay), external: true },
-      { label: 'Arkiv node (503)', href: ARKIV.rpc, external: true },
+      { label: 'VetKD canister (ICP)', href: ICP.dashboard, external: true },
+      { label: 'Warm Storage contract', href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.warmStorage), external: true },
+      { label: 'Filecoin Pay', href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.filecoinPay), external: true },
+      { label: 'Arkiv Hub (Rabdi)', href: ARKIV_NETWORK.explorer, external: true },
     ],
   },
 ] as const
@@ -64,7 +70,7 @@ const COLUMNS = [
     <dl class="register">
       {
         NETWORKS.map((network) => (
-          <div class="register-entry" data-pending={network.id === 'arkiv' ? 'true' : undefined}>
+          <div class="register-entry">
             <dt class="register-head">
               <span class:list={['net-dot', `net-${network.id}`]} aria-hidden="true" />
               <span class="register-name">{network.name}</span>
@@ -85,20 +91,6 @@ const COLUMNS = [
         <span class="colophon-wordmark">{HAVEN.name}</span>
       </a>
       <p class="colophon-thesis editorial">{HAVEN.thesis}</p>
-      <dl class="colophon-facts">
-        <div>
-          <dt class="label">Services</dt>
-          <dd>{TOPOLOGY.services}</dd>
-        </div>
-        <div>
-          <dt class="label">Private datastores</dt>
-          <dd>{TOPOLOGY.privateDatastores}</dd>
-        </div>
-        <div>
-          <dt class="label">Epoch</dt>
-          <dd>{AOL.epochSeconds.toLocaleString('en-US')}s</dd>
-        </div>
-      </dl>
     </div>
 
     <nav class="colophon-columns" aria-label="Site">
@@ -129,19 +121,10 @@ const COLUMNS = [
   {/* ── Imprint: how this document reports figures ────────────────────────── */}
   <div class="frame-wide colophon-imprint">
     <p class="colophon-note">
-      Figures on this site are read live, in your browser, from public endpoints — no key, no proxy.
-      Storage is aggregated from the Filecoin pin contracts on FEVM; capitalisation comes from a market
-      source, because price is not an on-chain fact. Arkiv, the metadata index, has no public network — {ARKIV_NETWORK.codename} was retired on {ARKIV_NETWORK.retiredOn} and the next public testnet is expected {ARKIV_NETWORK.nextPublicTestnet}. The
-      values that depend on it are drawn unlit rather than estimated.
+      Figures are read live in your browser from public RPC endpoints — no API key, no proxy.
     </p>
     <div class="colophon-meta">
       <span class="label">© {YEAR} {HAVEN.name}</span>
-      <span class="label">Est. {HAVEN.established}</span>
-      <span class="label">{HAVEN.version}</span>
-      <span class="label colophon-typefaces">Newsreader · Inter · JetBrains Mono</span>{/* taste-skill-ignore: names the typefaces in the colophon — prose, not monospace usage */}
-      <button class="colophon-edition label" data-edition-toggle type="button" aria-pressed="false">
-        <span data-edition-label>Ink</span> edition
-      </button>
     </div>
   </div>
 </footer>

@@ -63,37 +63,24 @@ const collectionQuotes: MarketQuote[] = (collections.quotes ?? []).map((quote) =
 ---
 
 <Base
-  title="Index"
-  description="An observatory for the archive: real communities sized by the value of the asset that unlocks them, and the real addresses paying to pin bytes under proof on Filecoin."
+  title="Network"
+  description="Live network explorer for OpenFileBot: real DataDAO communities, Filecoin Warm Storage deals, DFINITY ICP VetKD status, and Arkiv Network metadata entities."
   world="observatory"
 >
   <Masthead slot="masthead" current="atlas" tone="void" />
 
-  {/*
-    The observatory is a full-viewport instrument, so it takes over the document
-    rather than sitting inside the page flow. The masthead persists across the
-    view transition from the home page and morphs in place.
-
-    WebGL cannot be server-rendered, so this island is client:only — but the
-    stage reserves its space and holds a lit placeholder, so there is never a
-    flash of empty background while three.js arrives.
-  */}
-  {/* The index's visible title is the map itself, so the document heading is
-      provided for assistive technology and search rather than drawn. */}
-  <h1 class="sr-only">Index — a live observatory of communities and storage</h1>
+  <h1 class="sr-only">Network — live view of DataDAOs, Filecoin storage, and Arkiv Network</h1>
 
   <Atlas client:only="react" deployments={deployments} collectionQuotes={collectionQuotes} />
 
   <noscript>
     <div class="atlas-noscript">
-      <h1 class="editorial-headline">The index needs a renderer.</h1>
+      <h1 class="editorial-headline">The network view requires WebGL.</h1>
       <p class="prose-body">
-        This surface draws a live three-dimensional map from on-chain reads, which requires
-        JavaScript and WebGL. Every figure it shows is available without either — the protocol
-        documentation lists the exact endpoints and calls, so you can read the same numbers with
-        <code>curl</code>.
+        This page renders a live 3D map from on-chain RPC reads, which requires JavaScript and WebGL.
+        Every figure shown here can also be queried directly from your terminal with <code>curl</code>.
       </p>
-      <a class="action action-sealed" href="/docs/codex/verify-it-yourself">Read them with curl</a>
+      <a class="action action-sealed" href="/docs/codex/verify-it-yourself">Verify with curl</a>
     </div>
   </noscript>
 </Base>

@@ -3,12 +3,11 @@ import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import Masthead from '../../components/Masthead.astro'
 import Footer from '../../components/Footer.astro'
-import { HAVEN } from '../../lib/protocol.ts'
 import '../../styles/codex.css'
 
 export async function getStaticPaths() {
   const entries = await getCollection('codex')
-  const PART_ORDER = ['Foundations', 'The Rule Set', 'Surfaces', 'Contracts', 'Operations']
+  const PART_ORDER = ['Overview', 'Encryption & Access', 'Storage & Index', 'Clients & Reference']
 
   const ordered = [...entries].sort((a, b) => {
     const partDelta = PART_ORDER.indexOf(a.data.part) - PART_ORDER.indexOf(b.data.part)
@@ -29,11 +28,10 @@ export async function getStaticPaths() {
 const { entry, ordered, previous, next } = Astro.props
 const { Content, headings } = await render(entry)
 
-const PART_ORDER = ['Foundations', 'The Rule Set', 'Surfaces', 'Contracts', 'Operations'] as const
+const PART_ORDER = ['Overview', 'Encryption & Access', 'Storage & Index', 'Clients & Reference'] as const
 
 const groups = PART_ORDER.map((part) => ({
   part,
-  numeral: ['I', 'II', 'III', 'IV', 'V'][PART_ORDER.indexOf(part)] ?? '',
   entries: ordered.filter((item) => item.data.part === part),
 })).filter((group) => group.entries.length > 0)
 
@@ -45,24 +43,18 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
   <Footer slot="footer" />
 
   <div class="codex">
-    {/* ── Index ──────────────────────────────────────────────────────────────
-        A standing index of the whole work, not a menu of the current section.
-        A reference work should always show you where you are in the whole. */}
-    <aside class="codex-index" aria-label="Codex contents">
+    <aside class="codex-index" aria-label="Docs navigation">
       <div class="codex-index-inner">
         <a href="/docs/codex" class="codex-index-home">
-          <span class="label label-seal">Docs</span>
-          <span class="codex-index-count label">{ordered.length} entries</span>
+          <span class="label label-seal">All Docs</span>
+          <span class="codex-index-count label">{ordered.length} guides</span>
         </a>
 
         <nav class="codex-nav">
           {
             groups.map((group) => (
               <section class="codex-nav-part">
-                <p class="label codex-nav-heading">
-                  <span class="codex-nav-numeral">{group.numeral}</span>
-                  {group.part}
-                </p>
+                <p class="label codex-nav-heading">{group.part}</p>
                 <ul>
                   {group.entries.map((item) => (
                     <li>
@@ -83,43 +75,18 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
       </div>
     </aside>
 
-    {/* ── The entry ───────────────────────────────────────────────────────── */}
     <article class="codex-entry-page">
       <header class="codex-entry-header">
+        <p class="label label-seal">{entry.data.part}</p>
         <h1 class="editorial-display codex-title" data-reveal>{entry.data.title}</h1>
-        <p class="lede codex-summary" data-reveal style="--delay: 120ms">{entry.data.summary}</p>
-
-        {
-          entry.data.epigraph && (
-            <blockquote class="codex-epigraph">
-              <p class="editorial voice-italic">{entry.data.epigraph}</p>
-            </blockquote>
-          )
-        }
-
-        <div class="codex-entry-meta">
-          {entry.data.status !== 'settled' && <span class="seal-mark">{entry.data.status}</span>}
-        </div>
+        <p class="lede codex-summary" data-reveal style="--delay: 80ms">{entry.data.summary}</p>
       </header>
 
-      <div class="prose" data-reveal style="--delay: 200ms">
+      <div class="prose" data-reveal style="--delay: 140ms">
         <Content />
       </div>
 
-      {
-        entry.data.sources.length > 0 && (
-          <aside class="codex-sources" aria-label="Sources">
-            <span class="label">Transcribed from</span>
-            <ul>
-              {entry.data.sources.map((source) => (
-                <li><code class="addr">{source}</code></li>
-              ))}
-            </ul>
-          </aside>
-        )
-      }
-
-      <nav class="codex-pager" aria-label="Adjacent entries">
+      <nav class="codex-pager" aria-label="Adjacent guides">
         {
           previous ? (
             <a class="codex-pager-link" href={`/docs/codex/${previous.id}`} rel="prev">
@@ -141,7 +108,6 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
       </nav>
     </article>
 
-    {/* ── Marginalia: the section index for this entry ───────────────────── */}
     <aside class="codex-margin" aria-label="On this page">
       <div class="codex-margin-inner">
         {
@@ -162,32 +128,18 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
         }
 
         <div class="marginalia codex-margin-note">
-          <strong>Every claim here is checkable.</strong> The endpoints, selectors and preimages in this
-          work are the same ones the interface reads at runtime. See
+          <strong>Verify live on-chain.</strong> Every RPC endpoint, contract, and canister ID in these docs can be queried directly. See{' '}
           <a href="/docs/codex/verify-it-yourself" class="link-rule">Verify it yourself</a>.
         </div>
-
-        <p class="label codex-margin-imprint">{HAVEN.name} {HAVEN.version}</p>
       </div>
     </aside>
   </div>
 
   <script>
-    // Code plates are interface fragments of the protocol — the same commands and
-    // payloads the live surfaces execute — so they carry the data-ui mark.
     for (const plate of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
       plate.setAttribute('data-ui', 'true')
     }
 
-    // Each section of the reference enters on its own, so the long column doesn't
-    // arrive as one block. Headings, tables and lists carry the marks.
-    for (const el of document.querySelectorAll<HTMLElement>(
-      '.prose > h2, .prose > h3, .prose > table, .prose > ul, .prose > blockquote',
-    )) {
-      el.setAttribute('data-reveal', '')
-    }
-
-    // Scroll-spy for the section index. One observer, no scroll handler.
     const links = document.querySelectorAll<HTMLElement>('[data-toc-link]')
     if (links.length > 0) {
       const byId = new Map<string, HTMLElement>()

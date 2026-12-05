@@ -1,57 +1,36 @@
 ---
-title: Attestation and holder identity
-summary: A holder's identity is not a profile they create. It is the image the gating contract already publishes about itself.
-part: The Rule Set
-folio: 'II.04'
+title: Holder identity and attestations
+summary: How DataDAO branding resolves straight from token contracts and how Ed25519 attestations prove verified access without user profiles.
+part: Encryption & Access
 order: 4
-status: settled
-sources:
-  - docs/architecture/01-haven-aol.md
-  - docs/architecture/02-haven-dapp.md
-  - docs/entities/MEDIA_CONTENT_SPEC.md
 ---
 
-## Identity without a directory
+OpenFileBot has no profile database, avatar upload servers, or moderation queues for community branding. Everything needed to display a DataDAO's identity already lives on-chain.
 
-Haven has no user profiles. A reader's identity in the system is the intersection of two public facts: the EVM address recovered from their EIP-712 signature, and the collection contract whose balance they satisfy. The collection's name, symbol, and image are read from the contract itself — via `contractURI` (selector `0xe8a3d485`) or `tokenURI` (selector `0xc87b56dd`) — and resolved through the IPFS gateway at `https://ipfs.io/ipfs/`.
+## Automatic DataDAO branding from `contractURI`
 
-This means a community's visual identity needs no directory, no upload form, and no moderation queue. It is whatever the contract already publishes. If the contract changes its metadata, the identity changes everywhere Haven surfaces it, immediately and without intervention.
+When OpenFileBot's browser desktop or Network explorer renders a token-gated community, it reads the contract's own metadata directly from a public EVM RPC:
 
-## Attestation preimages
+1. Call `contractURI()` (selector `0xe8a3d485`) or `tokenURI(1)` (selector `0xc87b56dd`) on the gating token or NFT contract.
+2. Normalize `ipfs://` URIs through `https://ipfs.io/ipfs/` and read the JSON manifest.
+3. Display the contract's `name`, `symbol`, and `image` automatically — falling back cleanly to `name()` (`0x06fdde03`) and `symbol()` (`0x95d89b41`) for plain ERC-20 tokens.
 
-An attestation is an Ed25519 signature over a structured preimage that binds a reader's address to a specific piece of content at a specific moment. Haven defines two attestation formats:
+No OpenSea API key, centralized registry, or manual verification form is required.
 
-**Single-CID attestation:**
+## Signed access attestations
 
+To show verified holder badges in the UI without re-running key derivation on every render, OpenFileBot supports lightweight **Ed25519 attestations** over structured preimages:
+
+```text
+# Single file attestation
+ATTEST_V1:{chain}:{token}:{threshold}:{evmAddress}:{cidHash}:{timestamp}:{balance}
+
+# Batch library attestation (Merkle root over multiple CIDs)
+BATCH_ATTEST_V1:{chain}:{token}:{threshold}:{evmAddress}:{merkleRoot}:{cidCount}:{timestamp}:{balance}
 ```
-HAVEN_ATTEST_V1:{chain}:{token}:{threshold}:{evmAddress}:{cidHash}:{timestamp}:{balance}
-```
 
-**Batch attestation (Merkle root over multiple CIDs):**
+Key privacy detail: the preimage commits to `cidHash` (the SHA-256 hash of the CID) rather than the raw CID string, proving that a qualified holder accessed an item in the DataDAO at timestamp `t` without broadcasting plaintext titles.
 
-```
-HAVEN_BATCH_ATTEST_V1:{…}:{merkleRoot}:{cidCount}
-```
+## Agent verifiable identity (ERC-8004)
 
-The attestation proves that at timestamp `t`, address `a` held at least `threshold` of token `token` on chain `chain`, and accessed content identified by `cidHash`. It does not prove continuous holding — only point-in-time holding. This is a deliberate limitation: continuous proofs would require a watcher, and the protocol has no watchers.
-
-## What attestation enables
-
-Attestations serve as verified badges in the client interfaces. When `haven-dapp` displays a library item, it can show that the current viewer has previously proven holding — a visual cue that the content is accessible without re-deriving. The mobile client uses the same Ed25519 verification via `core-attestation`.
-
-Attestations are also the mechanism by which a publisher can prove that their content was accessed by a genuine holder, without revealing which holder. The `cidHash` in the preimage is the hash of the content identifier, not the identifier itself — so an attestation does not disclose what was watched, only that *something* gated by a specific token was accessed by a qualified reader.
-
-## The contractURI resolution path
-
-When a surface needs to display a community's identity — its name, image, banner — it follows this path:
-
-1. Call `contractURI()` (selector `0xe8a3d485`) on the gate token's contract.
-2. If the response begins with `ipfs://`, rewrite it to `https://ipfs.io/ipfs/` and fetch the JSON metadata.
-3. Extract `name`, `image`, `description` from the returned JSON.
-4. If `contractURI` is not implemented, fall back to `name()` (selector `0x06fdde03`) and `symbol()` (selector `0x95d89b41`) for text, with no image.
-
-This resolution requires no API key and no Haven-operated proxy. Any reader can perform it independently against any public EVM RPC.
-
-## Why not ENS or a profile contract
-
-A dedicated identity layer would require governance (who can register?), moderation (who can remove?), and a registry contract that Haven operates. All three contradict the protocol's core property: nothing Haven operates, nothing Haven can withdraw. The collection contract already exists, already has an owner, and already publishes metadata. Using it as the identity source requires no new infrastructure and introduces no new trust assumption.
+OpenFileBot itself also uses on-chain identity rather than opaque web accounts: an agent instance pins its capability card (`agent-card.json` with its XMTP wallet and supported tools) to Filecoin with daily PDP proofs and registers it on the **ERC-8004** Identity Registry (`0x8004A818BFB912233c491871b3d84c89A494BD9e`), so users in chat can cryptographically verify which agent they are talking to.

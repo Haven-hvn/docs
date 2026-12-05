@@ -16,23 +16,22 @@ const codex = defineCollection({
     title: z.string(),
     /** One sentence. Used in the index, search, and metadata. */
     summary: z.string(),
-    /** Part of the work this entry belongs to. */
+    /** Section of the docs this guide belongs to. */
     part: z.enum([
-      'Foundations',
-      'The Rule Set',
-      'Surfaces',
-      'Contracts',
-      'Operations',
+      'Overview',
+      'Encryption & Access',
+      'Storage & Index',
+      'Clients & Reference',
     ]),
-    /** Folio within the part — controls ordering and is printed in the margin. */
-    folio: z.string(),
-    /** Sort key inside the part. */
+    /** Sort order string. */
+    folio: z.string().optional(),
+    /** Sort key inside the section. */
     order: z.number(),
-    /** Editorial state, printed as a stamp when not settled. */
+    /** Optional status badge. */
     status: z.enum(['settled', 'revising', 'proposed']).default('settled'),
-    /** Files in the source repository this entry transcribes. */
+    /** Optional source references. */
     sources: z.array(z.string()).default([]),
-    /** Optional epigraph, set in the editorial face above the first paragraph. */
+    /** Optional epigraph. */
     epigraph: z.string().optional(),
   }),
 })

@@ -22,36 +22,36 @@ const PATHS = [
   {
     folio: 'A',
     href: '/docs/threshold/read',
-    name: 'I want to watch',
-    who: 'The reader',
-    body: 'A community you follow has an archive, and you want in. You will need whatever that community gates on — usually one NFT, sometimes a balance of its token — and a reader app. Nothing else: browsing the index is free, and signing costs no gas.',
+    name: 'Open a shared archive',
+    who: 'Members & viewers',
+    body: 'Check which token-gated DataDAO archives your wallet already unlocks, or pick a community to join. Browsing Arkiv Network is free, signing costs zero gas, and files play right in your browser.',
     effort: 'Minutes',
-    needs: ['An asset from the community', 'A wallet you control', 'A reader app'],
+    needs: ['A community NFT or token', 'Any EVM wallet', 'A browser tab (no install)'],
   },
   {
     folio: 'B',
     href: '/docs/threshold/publish',
-    name: 'I want to publish',
-    who: 'The publisher',
-    body: 'You have media to put into a community\u2019s archive — masters, stems, cuts, records. You encrypt locally, pay Filecoin to store it and keep proving it, and pay the index to record that it exists.',
-    effort: 'An afternoon',
-    needs: ['FIL and USDFC for Filecoin', 'GLM for index gas', 'The command-line publisher'],
+    name: 'Publish & pin files',
+    who: 'Creators & publishers',
+    body: 'Let OpenFileBot acquire and pin files over chat, or use the local CLI to encrypt masters on your machine, pin ciphertext to Filecoin with USDFC, and index metadata on Arkiv Network.',
+    effort: '10–30 min',
+    needs: ['FIL and USDFC for Filecoin', 'Arkiv gas (free on Rabdi faucet)', 'OpenFileBot chat or CLI'],
   },
   {
     folio: 'C',
     href: '/docs/threshold/found',
-    name: 'I want to start one',
-    who: 'The founder',
-    body: 'You want your own locked archive. You do not have to invent a token to do it: any NFT or token your community already holds can be the key. If there is none yet, you can make one.',
-    effort: 'A day, once',
-    needs: ['An asset to require', 'A number: how much to require', 'The publisher\u2019s three balances'],
+    name: 'Start a DataDAO',
+    who: 'Communities & founders',
+    body: 'Lock a shared library behind any ERC-20 token or ERC-721 NFT your community already holds on Ethereum, Base, or Optimism — or mint a new one.',
+    effort: 'Under an hour',
+    needs: ['Any ERC-20 or ERC-721 contract', 'A minimum balance threshold', 'Files to share'],
   },
 ] as const
 ---
 
 <Base
   title="Start"
-  description="Three ways into Haven: read a community's archive, publish to one, or start your own. No accounts — authorisation is a balance you already hold."
+  description="Three ways into OpenFileBot: read a community's archive, publish to one, or start your own. No accounts — authorisation is a balance you already hold."
 >
   <Masthead slot="masthead" current="threshold" />
 
@@ -59,27 +59,18 @@ const PATHS = [
     {/* ── The premise ─────────────────────────────────────────────────────── */}
     <section class="act act-opening" data-tone="void" aria-labelledby="threshold-title">
       <div class="act-body frame">
-        <SectionHead folio="4" running="Start" annotation="Enrolment" />
+        <SectionHead folio="Start" running="Get Started" annotation="Zero accounts" />
 
         <h1 class="statement-colossus optical-hang" id="threshold-title">
-          <span class="mask-line" data-reveal><span>There is nothing</span></span>
-          <span class="mask-line" data-reveal style="--delay: 90ms"><span>to <em>join</em>.</span></span>
+          <span class="mask-line" data-reveal><span>No accounts.</span></span>
+          <span class="mask-line" data-reveal style="--delay: 90ms"><span>Just <em>open</em> or ask.</span></span>
         </h1>
 
         <p class="lede" data-reveal style="--delay: 160ms">
-          Haven has no accounts, so it has no sign-up. Authorisation is a balance: hold what a
-          community gates on and the key derives for you; stop holding it and the next derivation
-          fails. There is nothing to apply for and nobody to approve you.
+          OpenFileBot has no sign-ups, emails, or subscriptions. Ask the agent in XMTP chat for any file, open shareable links right in your browser, or unlock a community DataDAO using a token or NFT you already hold.
         </p>
 
-        <p class="lede threshold-lede-second" data-reveal style="--delay: 220ms">
-          What that means in practice depends entirely on why you are here — so the next thing this
-          page does is ask.
-        </p>
-
-        {/* Without this a colossus-scale statement fills the viewport and reads
-            as the whole page. */}
-        <a class="threshold-scroll" href="#paths-title" data-reveal style="--delay: 300ms">
+        <a class="threshold-scroll" href="#paths-title" data-reveal style="--delay: 240ms">
           <span class="threshold-scroll-arrow" aria-hidden="true">↓</span>
           <span>Choose your path</span>
         </a>
@@ -156,12 +147,12 @@ const PATHS = [
           <li><span class="absence-mark" aria-hidden="true">—</span> A subscription</li>
           <li><span class="absence-mark" aria-hidden="true">—</span> Custody of your asset</li>
           <li><span class="absence-mark" aria-hidden="true">—</span> A spending approval</li>
-          <li><span class="absence-mark" aria-hidden="true">—</span> Permission from Haven</li>
+          <li><span class="absence-mark" aria-hidden="true">—</span> Permission from OpenFileBot</li>
         </ul>
 
         <p class="lede" data-reveal style="--delay: 200ms">
-          None of these exist because none of them have anywhere to live. There is no Haven server
-          holding your account, because there is no Haven account and no Haven server — the shared
+          None of these exist because none of them have anywhere to live. There is no OpenFileBot server
+          holding your account, because there is no OpenFileBot account and no OpenFileBot server — the shared
           state is public blockchains, and nothing else. {GATES.length} communities are already
           measurable on that basis in <a href="/docs/atlas">the index</a>.
         </p>

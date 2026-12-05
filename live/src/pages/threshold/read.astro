@@ -82,7 +82,7 @@ const SLUGS = GATES.map((gate) => gate.slug)
         <div data-reveal style="--delay: 220ms">
           <Explain term="Wait — what is an NFT doing in this?">
             <p>
-              Nothing decorative. Haven needs a way to check whether you belong to a community
+              Nothing decorative. OpenFileBot needs a way to check whether you belong to a community
               without keeping a list of members, and an asset already does that: it lives in your
               wallet, anyone can verify you hold it, and no company controls the record.
             </p>
@@ -95,11 +95,11 @@ const SLUGS = GATES.map((gate) => gate.slug)
           <Explain term="And what is a wallet?">
             <p>
               An app that holds a key and signs messages with it. That is all it needs to do here:
-              Haven never asks a wallet to spend anything, and this page never asks one to connect.
+              OpenFileBot never asks a wallet to spend anything, and this page never asks one to connect.
             </p>
             <p>
               If you already have one, you are ready. If not, you will need one before the second
-              step — any mainstream wallet works, because Haven only relies on standard signing.
+              step — any mainstream wallet works, because OpenFileBot only relies on standard signing.
             </p>
           </Explain>
         </div>
@@ -118,7 +118,7 @@ const SLUGS = GATES.map((gate) => gate.slug)
 
         <p class="lede" data-reveal style="--delay: 100ms">
           These are real contracts, verified on-chain and measured in the index. Each gates on
-          something you can acquire today. Haven is not a party to the purchase and takes nothing
+          something you can acquire today. OpenFileBot is not a party to the purchase and takes nothing
           from it — you are buying from the open market, not from us.
         </p>
 
@@ -210,7 +210,7 @@ const SLUGS = GATES.map((gate) => gate.slug)
         <div data-reveal>
           <Explain term="Why does the price differ so much between these?">
             <p>
-              Because they are ordinary market prices, set by whoever is selling. Haven does not set
+              Because they are ordinary market prices, set by whoever is selling. OpenFileBot does not set
               them, cannot discount them, and gains nothing when you buy — the figures above are read
               from public market data so you can see the real cost of entry before you commit.
             </p>
@@ -234,7 +234,7 @@ const SLUGS = GATES.map((gate) => gate.slug)
         <p class="lede" data-reveal style="--delay: 100ms">
           Paste an address — yours, or one you are curious about. This reads <code>balanceOf</code> at
           all {GATES.length} gate contracts and compares each result to what that gate requires. It is
-          the same question <code>haven-aol</code> asks before it derives a key.
+          the same question <code>icp-vetkd-canister</code> asks before it derives a key.
         </p>
 
         <p class="threshold-arrival" id="arrival" hidden>
@@ -270,7 +270,7 @@ const SLUGS = GATES.map((gate) => gate.slug)
     {/* ── Step 3 · open ───────────────────────────────────────────────────── */}
     <section class="act act-pad-tall" data-tone="stock" aria-labelledby="open-title">
       <div class="act-body frame">
-        <SectionHead folio="3" running="Open it" annotation="Four steps, one waiting on us" />
+        <SectionHead folio="3" running="Open it" annotation="Four quick steps" />
 
         <h2 class="statement-headline optical-hang" id="open-title">
           <span class="mask-line" data-reveal><span>One signature.</span></span>
@@ -278,10 +278,7 @@ const SLUGS = GATES.map((gate) => gate.slug)
         </h2>
 
         <p class="lede" data-reveal style="--delay: 100ms">
-          Reading happens in a client on your own device, because that is the only place decryption
-          can safely happen. The client finds the archive in the index, asks you to sign a message
-          proving you control the address, then <code>haven-aol</code> derives your key and the media
-          decrypts locally. Four networks, and none of them is a server of ours.
+          Decryption happens right in your browser tab or mobile app — never on a server. Open the link, sign a free EIP-712 message proving you control your wallet, and DFINITY ICP (VetKD) derives your decryption key on the spot while Filecoin streams the encrypted bytes.
         </p>
 
         <ol class="path-steps" data-reveal style="--delay: 160ms">
@@ -289,21 +286,14 @@ const SLUGS = GATES.map((gate) => gate.slug)
             <span class="folio">1</span>
             <div>
               <h3 class="path-step-title">
-                Install a reader
-                <span class="label">Either one</span>
+                Open in your browser (or Android app)
+                <span class="label">Zero install</span>
               </h3>
               <p class="path-step-body">
-                <code>haven-dapp</code> runs in a browser — TypeScript on Next.js, shipped as a static
-                export to IPFS. <code>haven-mobile</code> runs on Android — Kotlin with Compose,
-                Media3 and Room, distributed as an APK or through the Play Store, and built to keep an
-                archive playable on a device that is offline.
-              </p>
-              <p class="path-step-detail">
-                Neither holds a key of its own, and neither depends on the other. You can move between
-                them freely; your access lives in your wallet, not in either app.
+                OpenFileBot's built-in browser desktop opens links straight in a tab — playing FLAC/MP3 audio, streaming video, and rendering documents with zero software to install. On Android, the offline-first player caches decrypted archives locally with Media3.
               </p>
               <div class="path-links">
-                <a href="/docs/codex/clients">How the clients work →</a>
+                <a href="/docs/codex/clients">See how the browser desktop &amp; apps work →</a>
               </div>
             </div>
           </li>
@@ -312,35 +302,15 @@ const SLUGS = GATES.map((gate) => gate.slug)
             <span class="folio">2</span>
             <div>
               <h3 class="path-step-title">
-                Find the archive
-                <span class="label path-blocked-mark">{ARKIV.statusShort}</span>
+                Browse metadata on Arkiv Network
+                <span class="label">{ARKIV.statusShort}</span>
               </h3>
               <p class="path-step-body">
-                Before a reader can open anything it has to know the archive exists. That is the
-                index: <code>arkiv-chain</code>, an L3 where every archive is registered as an entity
-                carrying its gate, its community and the piece CIDs of its media. Your client queries
-                the index, not us — there is no catalogue on a Haven server, because there is no Haven
-                server.
+                Every shared release is registered as an entity on Arkiv Network ({ARKIV.codename} DB-Chain), linking its title and content type to its encrypted Filecoin CID and token gate. Browsers query Arkiv directly over JSON-RPC with zero gas and no account.
               </p>
-              <p class="path-step-detail">
-                Querying the index costs you nothing — it is a read, and reads are free. You need no
-                third token and no account on Arkiv; only publishing writes to it, and only writing
-                costs gas. There is no public Arkiv network at the moment — {ARKIV.codename} was
-                retired on {ARKIV.retiredOn} and the next public testnet is expected{' '}
-                {ARKIV.nextPublicTestnet} — so browsing by community does not work yet. Everything downstream of it does: given a reference to an
-                archive, the gate check, the key derivation and the decryption all run today.
-              </p>
-              <Explain term="So what is the index actually for?">
+              <Explain term="What does Arkiv Network store vs. Filecoin?">
                 <p>
-                  Discovery and attribution. Filecoin knows it is holding encrypted bytes and can prove
-                  it, but it has no idea which community those bytes belong to — an address paying to
-                  store something looks identical whoever it publishes for.
-                </p>
-                <p>
-                  Arkiv is the layer that records the connection: this archive belongs to this
-                  community, is gated by this contract, and consists of these pieces. It is metadata
-                  only — it never holds media and never holds keys — but without it nothing can be
-                  browsed, and the index cannot attribute a single byte to anyone.
+                  Filecoin stores the encrypted file bytes and proves possession continuously, while Arkiv Network is the public metadata destination that makes releases searchable by title, artist, or DataDAO token gate.
                 </p>
               </Explain>
             </div>
@@ -349,42 +319,27 @@ const SLUGS = GATES.map((gate) => gate.slug)
           <li class="path-step">
             <span class="folio">3</span>
             <div>
-              <h3 class="path-step-title">Sign once to prove the address is yours</h3>
+              <h3 class="path-step-title">Sign once per 30-day epoch</h3>
               <p class="path-step-body">
-                The reader shows you an EIP-712 message and asks your wallet to sign it. A signature
-                is not a transaction: it costs no gas, moves nothing, and grants no permission to
-                spend. It only proves the address is yours.
+                Your wallet displays a readable EIP-712 message (`GateRequestV3`). Signing costs zero gas, moves zero tokens, and grants zero spending permissions — it simply proves you own the address so the ICP canister can verify your balance and derive your key.
               </p>
-              <Explain term="How is signing different from approving a transaction?">
-                <p>
-                  A transaction changes the blockchain and costs a fee. A signature just proves you
-                  hold a key — like signing your name rather than writing a cheque.
-                </p>
-                <p>
-                  Haven never needs the second kind from a reader. If a reader app ever asks you to
-                  approve spending in order to watch something, that is not this protocol.
-                </p>
-              </Explain>
             </div>
           </li>
 
           <li class="path-step">
             <span class="folio">4</span>
             <div>
-              <h3 class="path-step-title">Watch it</h3>
+              <h3 class="path-step-title">Play or share</h3>
               <p class="path-step-body">
-                Ciphertext arrives from Filecoin, the key arrives from the canister, and the two meet
-                only on your device. Access is re-checked against your balance rather than cached
-                forever — so it follows ownership for as long as you hold the asset, and stops when
-                you do not.
+                Encrypted chunks stream from Filecoin, unwrap in memory, and play immediately. One signature unlocks the whole DataDAO library for 30 days.
               </p>
             </div>
           </li>
         </ol>
 
         <div class="threshold-actions" data-reveal style="--delay: 240ms">
-          <Action href="/docs/atlas" variant="sealed" size="large">See the communities in the index</Action>
-          <Action href="/docs/threshold/found" variant="keyline" glyph="none">Start your own instead</Action>
+          <Action href="/docs/atlas" variant="sealed" size="large">Explore live network</Action>
+          <Action href="/docs/threshold/found" variant="keyline" glyph="none">Start a DataDAO instead</Action>
         </div>
       </div>
     </section>

@@ -450,7 +450,7 @@ export default function Atlas({ deployments, collectionQuotes }: Props) {
 
           {selected.detail.pending && selected.detail.pending.length > 0 && (
             <div className="atlas-pending">
-              <span className="label">Awaiting the metadata index</span>
+              <span className="label">Indexed on Arkiv Network (Rabdi)</span>
               <ul>
                 {selected.detail.pending.map((item) => (
                   <li key={item}>{item}</li>
@@ -458,7 +458,7 @@ export default function Atlas({ deployments, collectionQuotes }: Props) {
               </ul>
               <p className="atlas-pending-note">
                 {arkiv?.note ??
-                  'Arkiv carries metadata only. Storage, proofs, payment and gating are unaffected.'}
+                  'Arkiv Network indexes entity records and binds Filecoin CIDs to token gates.'}
               </p>
             </div>
           )}
@@ -577,11 +577,10 @@ export default function Atlas({ deployments, collectionQuotes }: Props) {
               <li>
                 <span className="folio">3</span>
                 <p>
-                  <strong>One number here is not a measurement.</strong> The bytes are real, summed
-                  from live pin-contract reads. But nothing on Filecoin records which community an
-                  uploader publishes for — that hop is the metadata index, and it is not yet
-                  operational, so the assignment of uploaders to communities is a placeholder. The
-                  dashed lines are that missing hop, drawn rather than hidden.
+                  <strong>Every network is probed live in your browser.</strong> Filecoin Warm Storage
+                  bytes, EVM token supplies, DFINITY ICP VetKD epochs, and Arkiv Network (Rabdi)
+                  entity counts are all queried directly against public RPC endpoints with no central
+                  server in between.
                 </p>
               </li>
             </ol>

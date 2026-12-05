@@ -23,11 +23,11 @@ import {
  *
  * So there is no connection, no signature, no session and no storage. The
  * address is held in component state and is gone on reload. The requests go from
- * the reader's browser straight to public RPCs; no Haven server sees the address,
- * because on this surface there is no Haven server at all.
+ * the reader's browser straight to public RPCs; no OpenFileBot server sees the address,
+ * because on this surface there is no OpenFileBot server at all.
  *
  * A wallet IS eventually required — an EIP-712 signature proves control of the
- * address so `haven-aol` will derive a key. That happens in the reader client at
+ * address so `icp-vetkd-canister` will derive a key. That happens in the reader client at
  * the moment of decryption, not here, and the interface says so rather than
  * implying this page has granted anything.
  */
@@ -310,13 +310,13 @@ export default function EligibilityCheck({ focus: override = null, identities = 
                       This page can tell you the gate opens. It cannot open it — decryption happens on
                       your own device, in a client that holds no keys of its own. Both readers ask for
                       one EIP-712 signature to prove you control this address, then{' '}
-                      <code>haven-aol</code> derives the key from the very balance above. No
+                      <code>icp-vetkd-canister</code> derives the key from the very balance above. No
                       transaction, no gas, no spending approval.
                     </p>
                     <ul className="threshold-clients">
                       <li className="threshold-client">
                         <h5 className="threshold-client-name">
-                          <code>haven-dapp</code>
+                          <code>web-client</code>
                           <span className="label">Browser</span>
                         </h5>
                         <p>
@@ -326,7 +326,7 @@ export default function EligibilityCheck({ focus: override = null, identities = 
                       </li>
                       <li className="threshold-client">
                         <h5 className="threshold-client-name">
-                          <code>haven-mobile</code>
+                          <code>mobile-client</code>
                           <span className="label">Android</span>
                         </h5>
                         <p>

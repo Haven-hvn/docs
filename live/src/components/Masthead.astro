@@ -4,16 +4,17 @@ import { HAVEN } from '../lib/protocol.ts'
 
 interface Props {
   /** Which surface is current, for the nav state. */
-  current?: 'record' | 'atlas' | 'codex' | 'threshold'
+  current?: 'record' | 'apps' | 'atlas' | 'codex' | 'threshold'
   /** The index draws its own dark chrome. */
   tone?: 'auto' | 'void'
 }
 
-const { current = 'record', tone = 'auto' } = Astro.props
+const { current = 'record', tone = 'void' } = Astro.props
 
 const NAV = [
   { label: 'Home', href: '/docs/', key: 'record' },
-  { label: 'Index', href: '/docs/atlas', key: 'atlas' },
+  { label: 'Apps', href: '/docs/apps', key: 'apps' },
+  { label: 'Network', href: '/docs/atlas', key: 'atlas' },
   { label: 'Docs', href: '/docs/codex', key: 'codex' },
   { label: 'Start', href: '/docs/threshold', key: 'threshold' },
 ] as const
@@ -23,16 +24,12 @@ const NAV = [
   <div class="progress-rule" aria-hidden="true"></div>
 
   <div class="masthead-inner">
-    <a href="/docs/" class="lockup vt-wordmark" aria-label={`${HAVEN.name} — ${HAVEN.descriptor}`}>
+    <a href="/docs/" class="lockup vt-wordmark" aria-label={HAVEN.name}>
       <Mark size={20} />
       <span class="wordmark">{HAVEN.name}</span>
-      <span class="lockup-descriptor">
-        <span class="label">{HAVEN.descriptor}</span>
-        <span class="label lockup-tier">{HAVEN.tier}</span>
-      </span>
     </a>
 
-    <nav class="nav" aria-label="Surfaces">
+    <nav class="nav" aria-label="Main">
       {
         NAV.map((item) => (
           <a
@@ -49,7 +46,7 @@ const NAV = [
 
     <div class="masthead-tail">
       <button class="chip" data-palette-open type="button" aria-keyshortcuts="Meta+K Control+K">
-        <span class="label">Index</span>
+        <span class="label">Search</span>
         <kbd class="kbd">⌘K</kbd>
       </button>
 
@@ -64,10 +61,6 @@ const NAV = [
       >
         <span class="net-pip" aria-hidden="true"></span>
         <span class="label"><span data-network-label>Mainnet</span></span>
-      </button>
-
-      <button class="chip chip-icon" data-edition-toggle type="button" aria-pressed="false">
-        <span class="label"><span data-edition-label>Ink</span></span>
       </button>
     </div>
   </div>

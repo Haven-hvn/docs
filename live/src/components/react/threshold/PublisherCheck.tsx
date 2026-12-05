@@ -155,10 +155,10 @@ export default function PublisherCheck() {
               </p>
               <p className="threshold-verdict-note">
                 {blocked === 0
-                  ? 'This address can pay for everything publishing costs. The one outstanding requirement is the index entry, and that one is on us.'
+                  ? 'This address holds all required balances to pin encrypted files to Filecoin and index metadata on Arkiv Network.'
                   : network === 'devnet'
-                    ? 'Work down the list. Each step says where to go, and you can re-check after every one — nothing here costs real money.'
-                    : 'Acquire what is missing below and run this again. They are ordinary balances — there is no application and nobody to approve you.'}
+                    ? 'Work down the list below. Free testnet faucets are linked for each step, and you can re-check anytime.'
+                    : 'Fund any missing balances below and re-check. Every step settles directly on open networks with zero OpenFileBot fees.'}
               </p>
             </div>
             <div className="threshold-verdict-actions">

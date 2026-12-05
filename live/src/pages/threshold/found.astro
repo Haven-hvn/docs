@@ -40,7 +40,7 @@ import '../../styles/threshold.css'
         </h1>
 
         <p class="lede" data-reveal style="--delay: 160ms">
-          Founding a locked archive does not require inventing a currency. Haven asks a key exactly
+          Founding a locked archive does not require inventing a currency. OpenFileBot asks a key exactly
           one question — does this address hold at least this much? — so anything that can answer it
           can be a key. If your community already has an NFT or a token, you are done choosing.
         </p>
@@ -64,7 +64,7 @@ import '../../styles/threshold.css'
 
         <p class="lede" data-reveal style="--delay: 100ms">
           Paste any NFT or token contract and this will read it live and tell you, in plain terms,
-          whether Haven can gate on it — what it is, what a balance means there, whether anything has
+          whether OpenFileBot can gate on it — what it is, what a balance means there, whether anything has
           been issued, and whether it answers the one call that matters.
         </p>
 
@@ -81,7 +81,7 @@ import '../../styles/threshold.css'
             </p>
             <p>
               You can find it on any marketplace or explorer listing for the collection, usually
-              labelled "contract". Haven identifies gates by address rather than by name for exactly
+              labelled "contract". OpenFileBot identifies gates by address rather than by name for exactly
               that reason: names are editorial, addresses are not.
             </p>
           </Explain>
@@ -93,7 +93,7 @@ import '../../styles/threshold.css'
             </p>
             <p>
               A token (ERC-20) is divisible, so a balance is an amount. Thresholds become quantities —
-              "hold at least 5,000" — and Haven converts for the token's decimal places itself, so you
+              "hold at least 5,000" — and OpenFileBot converts for the token's decimal places itself, so you
               never have to write out base units.
             </p>
           </Explain>
@@ -166,7 +166,7 @@ import '../../styles/threshold.css'
                 to write Solidity, and you certainly should not write it for this.
               </p>
               <div class="path-links">
-                <a href="https://haven.pinme.dev/" target="_blank" rel="noreferrer noopener">Mint in the publish wizard<span aria-hidden="true"> ↗</span></a>
+                <a href="https://app.openfilebot.org/" target="_blank" rel="noreferrer noopener">Mint in the publish wizard<span aria-hidden="true"> ↗</span></a>
                 <a href="https://wizard.openzeppelin.com/" target="_blank" rel="noreferrer noopener">
                   OpenZeppelin Wizard<span aria-hidden="true"> ↗</span>
                 </a>
@@ -179,7 +179,7 @@ import '../../styles/threshold.css'
               </div>
               <p class="path-step-detail">
                 The external routes are widely used third parties, not endorsements or integrations.
-                For assets deployed outside the wizard, Haven never sees the deployment; it only ever
+                For assets deployed outside the wizard, OpenFileBot never sees the deployment; it only ever
                 reads the finished contract.
               </p>
               <Explain term="What does deploying cost?">
@@ -189,7 +189,7 @@ import '../../styles/threshold.css'
                   dramatically cheaper on Base or Optimism than on Ethereum mainnet.
                 </p>
                 <p>
-                  Haven reads gates on all three, so the chain is your decision and cost is a fair
+                  OpenFileBot reads gates on all three, so the chain is your decision and cost is a fair
                   basis for making it.
                 </p>
               </Explain>
@@ -214,82 +214,58 @@ import '../../styles/threshold.css'
     {/* ── Step 3 · publish ────────────────────────────────────────────────── */}
     <section class="act act-pad-tall" data-tone="stock" aria-labelledby="then-title">
       <div class="act-body frame">
-        <SectionHead folio="3" running="Then publish into it" annotation="One blocked step" />
+        <SectionHead folio="3" running="Then publish into it" annotation="Live on Filecoin & Arkiv" />
 
         <h2 class="statement-headline optical-hang" id="then-title">
           <span class="mask-line" data-reveal><span>The gate is the easy part.</span></span>
         </h2>
 
         <p class="lede" data-reveal style="--delay: 100ms">
-          With a gate chosen and a threshold set, founding is finished — what remains is publishing.
-          Either release it in stages, with each stage unlocking as your token climbs, or publish it
-          whole, which is the same work for you as for anyone else contributing to a community's
-          archive.
+          Once you choose a token or NFT contract and a minimum balance threshold, your DataDAO gate is ready. Ask OpenFileBot in chat or run the local publisher to encrypt files under that gate, pin them to Filecoin, and index them on Arkiv Network.
         </p>
 
         <ol class="path-steps" data-reveal style="--delay: 160ms">
           <li class="path-step">
             <span class="folio">1</span>
             <div>
-              <h3 class="path-step-title">Or gate the drop itself</h3>
+              <h3 class="path-step-title">Stage releases or publish all at once</h3>
               <p class="path-step-body">
-                If what you are founding is a single release rather than an ongoing archive, the gate
-                can be the release schedule: stages that unlock as your token's market cap crosses
-                rungs you set. The lock screen becomes the promotion — a public progress bar counting
-                down to the next unlock, visible to everyone, openable only by holders past each rung.
+                You can lock an entire archive behind a fixed token balance, or stage a drop so tracks and videos unlock automatically as your community token reaches market-cap milestones.
               </p>
-              <div class="path-links">
-                <a href="https://haven.pinme.dev/" target="_blank" rel="noreferrer noopener">
-                  Publish a drip<span aria-hidden="true"> ↗</span>
-                </a>
-              </div>
             </div>
           </li>
 
           <li class="path-step">
             <span class="folio">2</span>
             <div>
-              <h3 class="path-step-title">Follow the publisher's path</h3>
+              <h3 class="path-step-title">Encrypt and pin to Filecoin</h3>
               <p class="path-step-body">
-                FIL for Filecoin gas, USDFC for the storage, {ARKIV_GAS.symbol} for gas on the index,
-                and <code>haven-cli</code> to encrypt locally and pin the ciphertext. Your gate address
-                and threshold are parameters to that process, not a separate registration.
+                Pass your gate chain, token address, and threshold when publishing. Files are encrypted under DFINITY ICP (VetKD) and pinned to Filecoin Warm Storage settled in USDFC.
               </p>
               <div class="path-links">
-                <a href="/docs/threshold/publish">The publisher's path →</a>
+                <a href="/docs/threshold/publish">See publishing steps &amp; balances →</a>
               </div>
             </div>
           </li>
 
-          <li class="path-step path-step-blocked">
+          <li class="path-step">
             <span class="folio">3</span>
             <div>
               <h3 class="path-step-title">
-                Announce it
-                <span class="label path-blocked-mark">{ARKIV.statusShort}</span>
+                Publish metadata to Arkiv Network
+                <span class="label">{ARKIV.statusShort}</span>
               </h3>
               <p class="path-step-body">
-                Registering your archive as an entity in Arkiv — a transaction paid in{' '}
-                {ARKIV_GAS.symbol} — is what makes it findable — it binds the
-                archive to your key, records its piece CIDs, and lets the index attribute the bytes to
-                your community. The protocol requires this layer; it is how any client knows your
-                archive exists.
-              </p>
-              <p class="path-step-detail">
-                Arkiv retired its {ARKIV.codename} testnet on {ARKIV.retiredOn} and the next public
-                one is expected {ARKIV.nextPublicTestnet}, so there is currently nowhere to write the
-                entity. Your archive would still exist, still be encrypted, still be proven, and still
-                open for anyone holding the gate asset who knows where to look — what waits on the
-                index is discovery.
+                Writing the entity record to Arkiv Network ({ARKIV.codename} DB-Chain) connects your encrypted Filecoin CIDs to your DataDAO token gate so any holder can discover and open the archive right in their browser.
               </p>
               <dl class="path-facts">
                 <div>
-                  <dt class="label">Retired endpoint</dt>
+                  <dt class="label">Live RPC</dt>
                   <dd class="addr">{ARKIV.rpc}</dd>
                 </div>
                 <div>
-                  <dt class="label">Next public testnet</dt>
-                  <dd>{ARKIV.nextPublicTestnet}</dd>
+                  <dt class="label">Explorer &amp; Faucet</dt>
+                  <dd class="addr">{ARKIV.faucet}</dd>
                 </div>
               </dl>
             </div>
@@ -297,8 +273,8 @@ import '../../styles/threshold.css'
         </ol>
 
         <div class="threshold-actions" data-reveal style="--delay: 240ms">
-          <Action href="/docs/threshold/publish" variant="sealed" size="large">Go to the publisher's path</Action>
-          <Action href="/docs/atlas" variant="keyline" glyph="none">See existing communities</Action>
+          <Action href="/docs/threshold/publish" variant="sealed" size="large">Go to publishing check</Action>
+          <Action href="/docs/atlas" variant="keyline" glyph="none">Explore live DataDAOs</Action>
         </div>
       </div>
     </section>

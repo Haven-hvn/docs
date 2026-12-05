@@ -1,59 +1,39 @@
 ---
-title: arkiv-chain — the index
-summary: A Rust execution node running a modified reth, with entity state held in a precompile-addressed trie and queried via a custom JSON-RPC namespace.
-part: Surfaces
-folio: 'III.01'
+title: Arkiv Network — metadata index
+summary: How OpenFileBot publishes searchable file records to Arkiv Network (Rabdi DB-Chain) — the public metadata destination, never the file host.
+part: Storage & Index
 order: 1
-status: settled
-epigraph: An index that lives in a state root cannot be edited without leaving a proof that it was.
-sources:
-  - docs/architecture/05-arkiv-chain.md
-  - docs/entities/ENTITY_SHAPE.md
 ---
 
 import { ARKIV } from '../../lib/chains.ts'
 
-## Role in the protocol
+**Arkiv Network is OpenFileBot's metadata destination — not the file source and not the storage host.**
 
-Arkiv is the metadata layer. It holds entity records — keys, attributes, content types, payloads — in an Ethereum-compatible state trie, indexed by roaring64 bitmaps and an adaptive radix tree. It does not hold encrypted media bytes (those are on Filecoin), decryption keys (those derive on ICP), or balance proofs (those live on EVM L1s). Its sole responsibility is making the catalogue queryable.
+When you ask OpenFileBot for music, video, or documents, the agent acquires the files from external sources, encrypts and pins the bytes to **Filecoin**, and then writes a structured entity record to **Arkiv Network** so browsers and apps can search, filter, and open the release.
 
-The precompile address is `0x4400000000000000000000000000000000000044`. All writes pass through it; there is no deployed Solidity implementation behind the address. The precompile decodes calldata directly, validates constraints (charset, types, ownership, liveness), mutates the trie, and emits `EntityOperation` events.
+## Live network: Rabdi DB-Chain
 
-## Current operational status
+OpenFileBot connects to Arkiv Network's live **Rabdi DB-Chain** public testnet:
 
-Arkiv has no public network. The former node at `{ARKIV.rpc}` returns 503: {ARKIV.codename} was retired on {ARKIV.retiredOn}, and the next public testnet is expected {ARKIV.nextPublicTestnet}. Because Arkiv holds metadata only, the consequence is narrow: entity records cannot presently be resolved. Storage, proofs, payment, and gating are all on separate networks and are unaffected.
+- **RPC Endpoint:** `{ARKIV.rpc}`
+- **Explorer & Faucet:** `{ARKIV.explorer}` (`{ARKIV.faucet}`)
+- **Entity Precompile:** `{ARKIV.precompile}`
 
-## Write path
+You can query the live entity count on Rabdi at any time (currently over 200,000 indexed entities) from the [Network](/docs/atlas) page or via `curl`.
 
-Writes are standard EVM transactions addressed to `0x44…0044`. The precompile decodes the calldata as `execute(Operation[])`, processes the batch atomically, and charges gas. Six operation types are supported:
+## Why Arkiv instead of a private Postgres database?
 
-| Code | Operation | Effect |
-| --- | --- | --- |
-| 1 | CREATE | Allocates an entity key in the trie |
-| 2 | UPDATE | Replaces attributes or payload |
-| 3 | EXTEND | Increases the blocks-to-live |
-| 4 | TRANSFER | Moves ownership to a new address |
-| 5 | DELETE | Removes the entity from the trie |
-| 6 | EXPIRE | Marks an entity as lapsed (system-triggered) |
+If OpenFileBot stored its catalogue in a private SQL database, shutting down one server would make every shared archive unsearchable. Arkiv Network stores entity records directly inside an Ethereum-compatible state trie (`crates/arkiv-entitydb`) indexed by `roaring64` bitmaps and an adaptive radix tree:
 
-Ownership and liveness are enforced at precompile execution time. An expired entity cannot be updated; a non-owner cannot transfer. Errors surface as Solidity-style reverts with typed selectors: `EntityNotFound`, `NotOwner`, `EntityExpired`, `Ident32InvalidByte`.
+- **Zero external indexers:** The chain's `stateRoot` commits directly to every entity and attribute.
+- **Fast, free reads:** Browsers and apps search the catalogue directly over CORS-open JSON-RPC (`arkiv_query`, `arkiv_getEntityCount`, `arkiv_getBlockTiming`) using `@arkiv-network/sdk` — reading costs zero gas and needs no API key.
+- **Atomic writes:** OpenFileBot writes or updates metadata via standard EVM transactions to `{ARKIV.precompile}` (`execute(Operation[])`), supporting `CREATE`, `UPDATE`, `EXTEND`, `TRANSFER`, `DELETE`, and `EXPIRE`.
 
-## Read path
+## What lives on Arkiv vs. Filecoin
 
-Reads bypass `eth_call` entirely. The `arkiv_*` JSON-RPC namespace exposes direct trie access through the `arkiv-entitydb` crate:
-
-- `arkiv_query` — structured query against attributes (equality, range via ART index), returns matching entities.
-- `arkiv_getEntityCount` — global counter, useful for diagnostics.
-- `arkiv_getBlockTiming` — block production statistics.
-
-The SDK `@arkiv-network/sdk` version `0.7.0` wraps these as a `PublicArkivClient` — used by `haven-dapp` (`src/lib/arkiv.ts`) and `haven-cli` (`arkiv_sync.py`).
-
-## State storage
-
-The trie is the database. There is no external indexer, no Postgres shadow, and no event-sourcing layer. The `stateRoot` committed in each block header is the canonical digest of all entity state. This means any Arkiv full node can independently verify the catalogue's integrity by replaying the chain — there is no trust assumption beyond consensus.
-
-Per-caller nonces and a global entity counter live in a system account, lazily materialised (nonce bumped to 1 on first use) to avoid EIP-161 pruning.
-
-## How surfaces consume it
-
-`haven-dapp` and `haven-cli` are the two surfaces that speak directly to Arkiv. The mobile and canister surfaces do not — `haven-mobile` discovers content via the dapp's cache, and `haven-aol` has no Arkiv dependency at all. This means the canister can derive keys even while the index is offline, which is the current operating state.
+| Stored on **Arkiv Network** (Metadata Index) | Stored on **Filecoin** (Content-Addressed Storage) |
+| --- | --- |
+| Title, artist/creator, duration, MIME type | Encrypted media & file chunks (`AES-256-GCM`) |
+| Filecoin Piece CID & root CID references | CAR archives & Merkle trees |
+| Token-gate rules (`chain`, `token`, `threshold`) | Provable Data Possession (PDP) cryptographic proofs |
+| Encryption envelope headers (`GateMetadataV3`) | USDFC storage deal escrow (`FilecoinPay`) |

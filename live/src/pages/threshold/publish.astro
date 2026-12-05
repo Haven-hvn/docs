@@ -60,19 +60,15 @@ const mainnet = ledger.mainnet
     {/* ── Readiness ───────────────────────────────────────────────────────── */}
     <section class="act act-pad-tall" data-tone="stock" aria-labelledby="ready-title">
       <div class="act-body frame">
-        <SectionHead folio="1" running="Check what you hold" annotation="Live on Filecoin" />
+        <SectionHead folio="1" running="Check readiness" annotation="Live on Filecoin & Arkiv" />
 
         <h2 class="statement-headline optical-hang" id="ready-title">
-          <span class="mask-line" data-reveal><span>Three balances</span></span>
-          <span class="mask-line" data-reveal style="--delay: 90ms"><span>and one index.</span></span>
+          <span class="mask-line" data-reveal><span>Check your publishing</span></span>
+          <span class="mask-line" data-reveal style="--delay: 90ms"><span>wallet balances.</span></span>
         </h2>
 
         <p class="lede" data-reveal style="--delay: 100ms">
-          Publishing spends on three chains: native FIL for Filecoin transactions, USDFC for the
-          storage itself, and GLM for gas on Arkiv, because registering an archive in the index is a
-          transaction too. All three are ordinary balances and all three are read live below. The
-          fourth requirement — the index entry — is equally required, and is the one thing here that
-          is ours to finish rather than yours.
+          Whether OpenFileBot's agent pins on your behalf or you run the local CLI yourself, publishing settles directly on open networks: native FIL for Filecoin gas, USDFC for provable Warm Storage deals, and gas on Arkiv Network ({ARKIV.codename} faucet available for free testing) to register searchable metadata.
         </p>
 
         <div data-reveal style="--delay: 180ms">
@@ -87,7 +83,7 @@ const mainnet = ledger.mainnet
             </p>
             <p>
               Storage is a different bill entirely: you are renting durable space and paying the
-              provider to keep proving it still holds your bytes. Haven settles that in USDFC, held in
+              provider to keep proving it still holds your bytes. OpenFileBot settles that in USDFC, held in
               escrow for the life of the deal rather than paid upfront to anyone.
             </p>
           </Explain>
@@ -98,7 +94,7 @@ const mainnet = ledger.mainnet
               in it so a deal does not get more or less expensive as FIL moves.
             </p>
             <p>
-              You mint it against FIL collateral rather than buying it from Haven — we never take
+              You mint it against FIL collateral rather than buying it from OpenFileBot — we never take
               custody of it, and never receive it.
             </p>
           </Explain>
@@ -109,41 +105,35 @@ const mainnet = ledger.mainnet
     {/* ── The steps ───────────────────────────────────────────────────────── */}
     <section class="act act-pad-tall" data-tone="void" aria-labelledby="steps-title">
       <div class="act-body frame">
-        <SectionHead folio="2" running="The sequence" annotation="Six steps, one waiting on us" />
+        <SectionHead folio="2" running="The sequence" annotation="Six steps end-to-end" />
 
         <h2 class="statement-headline optical-hang" id="steps-title">
-          <span class="mask-line" data-reveal><span>Five steps you can take</span></span>
-          <span class="mask-line" data-reveal style="--delay: 90ms"><span>now, and one we owe you.</span></span>
+          <span class="mask-line" data-reveal><span>From local files to a</span></span>
+          <span class="mask-line" data-reveal style="--delay: 90ms"><span>shareable browser link.</span></span>
         </h2>
 
         <ol class="path-steps path-steps-publish" data-reveal style="--delay: 160ms">
           <li class="path-step">
             <span class="folio">1</span>
             <div>
-              <h3 class="path-step-title">Get FIL for gas</h3>
+              <h3 class="path-step-title">Get FIL for Filecoin gas</h3>
               <p class="path-step-body">
-                Filecoin transactions are paid in native FIL. On the test network the faucet gives it
-                away; on mainnet you acquire it like any other asset.
+                Filecoin transactions are paid in native FIL (or free tFIL on Calibration testnet).
               </p>
               <div class="path-links">
                 <a href="https://faucet.calibnet.chainsafe-fil.io/" target="_blank" rel="noreferrer noopener">
                   Calibration faucet<span aria-hidden="true"> ↗</span>
                 </a>
               </div>
-              <p class="path-step-detail">
-                Practise on calibration first. It is the same contracts and the same commands, with
-                worthless money — there is no reason to learn this on mainnet.
-              </p>
             </div>
           </li>
 
           <li class="path-step">
             <span class="folio">2</span>
             <div>
-              <h3 class="path-step-title">Mint USDFC for storage</h3>
+              <h3 class="path-step-title">Fund USDFC for Filecoin Warm Storage</h3>
               <p class="path-step-body">
-                Storage is settled in USDFC and escrowed to the payment rails for the life of the
-                deal. The check above reads your balance of it directly from the contract.
+                Storage deals are settled in USDFC and escrowed in the Filecoin Pay contract for ongoing Provable Data Possession (PDP) proofs.
               </p>
               <dl class="path-facts">
                 <div>
@@ -151,7 +141,7 @@ const mainnet = ledger.mainnet
                   <dd class="addr">{STORAGE.mainnet.usdfc}</dd>
                 </div>
                 <div>
-                  <dt class="label">Escrow</dt>
+                  <dt class="label">Filecoin Pay</dt>
                   <dd class="addr">{STORAGE.mainnet.filecoinPay}</dd>
                 </div>
               </dl>
@@ -173,77 +163,35 @@ const mainnet = ledger.mainnet
           <li class="path-step">
             <span class="folio">3</span>
             <div>
-              <h3 class="path-step-title">Hold {ARKIV_GAS.symbol} for index gas</h3>
+              <h3 class="path-step-title">Get Arkiv gas to register metadata</h3>
               <p class="path-step-body">
-                Registering your archive in the index is a transaction on an L3, and that chain's gas
-                is {ARKIV_GAS.symbol} — Arkiv is Golem's chain, so it is paid for in Golem's token.
-                Readers never need any of this: querying the index is a read, and reads are free.
+                Writing your entity record to Arkiv Network ({ARKIV.codename} DB-Chain) requires a tiny amount of gas. On the public Rabdi testnet, the Arkiv Hub faucet dispenses it for free; reading and searching the index is always free.
               </p>
-              <dl class="path-facts">
-                <div>
-                  <dt class="label">{ARKIV_GAS.name}</dt>
-                  <dd class="addr">{ARKIV_GAS.address}</dd>
-                </div>
-                <div>
-                  <dt class="label">Held on</dt>
-                  <dd>{CHAINS[ARKIV_GAS.chain].name}</dd>
-                </div>
-              </dl>
-              <p class="path-step-detail">
-                The check above reads your mainnet balance, which is what you acquire and bridge. The
-                balance on the L3 itself cannot be read while its devnet is offline — so that figure
-                is reported for what it is, not dressed up as an L3 reading.
-              </p>
-              <Explain term="Why does this need a third token?">
-                <p>
-                  Because three different networks are doing three different jobs, and each charges in
-                  its own currency. Filecoin stores the bytes and charges FIL for transactions plus
-                  USDFC for the storage. Arkiv indexes the archive and charges GLM.
-                </p>
-                <p>
-                  Haven issues none of them and receives none of them. That is the cost of not having
-                  a company in the middle: you pay the networks directly, and nobody marks it up.
-                </p>
-              </Explain>
+              <div class="path-links">
+                <a href={ARKIV.faucet} target="_blank" rel="noreferrer noopener">
+                  Arkiv Hub Faucet ({ARKIV.codename})<span aria-hidden="true"> ↗</span>
+                </a>
+              </div>
             </div>
           </li>
 
           <li class="path-step">
             <span class="folio">4</span>
             <div>
-              <h3 class="path-step-title">Install the publisher</h3>
+              <h3 class="path-step-title">Ask OpenFileBot or run the local CLI</h3>
               <p class="path-step-body">
-                <code>haven-cli</code> is the only surface in the protocol that encrypts. It runs on
-                your own machine, seals media under the gate parameters, and submits ciphertext. It
-                has no decryption path at all — that belongs to readers.
+                For remote releases, just ask OpenFileBot in encrypted XMTP chat and its autonomous agent pipeline handles steps 4–6 for you. For raw studio masters on your own disk, install the local CLI so plaintext never leaves your machine:
               </p>
-              <pre class="code-plate"><code>pip install haven-cli</code></pre>
-              <p class="path-step-detail">
-                Python 3.11 or newer, or the published container. Local SQLite only: no hosted queue,
-                no shared database, no account with us.
-              </p>
-              <Explain term="Why a command-line tool and not a website?">
-                <p>
-                  Because encryption has to happen where the plaintext already is. A website that
-                  encrypted your masters would first have to receive them — at which point the
-                  promise is broken, regardless of what the site does next.
-                </p>
-                <p>
-                  Running it locally is the only arrangement in which we genuinely never see your
-                  media. The inconvenience is the guarantee.
-                </p>
-              </Explain>
+              <pre class="code-plate"><code>pip install publisher-cli</code></pre>
             </div>
           </li>
 
           <li class="path-step">
             <span class="folio">5</span>
             <div>
-              <h3 class="path-step-title">Encrypt and pin</h3>
+              <h3 class="path-step-title">Encrypt locally &amp; pin to Filecoin</h3>
               <p class="path-step-body">
-                The publisher encrypts, then submits the ciphertext to the Filecoin pin contracts.
-                From that moment the network proves possession on a cycle, and the bytes become
-                measurable — leaf count times thirty-two, the same arithmetic the contract itself uses.
+                Files are sealed in 256 KiB AES-256-GCM chunks under DFINITY ICP (VetKD) and pinned to Filecoin Warm Storage with continuous PDP possession proofs.
               </p>
               <dl class="path-facts">
                 <div>
@@ -259,47 +207,27 @@ const mainnet = ledger.mainnet
                   <dd class="addr">{STORAGE.mainnet.pdpVerifier}</dd>
                 </div>
               </dl>
-              <p class="path-step-detail">
-                Those figures are the whole network, captured from {CHAINS.filecoin.name} — your
-                archive joins them and can be counted the same way.
-              </p>
             </div>
           </li>
 
-          {/* The step that cannot be completed. Drawn, not hidden. */}
-          <li class="path-step path-step-blocked">
+          <li class="path-step">
             <span class="folio">6</span>
             <div>
               <h3 class="path-step-title">
-                Register the entity
-                <span class="label path-blocked-mark">{ARKIV.statusShort}</span>
+                Index metadata on Arkiv Network
+                <span class="label">{ARKIV.statusShort}</span>
               </h3>
               <p class="path-step-body">
-                The final step writes an entity to Arkiv — the L3 index that binds an archive to its
-                community and records its piece CIDs. This is a required part of the protocol, not an
-                enhancement: the entity is what lets a reader's client discover the archive at all,
-                and what lets the index attribute its bytes to a community.
-              </p>
-              <p class="path-step-detail">
-                There is no public Arkiv network to write to: {ARKIV.codename} was retired on{' '}
-                {ARKIV.retiredOn}, taking its faucet, explorer and RPC with it, and the next public
-                testnet is expected {ARKIV.nextPublicTestnet}. Everything before this step works —
-                media encrypts, bytes pin, proofs run, payment settles and keys derive. An archive
-                stored today holds and opens; it is simply not yet discoverable, and becomes so once a
-                public index exists.
+                Finally, OpenFileBot writes the entity record (title, MIME type, Filecoin CID, and optional DataDAO token-gate rules) to Arkiv Network ({ARKIV.codename}) and returns a shareable link backed by a persistent CID that anyone eligible can open in a browser tab.
               </p>
               <dl class="path-facts">
                 <div>
-                  <dt class="label">Retired endpoint</dt>
+                  <dt class="label">Live RPC</dt>
                   <dd class="addr">{ARKIV.rpc}</dd>
                 </div>
                 <div>
-                  <dt class="label">Faucet, by convention</dt>
+                  <dt class="label">Explorer &amp; Faucet</dt>
                   <dd class="addr">{ARKIV.faucet}</dd>
-                </div>
-                <div>
-                  <dt class="label">Next public testnet</dt>
-                  <dd>{ARKIV.nextPublicTestnet}</dd>
                 </div>
               </dl>
             </div>
@@ -307,8 +235,8 @@ const mainnet = ledger.mainnet
         </ol>
 
         <div class="threshold-actions" data-reveal style="--delay: 240ms">
-          <Action href="/docs/threshold/found" variant="sealed" size="large">Start your own archive</Action>
-          <Action href="/docs/codex/clients" variant="keyline" glyph="none">Read the client spec</Action>
+          <Action href="/docs/threshold/found" variant="sealed" size="large">Start a DataDAO</Action>
+          <Action href="/docs/codex/clients" variant="keyline" glyph="none">Read the client docs</Action>
         </div>
       </div>
     </section>

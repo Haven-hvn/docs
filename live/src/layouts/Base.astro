@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 import '../styles/theme.css'
 import '../styles/base.css'
@@ -24,7 +23,7 @@ const { title, description, world = 'record', bare = false } = Astro.props
 const pageTitle =
   title === HAVEN.name ? `${HAVEN.name} — ${HAVEN.descriptor}` : `${title} · ${HAVEN.name}`
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://haven.network')
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://openfilebot.org')
 const isObservatory = world === 'observatory'
 
 /**
@@ -33,35 +32,42 @@ const isObservatory = world === 'observatory'
  * it, then display preferences.
  */
 const paletteEntries: PaletteEntry[] = [
-  { group: 'Surfaces', label: 'Home', hint: 'The argument, in eight parts', href: '/docs/', keywords: 'home landing index' },
-  { group: 'Surfaces', label: 'Index', hint: 'Live observatory of communities and storage', href: '/docs/atlas', keywords: 'map 3d visualisation observatory' },
-  { group: 'Surfaces', label: 'Docs', hint: 'Protocol documentation', href: '/docs/codex', keywords: 'docs documentation reference' },
-  { group: 'Surfaces', label: 'Start', hint: 'Three ways in — read, publish, found', href: '/docs/threshold', keywords: 'onboarding join enrol enroll start begin get started' },
-  { group: 'Start', label: 'Read an archive', hint: 'Path A · the reader', href: '/docs/threshold/read', keywords: 'lurker watch join community nft buy acquire opensea eligibility check address' },
-  { group: 'Start', label: 'Publish an archive', hint: 'Path B · the publisher', href: '/docs/threshold/publish', keywords: 'upload publish fil gas usdfc storage cli encrypt pin' },
-  { group: 'Start', label: 'Start an archive', hint: 'Path C · the founder', href: '/docs/threshold/found', keywords: 'found create own token nft gate deploy contract threshold community' },
+  { group: 'Pages', label: 'Home', hint: 'OpenFileBot — Autonomous Media & File Agent', href: '/docs/', keywords: 'home landing index' },
+  { group: 'Pages', label: 'Apps', hint: 'Read-only viewers: Desktop, Music, Video, Imageboard, Feed, Rhythm Game', href: '/docs/apps', keywords: 'apps viewers desktop music video imageboard feed rhythm game android' },
+  { group: 'Pages', label: 'Network', hint: 'Live view of DataDAOs and Filecoin storage', href: '/docs/atlas', keywords: 'map 3d visualisation network atlas' },
+  { group: 'Pages', label: 'Docs', hint: 'How OpenFileBot works under the hood', href: '/docs/codex', keywords: 'docs documentation reference codex' },
+  { group: 'Pages', label: 'Start', hint: 'Open, publish, or start a DataDAO archive', href: '/docs/threshold', keywords: 'onboarding join start begin get started' },
+  { group: 'Browser Apps', label: 'Desktop', hint: 'Browser · All-in-one workspace', href: 'https://web3-desktop.pinme.dev/', keywords: 'browser desktop workspace explorer' },
+  { group: 'Browser Apps', label: 'Music Player', hint: 'Browser · Lossless audio streaming', href: 'https://haven-tunes.pinme.dev/', keywords: 'browser music audio flac mp3 player' },
+  { group: 'Browser Apps', label: 'Video Player', hint: 'Browser · Encrypted video streaming', href: 'https://haven.pinme.dev/', keywords: 'browser video film streaming mp4 player' },
+  { group: 'Browser Apps', label: 'Imageboard', hint: 'Browser · Visual chronological grid', href: 'https://fairhaven.pinme.dev/', keywords: 'browser imageboard board gallery' },
+  { group: 'Browser Apps', label: 'Community Feed', hint: 'Browser · Ranked list view', href: 'https://redhaven.pinme.dev/', keywords: 'browser feed forum reddit list' },
+  { group: 'Browser Apps', label: 'Rhythm Game', hint: 'Browser · StepMania / DDR song packs', href: 'https://feetonfire.pinme.dev/', keywords: 'browser rhythm game stepmania ddr dance' },
+  { group: 'Mobile (Android)', label: 'Music & Video Player', hint: 'Android · Phones, tablets & laptops', href: '/docs/apps#mobile-apps', keywords: 'android mobile laptop offline apk player' },
+  { group: 'Mobile (Android)', label: 'Offline File & Media Viewer', hint: 'Android · Offline cache', href: '/docs/apps#mobile-apps', keywords: 'android mobile viewer pdf audio video' },
+  { group: 'Start', label: 'Open a shared archive', hint: 'Check token gates & watch', href: '/docs/threshold/read', keywords: 'watch join community nft buy eligibility check address' },
+  { group: 'Start', label: 'Publish & pin files', hint: 'Filecoin + Arkiv readiness', href: '/docs/threshold/publish', keywords: 'upload publish fil gas usdfc storage cli encrypt pin' },
+  { group: 'Start', label: 'Start a DataDAO', hint: 'Test any token or NFT contract', href: '/docs/threshold/found', keywords: 'found create own token nft gate deploy contract community' },
 
-  { group: 'Docs', label: 'What Haven is', hint: 'Foundations · I.01', href: '/docs/codex/what-haven-is' },
-  { group: 'Docs', label: 'What Haven refuses to know', hint: 'Foundations · I.02', href: '/docs/codex/threat-model', keywords: 'threat model privacy' },
-  { group: 'Docs', label: 'Four networks, one rule set', hint: 'Foundations · I.03', href: '/docs/codex/layers' },
-  { group: 'Docs', label: 'The access rule', hint: 'The Rule Set · II.01', href: '/docs/codex/the-gate', keywords: 'balance authorisation holder' },
-  { group: 'Docs', label: 'Key derivation and epochs', hint: 'The Rule Set · II.02', href: '/docs/codex/key-derivation', keywords: 'vetkd epoch' },
-  { group: 'Docs', label: 'The entity shape', hint: 'The Rule Set · II.03', href: '/docs/codex/entity-shape', keywords: 'ident32 mime128 attributes' },
-  { group: 'Docs', label: 'Attestation and holder identity', hint: 'The Rule Set · II.04', href: '/docs/codex/attestation' },
-  { group: 'Docs', label: 'arkiv-chain — the index', hint: 'Surfaces · III.01', href: '/docs/codex/arkiv-chain' },
-  { group: 'Docs', label: 'haven-aol — keys and access', hint: 'Surfaces · III.02', href: '/docs/codex/haven-aol' },
-  { group: 'Docs', label: 'dapp, cli, mobile — the clients', hint: 'Surfaces · III.03', href: '/docs/codex/clients' },
-  { group: 'Docs', label: 'Candid and typed data', hint: 'Contracts · IV.01', href: '/docs/codex/candid-and-typed-data' },
-  { group: 'Docs', label: 'Verify it yourself', hint: 'Operations · V.01', href: '/docs/codex/verify-it-yourself', keywords: 'curl rpc check' },
+  { group: 'Docs', label: 'What OpenFileBot is', hint: 'Overview', href: '/docs/codex/what-haven-is', keywords: 'agent xmtp overview' },
+  { group: 'Docs', label: 'Privacy and encryption', hint: 'Overview', href: '/docs/codex/threat-model', keywords: 'threat model privacy encryption' },
+  { group: 'Docs', label: 'Open networks underneath', hint: 'Overview', href: '/docs/codex/layers', keywords: 'filecoin arkiv icp evm xmtp' },
+  { group: 'Docs', label: 'Token-gated DataDAOs', hint: 'Encryption & Access', href: '/docs/codex/the-gate', keywords: 'balance authorisation holder datadao' },
+  { group: 'Docs', label: 'Serverless decryption keys (VetKD)', hint: 'Encryption & Access', href: '/docs/codex/key-derivation', keywords: 'vetkd epoch encryption' },
+  { group: 'Docs', label: 'Arkiv metadata schema', hint: 'Storage & Index', href: '/docs/codex/entity-shape', keywords: 'ident32 mime128 attributes arkiv' },
+  { group: 'Docs', label: 'Holder identity and attestations', hint: 'Encryption & Access', href: '/docs/codex/attestation' },
+  { group: 'Docs', label: 'Arkiv Network — metadata index', hint: 'Storage & Index', href: '/docs/codex/arkiv-chain', keywords: 'rabdi arkiv index' },
+  { group: 'Docs', label: 'DFINITY ICP VetKD canister', hint: 'Encryption & Access', href: '/docs/codex/haven-aol' },
+  { group: 'Docs', label: 'Browser desktop, CLI, and mobile', hint: 'Clients & Interfaces', href: '/docs/codex/clients', keywords: 'desktop web cli android' },
+  { group: 'Docs', label: 'API & EIP-712 reference', hint: 'Reference', href: '/docs/codex/candid-and-typed-data', keywords: 'candid eip712 api' },
+  { group: 'Docs', label: 'Verify it yourself', hint: 'Reference', href: '/docs/codex/verify-it-yourself', keywords: 'curl rpc check' },
 
-  { group: 'Verify', label: 'Access canister', hint: ICP.canister, href: ICP.dashboard },
-  { group: 'Verify', label: 'Pin service', hint: STORAGE.mainnet.warmStorage, href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.warmStorage) },
-  { group: 'Verify', label: 'Payment rails', hint: STORAGE.mainnet.filecoinPay, href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.filecoinPay) },
+  { group: 'Verify', label: 'VetKD canister (ICP)', hint: ICP.canister, href: ICP.dashboard },
+  { group: 'Verify', label: 'Warm Storage contract', hint: STORAGE.mainnet.warmStorage, href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.warmStorage) },
+  { group: 'Verify', label: 'Filecoin Pay', hint: STORAGE.mainnet.filecoinPay, href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.filecoinPay) },
   { group: 'Verify', label: 'USDFC', hint: STORAGE.mainnet.usdfc, href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.usdfc) },
   { group: 'Verify', label: 'Ethereum', hint: CHAINS.ethereum.rpc, href: CHAINS.ethereum.explorer },
-  { group: 'Verify', label: 'Arkiv node', hint: ARKIV.statusShort, href: ARKIV.rpc },
-
-  { group: 'Display', label: 'Switch edition', hint: 'Paper or ink', action: 'edition', keywords: 'dark light theme invert' },
+  { group: 'Verify', label: 'Arkiv Hub (Rabdi)', hint: ARKIV.statusShort, href: ARKIV.explorer },
 ]
 ---
 
@@ -80,16 +86,16 @@ const paletteEntries: PaletteEntry[] = [
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content={isObservatory ? 'dark' : 'light'} />
 
-    {/* Self-hosted, subset and metric-matched at build time by Astro's font
-        pipeline. The two faces that render above the fold are preloaded; the
-        ledger face is not, because it appears in small quantities. */}
-    <Font cssVariable="--font-editorial" preload />
-    <Font cssVariable="--font-institution" preload />
-    <Font cssVariable="--font-ledger" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
 
     <ClientRouter />
 

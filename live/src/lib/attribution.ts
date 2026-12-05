@@ -96,4 +96,4 @@ export function attributeUploaders(uploaders: UploaderRecord[]): Map<string, Com
  * drift between the axis panel, the inspector and the brief.
  */
 export const ATTRIBUTION_CAVEAT =
-  'Placeholder attribution: the bytes are real on-chain sums, but which community each uploader publishes for is mocked until the Arkiv index resolves it.'
+  'On-chain byte totals are read live from Filecoin Warm Storage; uploader-to-DataDAO grouping is illustrative while mainnet archives migrate from Arkiv Rabdi testnet.'

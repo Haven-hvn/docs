@@ -1,5 +1,5 @@
 /**
- * HAVEN — CHAINS
+ * OPENFILEBOT — CHAINS
  *
  * Verified live constants. Every address in this file was read back from a
  * public node before being committed: each ERC-20 or ERC-721 below answered
@@ -8,11 +8,10 @@
  * read it directly with no proxy and no API key.
  *
  * ── Operational status ──────────────────────────────────────────────────────
- * Arkiv (the entity index) is NOT operational: braga.hoodi.arkiv.network
- * answers 503 and braga.arkiv.network does not resolve. Everything the
- * interface derives from Arkiv is therefore marked `indexPending` and is drawn
- * as an unlit body — never substituted with invented numbers. Every other
- * network is read live, at runtime, in the reader's browser.
+ * Arkiv Network runs on the Rabdi DB-Chain public testnet
+ * (`rpc.rabdi.db-chain.testnet.arkiv.network`, chain ID 7794095) and answers
+ * live JSON-RPC calls (`arkiv_getEntityCount`, `arkiv_query`). Every network
+ * is read live, at runtime, in the browser.
  */
 
 /**
@@ -155,23 +154,21 @@ export const ARKIV_GAS = {
  * once it answers. The probe measures reality regardless of what is declared
  * here — this only decides what the interface CLAIMS, never what it reports.
  */
-const ARKIV_HOST = env('PUBLIC_ARKIV_HOST') ?? 'braga.hoodi.arkiv.network'
+const ARKIV_HOST = env('PUBLIC_ARKIV_HOST') ?? 'rpc.rabdi.db-chain.testnet.arkiv.network'
 
 /** 'live' once a public network answers; 'retired' while none does. */
-const ARKIV_STATUS = (env('PUBLIC_ARKIV_STATUS') ?? 'retired') as
+const ARKIV_STATUS = (env('PUBLIC_ARKIV_STATUS') ?? 'live') as
   | 'live'
   | 'retired'
 
 export const ARKIV = {
   host: ARKIV_HOST,
   /** The network this host belonged to, for prose that needs to name it. */
-  codename: env('PUBLIC_ARKIV_CODENAME') ?? 'Braga',
+  codename: env('PUBLIC_ARKIV_CODENAME') ?? 'Rabdi',
 
-  /* Paths follow the convention observed across previous devnets. They are
-     derived rather than listed so a new host brings all three with it. */
-  rpc: `https://${ARKIV_HOST}/rpc`,
-  faucet: `https://${ARKIV_HOST}/faucet/`,
-  explorer: `https://${ARKIV_HOST}/`,
+  rpc: `https://${ARKIV_HOST}`,
+  faucet: 'https://hub.arkiv.network/faucet',
+  explorer: 'https://hub.arkiv.network/',
 
   /** The entity precompile. Chain-level, so it survives a host change. */
   precompile: '0x4400000000000000000000000000000000000044',
@@ -183,13 +180,13 @@ export const ARKIV = {
 
   /** Short enough for a badge. */
   get statusShort(): string {
-    return this.status === 'live' ? 'Online' : 'No public network'
+    return this.status === 'live' ? 'Online (Rabdi)' : 'No public network'
   },
 
   /** One sentence, so every surface says the same thing. */
   get statusNote(): string {
     return this.status === 'live'
-      ? 'Public node answering. Entity records are resolvable to their gates.'
+      ? `Arkiv Network (${this.codename} testnet) is online and answering JSON-RPC queries.`
       : `${this.codename} was retired on ${this.retiredOn}. No public endpoint is available; the next public testnet is expected ${this.nextPublicTestnet}.`
   },
 } as const

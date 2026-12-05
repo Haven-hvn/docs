@@ -317,17 +317,17 @@ export interface Station {
 export const STATIONS: readonly Station[] = [
   {
     id: 'arkiv',
-    label: 'Arkiv OP L3',
-    role: 'Index',
+    label: 'Arkiv Network',
+    role: 'Metadata Index',
     angle: Math.PI * 0.75,
     elevation: 2.4,
     hue: [0.36, 0.95, 0.55],
-    operational: false,
+    operational: true,
   },
   {
     id: 'icp',
     label: 'DFINITY ICP',
-    role: 'Access checks',
+    role: 'VetKD Keys',
     angle: Math.PI * 0.25,
     elevation: 3.1,
     hue: [0.58, 0.6, 0.98],
@@ -335,8 +335,8 @@ export const STATIONS: readonly Station[] = [
   },
   {
     id: 'ethereum',
-    label: 'Any EVM',
-    role: 'Holdings',
+    label: 'Any EVM L2',
+    role: 'Token Gates',
     angle: Math.PI * 1.75,
     elevation: -2.6,
     hue: [0.99, 0.75, 0.3],
@@ -344,8 +344,8 @@ export const STATIONS: readonly Station[] = [
   },
   {
     id: 'filecoin',
-    label: 'Filecoin FEVM · IPFS',
-    role: 'Archive',
+    label: 'Filecoin',
+    role: 'Encrypted Storage',
     angle: Math.PI * 1.25,
     elevation: -3.2,
     hue: [0.44, 0.86, 0.98],

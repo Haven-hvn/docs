@@ -7,7 +7,7 @@ import { currentNetwork, onNetworkChange, type Network } from '../../../lib/netw
  * PATH C — THE FOUNDER'S KEY
  *
  * A founder does not have to deploy anything. If a community already has an NFT
- * or a token, that asset is already a key — Haven only ever asks it for a
+ * or a token, that asset is already a key — OpenFileBot only ever asks it for a
  * balance. This inspects any contract and says plainly whether it can serve.
  *
  * The findings are written for someone who has never deployed a contract. Every
@@ -126,7 +126,7 @@ export default function GateInspector() {
               <>
                 {' '}
                 Devnet is selected, but balances are read on whichever chain the contract lives on: these three are
-                the chains Haven is configured to read, so the picker does not change. A contract deployed
+                the chains OpenFileBot is configured to read, so the picker does not change. A contract deployed
                 on a test network is checked by the client that reads it, not here.
               </>
             )}
@@ -158,8 +158,8 @@ export default function GateInspector() {
                   <>An unnamed contract on {spec.name}. </>
                 )}
                 {result.usable
-                  ? 'Haven asks a key exactly one question, and this contract answers it.'
-                  : 'Haven needs a contract that reports per-address balances. See below for what was found.'}
+                  ? 'OpenFileBot asks a key exactly one question, and this contract answers it.'
+                  : 'OpenFileBot needs a contract that reports per-address balances. See below for what was found.'}
               </p>
             </div>
             <div className="threshold-verdict-actions">
@@ -221,7 +221,7 @@ export default function GateInspector() {
                   {result.standard === 'collection'
                     ? `Holding ${threshold || '1'} or more item${threshold === '1' ? '' : 's'} from the collection opens the archive.`
                     : result.decimals !== null
-                      ? `Holding ${threshold || '1'} or more whole tokens opens the archive. Haven converts for the ${result.decimals} decimals itself, so you never write base units.`
+                      ? `Holding ${threshold || '1'} or more whole tokens opens the archive. OpenFileBot converts for the ${result.decimals} decimals itself, so you never write base units.`
                       : `Holding ${threshold || '1'} or more opens the archive.`}
                 </p>
               </div>

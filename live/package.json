@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Haven — the sovereign media protocol. Marketing surface, protocol documentation, and the Atlas observatory.",
+  "description": "Haven \u2014 the sovereign media protocol. Marketing surface, protocol documentation, and the Atlas observatory.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -23,15 +23,15 @@
     "@react-three/fiber": "9.8.2",
     "@react-three/postprocessing": "3.2.2",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "d3-force": "3.0.1",
-    "motion": "14.14.0",
+    "motion": "15.0.1",
     "postprocessing": "6.39.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
     "three": "0.187.0",
-    "viem": "2.58.6"
+    "viem": "2.58.10"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -39,7 +39,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "typescript": "7.0.2"
   },
   "engines": {

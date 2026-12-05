@@ -1,71 +1,44 @@
 @import 'tailwindcss';
 
 /* ════════════════════════════════════════════════════════════════════════════
-   HAVEN — SYSTEM OF RECORD
-   Design language: "The Record & The Observatory"
-
-   Two worlds, one lightness geometry.
-
-   THE RECORD (index, codex) is an institutional document: warm archival stock,
-   engraved hairlines, numbered sections, figure plates, marginalia, tabular
-   evidence. The register is a central-bank annual report or a museum catalogue
-   raisonné — not a product page. Density is the point. Authority comes from
-   apparatus: numbering, cross-reference, citation, seal.
-
-   THE OBSERVATORY (atlas) inverts to void black. The network becomes the only
-   light source. Same token names, inverted lightness ramp, so every component
-   authored for the Record survives the flip untouched.
-
-   Colour is authored in OKLCH: the two worlds are perceptual inversions of one
-   hue geometry rather than two unrelated palettes.
+   OPENFILEBOT — UNIFIED DESIGN SYSTEM
+   Aligned with the OpenFileBot lander: crisp #fafafa body, #141414 dark chrome,
+   #6257ff electric indigo accent, Inter + Libre Baskerville + Roboto Mono.
    ════════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* ── Typefaces ─────────────────────────────────────────────────────────────
-     Registered by Astro's font pipeline (see astro.config.mjs). Three voices:
-     editorial argues, institution explains, ledger proves. */
-  --font-editorial: var(--font-editorial), 'Iowan Old Style', Georgia, serif;
-  --font-institution: var(--font-institution), 'Helvetica Neue', Arial, sans-serif;
-  --font-ledger: var(--font-ledger), 'SFMono-Regular', Menlo, monospace;
+  /* ── Typefaces ───────────────────────────────────────────────────────────── */
+  --font-editorial: 'Libre Baskerville', Georgia, serif;
+  --font-institution: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ledger: 'Roboto Mono', 'SFMono-Regular', Menlo, monospace;
   --font-sans: var(--font-institution);
   --font-serif: var(--font-editorial);
   --font-mono: var(--font-ledger); /* taste-skill-ignore: token definition — the mono face is reserved for literal code */
 
-  /* ── Stock & ink ───────────────────────────────────────────────────────────
-     Never pure white. Pure white reads as an unfinished web page; a low-chroma
-     bone at 0.972 L reads as paper that cost money without reading yellow. */
-  --color-stock: oklch(0.972 0.0009 90);
-  --color-stock-deep: oklch(0.945 0.002 90);
-  --color-stock-sunk: oklch(0.915 0.0035 90);
-  --color-stock-raised: oklch(0.993 0.0006 90);
-  --color-stock-invert: oklch(0.165 0.016 268);
+  /* ── Stock & ink ─────────────────────────────────────────────────────────── */
+  --color-stock: #fafafa;
+  --color-stock-deep: #f2f2f2;
+  --color-stock-sunk: #eae8eb;
+  --color-stock-raised: #ffffff;
+  --color-stock-invert: #141414;
 
-  /* The dim end of this ramp is constrained by contrast, not by taste: --ink-3
-     and --ink-4 both carry small labels, which WCAG treats as normal text and
-     therefore requires 4.5:1 against the stock. Measured against --color-stock
-     these land at roughly 7.6:1 and 6.4:1, and --ink-3 also clears the 7:1 bar
-     for running copy. --ink-5 is decorative only and never carries information. */
-  --color-ink: oklch(0.19 0.013 264);
-  --color-ink-2: oklch(0.4 0.014 264);
-  --color-ink-3: oklch(0.44 0.014 264);
-  --color-ink-4: oklch(0.48 0.013 264);
-  --color-ink-5: oklch(0.66 0.011 264);
+  --color-ink: #151515;
+  --color-ink-2: #3f3f46;
+  --color-ink-3: #666666;
+  --color-ink-4: #767676;
+  --color-ink-5: #999999;
 
-  /* Engraved rules. Ink at low alpha — never grey. Grey hairlines read cold
-     against warm stock and immediately cheapen it. */
-  --color-rule: oklch(0.19 0.013 264 / 0.145);
-  --color-rule-soft: oklch(0.19 0.013 264 / 0.07);
-  --color-rule-strong: oklch(0.19 0.013 264 / 0.34);
-  --color-rule-heavy: oklch(0.19 0.013 264 / 0.62);
+  --color-rule: #dddddd;
+  --color-rule-soft: #eeeeee;
+  --color-rule-strong: #cccccc;
+  --color-rule-heavy: #999999;
 
-  /* ── The seal ──────────────────────────────────────────────────────────────
-     Exactly one accent in the Record. Ember: the wax seal, the stamp, the
-     overprint. Restraint here is the entire look. */
-  --color-ember: oklch(0.575 0.203 33);
-  --color-ember-lift: oklch(0.652 0.196 38);
-  --color-ember-deep: oklch(0.44 0.166 31);
-  --color-ember-wash: oklch(0.575 0.203 33 / 0.085);
-  --color-ember-edge: oklch(0.575 0.203 33 / 0.34);
+  /* ── Accent (Electric Indigo — matches OpenFileBot lander) ──────────────── */
+  --color-ember: #6257ff;
+  --color-ember-lift: #7061e9;
+  --color-ember-deep: #4e44d8;
+  --color-ember-wash: rgba(98, 87, 255, 0.085);
+  --color-ember-edge: rgba(98, 87, 255, 0.34);
 
   /* ── Protocol hues ─────────────────────────────────────────────────────────
      Four public networks, four fixed hues. These encode DATA. They appear only
@@ -166,21 +139,11 @@
   --seal-deep: var(--color-ember-deep);
   --seal-wash: var(--color-ember-wash);
   --seal-edge: var(--color-ember-edge);
-  /* Ember set at label sizes. The display value is 4.47:1 on stock — correct for
-     a filled control, one notch short of AA for 10–12px text. */
-  --seal-text: oklch(0.5 0.19 32);
+  --seal-text: #5346e8;
 
-  /* SOLID EMBER FILLS
-     A filled button needs a different ember from a hairline or a label. The plain
-     seal is mid-lightness on paper, so near-white text on it lands at 4.47:1 —
-     just under AA — and the hover lift made it worse by going lighter still.
-     Rather than darken the fill into brick and lose the brand colour, the fill
-     uses the BRIGHT ember with dark text, which is what the void tone already
-     does. It clears AA comfortably and makes the primary action look the same on
-     every surface. */
-  --seal-solid: oklch(0.715 0.19 44);
-  --seal-solid-lift: oklch(0.79 0.175 50);
-  --seal-solid-text: oklch(0.16 0.018 60);
+  --seal-solid: #6257ff;
+  --seal-solid-lift: #7061e9;
+  --seal-solid-text: #ffffff;
 
   /* Paper does not glow. A lifted fragment rests on the stock: a short, warm,
      tight cast, applied only to interface fragments and real overlays. */
@@ -205,35 +168,32 @@
 [data-tone='void'] {
   color-scheme: dark;
 
-  --surface: oklch(0.132 0.017 268);
-  --surface-deep: oklch(0.104 0.015 268);
-  --surface-sunk: oklch(0.078 0.013 268);
-  --surface-raised: oklch(0.178 0.021 268);
+  --surface: #141414;
+  --surface-deep: #111213;
+  --surface-sunk: #080a0b;
+  --surface-raised: #1c1d20;
 
-  --fg: oklch(0.968 0.0008 90);
-  --fg-2: oklch(0.8 0.012 264);
-  --fg-3: oklch(0.68 0.016 264);
-  --fg-4: oklch(0.645 0.018 264);
-  --fg-5: oklch(0.46 0.016 264);
+  --fg: #ffffff;
+  --fg-2: #d4d4d8;
+  --fg-3: #999999;
+  --fg-4: #888888;
+  --fg-5: #555555;
 
-  --line: oklch(0.98 0.01 90 / 0.13);
-  --line-soft: oklch(0.98 0.01 90 / 0.065);
-  --line-strong: oklch(0.98 0.01 90 / 0.3);
-  --line-heavy: oklch(0.98 0.01 90 / 0.55);
+  --line: #262626;
+  --line-soft: #1e1e1e;
+  --line-strong: #383838;
+  --line-heavy: #555555;
 
-  /* The seal must lift in the dark or it goes muddy against the void. */
-  --seal: oklch(0.715 0.19 44);
-  --seal-lift: oklch(0.8 0.17 54);
-  --seal-deep: oklch(0.55 0.19 36);
-  --seal-wash: oklch(0.715 0.19 44 / 0.12);
-  --seal-edge: oklch(0.715 0.19 44 / 0.42);
-  --seal-text: oklch(0.78 0.17 50);
+  --seal: #7c72ff;
+  --seal-lift: #948bff;
+  --seal-deep: #6257ff;
+  --seal-wash: rgba(124, 114, 255, 0.14);
+  --seal-edge: rgba(124, 114, 255, 0.42);
+  --seal-text: #9b93ff;
 
-  /* On a dark ground the relationship inverts: the ember is bright, so the fill
-     carries dark text and the lift can safely brighten. */
-  --seal-solid: var(--seal);
-  --seal-solid-lift: var(--seal-lift);
-  --seal-solid-text: var(--surface);
+  --seal-solid: #6257ff;
+  --seal-solid-lift: #746aff;
+  --seal-solid-text: #ffffff;
 
   /* Network hues run hot: in the observatory they ARE the light. */
   --color-arkiv: oklch(0.83 0.2 152);
@@ -281,19 +241,11 @@
   --seal-deep: var(--color-ember-deep);
   --seal-wash: var(--color-ember-wash);
   --seal-edge: var(--color-ember-edge);
-  --seal-text: oklch(0.5 0.19 32);
+  --seal-text: #5346e8;
 
-  /* SOLID EMBER FILLS
-     A filled button needs a different ember from a hairline or a label. The plain
-     seal is mid-lightness on paper, so near-white text on it lands at 4.47:1 —
-     just under AA — and the hover lift made it worse by going lighter still.
-     Rather than darken the fill into brick and lose the brand colour, the fill
-     uses the BRIGHT ember with dark text, which is what the void tone already
-     does. It clears AA comfortably and makes the primary action look the same on
-     every surface. */
-  --seal-solid: oklch(0.715 0.19 44);
-  --seal-solid-lift: oklch(0.79 0.175 50);
-  --seal-solid-text: oklch(0.16 0.018 60);
+  --seal-solid: #6257ff;
+  --seal-solid-lift: #7061e9;
+  --seal-solid-text: #ffffff;
 
   --grain-opacity: 0.055;
   --plate-ink: oklch(0.19 0.013 264 / 0.55);
@@ -307,34 +259,32 @@
 html[data-edition='ink'] {
   color-scheme: dark;
 
-  --surface: oklch(0.142 0.016 268);
-  --surface-deep: oklch(0.115 0.015 268);
-  --surface-sunk: oklch(0.092 0.013 268);
-  --surface-raised: oklch(0.191 0.019 268);
+  --surface: #141414;
+  --surface-deep: #111213;
+  --surface-sunk: #080a0b;
+  --surface-raised: #1c1d20;
 
-  --fg: oklch(0.958 0.0008 90);
-  --fg-2: oklch(0.795 0.012 264);
-  --fg-3: oklch(0.675 0.016 264);
-  --fg-4: oklch(0.645 0.018 264);
-  --fg-5: oklch(0.46 0.016 264);
+  --fg: #ffffff;
+  --fg-2: #d4d4d8;
+  --fg-3: #999999;
+  --fg-4: #888888;
+  --fg-5: #555555;
 
-  --line: oklch(0.98 0.01 90 / 0.13);
-  --line-soft: oklch(0.98 0.01 90 / 0.065);
-  --line-strong: oklch(0.98 0.01 90 / 0.3);
-  --line-heavy: oklch(0.98 0.01 90 / 0.55);
+  --line: #262626;
+  --line-soft: #1e1e1e;
+  --line-strong: #383838;
+  --line-heavy: #555555;
 
-  --seal: oklch(0.73 0.185 46);
-  --seal-lift: oklch(0.81 0.165 56);
-  --seal-deep: oklch(0.56 0.185 38);
-  --seal-wash: oklch(0.73 0.185 46 / 0.13);
-  --seal-edge: oklch(0.73 0.185 46 / 0.42);
-  --seal-text: oklch(0.79 0.165 52);
+  --seal: #7c72ff;
+  --seal-lift: #948bff;
+  --seal-deep: #6257ff;
+  --seal-wash: rgba(124, 114, 255, 0.14);
+  --seal-edge: rgba(124, 114, 255, 0.42);
+  --seal-text: #9b93ff;
 
-  /* On a dark ground the relationship inverts: the ember is bright, so the fill
-     carries dark text and the lift can safely brighten. */
-  --seal-solid: var(--seal);
-  --seal-solid-lift: var(--seal-lift);
-  --seal-solid-text: var(--surface);
+  --seal-solid: #6257ff;
+  --seal-solid-lift: #746aff;
+  --seal-solid-text: #ffffff;
 
   --color-arkiv: oklch(0.83 0.2 152);
   --color-icp: oklch(0.75 0.17 274);

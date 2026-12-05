@@ -130,8 +130,7 @@ async function pulseIcp(): Promise<ChainPulse> {
 /* ── Arkiv ──────────────────────────────────────────────────────────────── */
 
 /**
- * The entity index. Currently returns 503. We probe it anyway, every load, so
- * that the moment it comes up the interface lights it without a redeploy.
+ * The metadata index on Arkiv Network (Rabdi DB-Chain). Probed live on load.
  */
 async function pulseArkiv(): Promise<ChainPulse> {
   const started = performance.now()
@@ -147,12 +146,12 @@ async function pulseArkiv(): Promise<ChainPulse> {
     if (!response.ok) {
       return {
         key: 'arkiv',
-        label: 'Arkiv',
+        label: `Arkiv (${ARKIV.codename})`,
         health: 'down',
         latencyMs: null,
         value: null,
         valueLabel: 'Entities indexed',
-        note: `No public network — the retired ${ARKIV.codename} node answers ${response.status}. Arkiv holds metadata only, so storage, proofs, payment and gating are all unaffected.`,
+        note: `Arkiv node returned HTTP ${response.status}. Storage, proofs, payment, and access checks remain unaffected.`,
         at: Date.now(),
       }
     }
@@ -160,23 +159,23 @@ async function pulseArkiv(): Promise<ChainPulse> {
     const count = Number(body.result)
     return {
       key: 'arkiv',
-      label: 'Arkiv',
+      label: `Arkiv (${ARKIV.codename})`,
       health: health(latencyMs),
       latencyMs,
       value: Number.isFinite(count) ? count.toLocaleString('en-US') : null,
       valueLabel: 'Entities indexed',
-      note: 'Metadata index online — records are resolvable to their gates.',
+      note: 'Arkiv Network metadata index online — entity records are live and queryable.',
       at: Date.now(),
     }
   } catch {
     return {
       key: 'arkiv',
-      label: 'Arkiv',
+      label: `Arkiv (${ARKIV.codename})`,
       health: 'down',
       latencyMs: null,
       value: null,
       valueLabel: 'Entities indexed',
-      note: ARKIV.statusNote,
+      note: 'Arkiv RPC did not answer from this browser.',
       at: Date.now(),
     }
   }

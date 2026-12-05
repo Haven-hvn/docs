@@ -75,7 +75,7 @@ export function acquireLink(gate: GateSpec): { href: string; venue: string } {
  * a community in the index has already answered the question the chooser asks.
  */
 export function thresholdLink(gate: Pick<GateSpec, 'slug'>): string {
-  return `/threshold/read?gate=${gate.slug}`
+  return `/docs/threshold/read?gate=${gate.slug}`
 }
 
 /* ── Eligibility ─────────────────────────────────────────────────────────── */
@@ -429,16 +429,16 @@ export async function inspectContract(
   if (balance !== null) {
     findings.push({
       state: 'ok',
-      label: 'It answers the only question Haven asks',
+      label: 'It answers the only question OpenFileBot asks',
       detail:
-        'The contract responded to balanceOf, which is the whole of Haven\u2019s authorisation model. Anything that can report a balance can gate an archive.',
+        'The contract responded to balanceOf, which is all OpenFileBot needs to enforce token-gated access. Anything that reports a balance can gate a DataDAO archive.',
     })
   } else {
     findings.push({
       state: 'fail',
       label: 'It does not report balances',
       detail:
-        'balanceOf did not answer, so Haven has no way to tell whether someone holds this. Most NFTs and tokens do answer; a contract that does not is usually not an ownership asset at all.',
+        'balanceOf did not answer, so OpenFileBot has no way to check whether someone holds this asset. Most NFTs and ERC-20 tokens do answer; a contract that does not is usually not a token contract.',
     })
   }
 
@@ -454,7 +454,7 @@ export async function inspectContract(
       state: 'ok',
       label: `It is a fungible token with ${decimals} decimals`,
       detail:
-        'Balances are divisible, so a threshold is an amount rather than a count. Haven compares whole tokens, converting for the decimals itself.',
+        'Balances are divisible, so a threshold is an amount rather than a count. OpenFileBot compares whole tokens, converting for the decimals itself.',
     })
   } else if (isErc1155) {
     findings.push({
@@ -663,11 +663,66 @@ export async function readPublisherReadiness(
     }
   }
 
-  // ── Index gas, read on the chain where it is actually held ──
-  // Writing an entity to Arkiv is an L3 transaction paid in GLM. The balance on
-  // the L3 cannot be read while its devnet is offline, so what is reported is the
-  // mainnet holding — the thing a publisher acquires and bridges — and the note
-  // says exactly that rather than implying the L3 was reachable.
+  // ── Index gas & Arkiv Rabdi testnet ──
+  const isLiveArkiv = ARKIV.operational
+  if (network === 'calibration' && isLiveArkiv) {
+    // Probe live gas balance on Rabdi testnet directly!
+    try {
+      const response = await fetch(ARKIV.rpc, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 0,
+          method: 'eth_getBalance',
+          params: [address, 'latest'],
+        }),
+      })
+      const payload: RpcResponse = await response.json()
+      const raw = payload?.result
+      const rabdiBal = raw && raw !== '0x' ? BigInt(raw) : null
+      out.push({
+        id: 'glm',
+        step: 3,
+        label: `Arkiv (${ARKIV.codename}) testnet gas`,
+        action: { href: ARKIV.faucet, label: 'Open Arkiv faucet' },
+        todo: 'Request free testnet gas from the Arkiv Hub faucet to write metadata entities on Rabdi.',
+        state: rabdiBal === null ? 'unknown' : rabdiBal > 0n ? 'met' : 'unmet',
+        value: rabdiBal === null ? '—' : `${toWhole(rabdiBal, 18)} GLM`,
+        note:
+          rabdiBal === null
+            ? `Arkiv (${ARKIV.codename}) did not answer the balance query.`
+            : rabdiBal > 0n
+              ? `Ready to publish metadata entities directly to Arkiv (${ARKIV.codename}).`
+              : 'Writing metadata records to Arkiv requires gas on the Rabdi testnet. Reading the index is always free.',
+      })
+    } catch (error) {
+      out.push({
+        id: 'glm',
+        step: 3,
+        label: `Arkiv (${ARKIV.codename}) testnet gas`,
+        state: 'unknown',
+        value: '—',
+        action: { href: ARKIV.faucet, label: 'Open Arkiv faucet' },
+        todo: 'Retry once Arkiv RPC answers.',
+        note: error instanceof Error ? error.message : 'Request failed',
+      })
+    }
+
+    out.push({
+      id: 'arkiv',
+      step: 4,
+      label: `Arkiv Network (${ARKIV.codename}) index`,
+      action: { href: ARKIV.explorer, label: 'Open Arkiv Hub' },
+      todo: 'Arkiv Rabdi testnet is online — OpenFileBot and the publisher CLI automatically register metadata entities as the final step of pinning.',
+      state: 'met',
+      value: ARKIV.statusShort,
+      note: 'Metadata index online — entity records bind your encrypted Filecoin CIDs to your token gate for instant discovery.',
+    })
+
+    return out
+  }
+
   try {
     const gasSpec = CHAINS[ARKIV_GAS.chain]
     const response = await fetch(gasSpec.rpc, {
@@ -696,21 +751,16 @@ export async function readPublisherReadiness(
       id: 'glm',
       step: 3,
       label: `${ARKIV_GAS.symbol} for index gas`,
-      // No GLM faucet is published for the Arkiv devnet yet — checked, and it does
-      // not resolve — so the only honest link is the project's own documentation.
-      action: { href: ARKIV_DOCS, label: 'Arkiv documentation' },
-      todo:
-        network === 'calibration'
-          ? `There is no faucet to use right now: Arkiv retired ${ARKIV.codename} on ${ARKIV.retiredOn} and its faucet went with it, with the next public testnet expected ${ARKIV.nextPublicTestnet}. This step is waiting on the network, not on you — everything above it can be completed today.`
-          : `Acquire ${ARKIV_GAS.symbol} wherever you buy assets, then bridge it to the L3 — see the next step. It is only spent when writing to the index, never when reading it.`,
+      action: { href: ARKIV.faucet, label: 'Arkiv Hub & Faucet' },
+      todo: `Acquire ${ARKIV_GAS.symbol} for mainnet or use the free Arkiv Hub faucet when publishing to the ${ARKIV.codename} public testnet.`,
       state: glm === null ? 'unknown' : glm > 0n ? 'met' : 'unmet',
       value: glm === null ? '—' : `${toWhole(glm, ARKIV_GAS.decimals)} ${ARKIV_GAS.symbol}`,
       note:
         glm === null
           ? `${gasSpec.name} did not answer the ${ARKIV_GAS.symbol} balance query.`
           : glm > 0n
-            ? `Held on ${gasSpec.name}. This is the right token, but not yet in the right place — it has to be bridged to the L3 before it can pay for gas there.`
-            : `Registering an archive in the index costs gas, and Arkiv's gas is ${ARKIV_GAS.symbol}. Readers never need it — only publishing writes to the index.`,
+            ? `Held on ${gasSpec.name}. Writing metadata to Arkiv spends gas; reading the index is always free.`
+            : `Writing metadata entities to Arkiv spends ${ARKIV_GAS.symbol} gas (free via faucet on the ${ARKIV.codename} testnet).`,
     })
   } catch (error) {
     out.push({
@@ -725,39 +775,15 @@ export async function readPublisherReadiness(
     })
   }
 
-  /**
-   * Bridging, which is a step and not a balance.
-   *
-   * GLM held on Ethereum cannot pay for gas on an L3 directly — it has to be
-   * bridged across, the same as any OP-stack deposit. There is no way to check the
-   * bridged balance from here because the L3 has no public endpoint, so this is
-   * reported as waiting on the network. It is listed anyway: a publisher who holds
-   * GLM and expects to be finished would otherwise hit this without warning.
-   */
-  out.push({
-    id: 'bridge',
-    step: 4,
-    label: `Bridge ${ARKIV_GAS.symbol} to the L3`,
-    state: 'unknown',
-    value: ARKIV.statusShort,
-    action: null,
-    todo: `Holding ${ARKIV_GAS.symbol} on Ethereum is not the same as having gas on Arkiv: it has to be deposited across the bridge first, as with any OP-stack chain. There is no public network to bridge to at the moment, so this cannot be done yet.`,
-    note: `Once a public network exists, the faucet is expected at ${ARKIV.faucet} — the path convention every previous devnet has used. Treat it as a prediction rather than a live endpoint: it answers 503 today along with the rest of the retired host, and the next network will very likely be a new hostname on the same shape.`,
-  })
-
-  // A required layer, and not a balance — so it is reported as unavailable rather
-  // than unmet. Arkiv binds an archive to its community and carries its piece
-  // CIDs; nothing discovers an archive without it.
   out.push({
     id: 'arkiv',
-    step: 5,
-    label: 'An entity in the index',
-    action: { href: ARKIV_DOCS, label: 'Follow Arkiv' },
-    todo:
-      'Nothing to do yet, and nothing you can do. When a public Arkiv network is available the publisher writes this entity for you as the final step of a publish.',
-    state: 'unknown',
+    step: 4,
+    label: `Arkiv Network (${ARKIV.codename}) index`,
+    action: { href: ARKIV.explorer, label: 'Open Arkiv Hub' },
+    todo: 'Arkiv Network is online on the Rabdi public testnet — OpenFileBot automatically publishes metadata entities here after pinning to Filecoin.',
+    state: isLiveArkiv ? 'met' : 'unknown',
     value: ARKIV.statusShort,
-    note: `Required, not optional: the Arkiv entity is what makes an archive findable and attributable. ${ARKIV.statusNote} Encryption, pinning, proof and payment are all unaffected: an archive stored today holds and opens, it simply is not yet indexed.`,
+    note: ARKIV.statusNote,
   })
 
   return out

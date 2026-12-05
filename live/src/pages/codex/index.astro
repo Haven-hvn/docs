@@ -8,7 +8,7 @@ import '../../styles/codex.css'
 
 const entries = await getCollection('codex')
 
-const PART_ORDER = ['Foundations', 'The Rule Set', 'Surfaces', 'Contracts', 'Operations'] as const
+const PART_ORDER = ['Overview', 'Encryption & Access', 'Storage & Index', 'Clients & Reference'] as const
 
 const parts = PART_ORDER.map((part) => ({
   part,
@@ -20,7 +20,7 @@ const parts = PART_ORDER.map((part) => ({
 
 <Base
   title="Docs"
-  description="Protocol documentation for Haven: the access rule, key derivation, the entity shape, the five surfaces, and how to verify every claim yourself."
+  description="Documentation for OpenFileBot: how the autonomous media and file agent acquires, encrypts, pins to Filecoin, indexes on Arkiv Network, and unlocks files via DFINITY ICP VetKD and any EVM Layer 2."
 >
   <Masthead slot="masthead" current="codex" />
   <Footer slot="footer" />
@@ -28,24 +28,22 @@ const parts = PART_ORDER.map((part) => ({
   <article class="codex-front">
     <div class="frame">
       <header class="codex-front-head">
-        <h1 class="editorial-colossus" data-reveal>Docs</h1>
+        <h1 class="editorial-colossus" data-reveal>Documentation</h1>
         <p class="lede" data-reveal style="--delay: 120ms">
-          The protocol, written down. Each entry states what the rule is, why it is that way, and which
-          file in the source repository it was transcribed from — so the documentation can always be
-          checked against the thing it documents.
+          How OpenFileBot works under the hood — from encrypted XMTP chat requests and autonomous file acquisition to Filecoin content-addressed storage, Arkiv Network metadata indexing, DFINITY ICP (VetKD) decryption keys, and token-gated DataDAOs on any EVM Layer 2.
         </p>
         <p class="codex-front-note" data-reveal style="--delay: 200ms">
-          {HAVEN.name} {HAVEN.version} · {HAVEN.tier} · {entries.length} entries in {parts.length} parts
+          {HAVEN.name} · {entries.length} guides across {parts.length} sections
         </p>
       </header>
 
-      <nav class="codex-contents" aria-label="Contents">
+      <nav class="codex-contents" aria-label="Documentation contents">
         {
           parts.map((group) => (
             <section class="codex-part" data-reveal>
               <header class="codex-part-head">
                 <h2 class="statement-title codex-part-title">{group.part}</h2>
-                <span class="label codex-part-count">{group.entries.length} entries</span>
+                <span class="label codex-part-count">{group.entries.length} guides</span>
               </header>
 
               <ol class="codex-part-list">
@@ -56,9 +54,6 @@ const parts = PART_ORDER.map((part) => ({
                         <span class="codex-entry-title">{entry.data.title}</span>
                         <span class="codex-entry-summary">{entry.data.summary}</span>
                       </span>
-                      {entry.data.status !== 'settled' && (
-                        <span class="seal-mark codex-entry-status">{entry.data.status}</span>
-                      )}
                       <svg class="codex-entry-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
                         <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" />
                       </svg>
@@ -76,14 +71,14 @@ const parts = PART_ORDER.map((part) => ({
 
 <style>
   .codex-front {
-    padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 5vw, 8rem);
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(4rem, 3rem + 5vw, 7rem);
   }
 
   .codex-front-head {
     display: grid;
     gap: 1.25rem;
-    max-width: 62rem;
-    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+    max-width: 58rem;
+    padding-block: clamp(1.5rem, 1rem + 2vw, 3.5rem);
   }
 
   .codex-front-note {
@@ -91,13 +86,13 @@ const parts = PART_ORDER.map((part) => ({
     color: var(--fg-4);
   }
 
-  /* The register sits on a sunk field: the contents are the record's body, and
-     the field carries the screens the entries alone would leave open. */
   .codex-contents {
     display: grid;
-    gap: clamp(2.5rem, 2rem + 2vw, 4rem);
-    background-color: color-mix(in oklab, var(--surface-sunk) 60%, transparent);
-    padding: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1.25rem, 1rem + 2vw, 2.5rem);
+    gap: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
   }
 
   .codex-part-head {
@@ -105,6 +100,7 @@ const parts = PART_ORDER.map((part) => ({
     align-items: baseline;
     gap: 1.25rem;
     padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
   }
 
   .codex-part-title {
@@ -122,17 +118,22 @@ const parts = PART_ORDER.map((part) => ({
 
   .codex-entry {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: baseline;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     gap: 1.25rem;
     padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line-soft);
     transition:
-      background-color 320ms var(--ease-out-expo),
-      padding-left 420ms var(--ease-out-expo);
+      background-color 200ms ease,
+      padding-left 220ms ease;
+  }
+
+  .codex-part-list li:last-child .codex-entry {
+    border-bottom: none;
   }
 
   .codex-entry:hover {
-    background-color: color-mix(in oklab, var(--seal) 3.5%, transparent);
+    background-color: var(--seal-wash);
     padding-left: 0.75rem;
   }
 
@@ -145,7 +146,7 @@ const parts = PART_ORDER.map((part) => ({
   .codex-entry-title {
     font-size: var(--text-subtitle);
     font-weight: 500;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.02em;
     color: var(--fg);
   }
 
@@ -157,15 +158,11 @@ const parts = PART_ORDER.map((part) => ({
     text-wrap: pretty;
   }
 
-  .codex-entry-status {
-    text-transform: capitalize;
-  }
-
   .codex-entry-arrow {
     color: var(--fg-3);
     transition:
-      translate 420ms var(--ease-out-expo),
-      color 320ms ease;
+      translate 220ms ease,
+      color 200ms ease;
   }
 
   .codex-entry:hover .codex-entry-arrow {

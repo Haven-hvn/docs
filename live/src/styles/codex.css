@@ -169,22 +169,11 @@
   margin-top: 1.15em;
 }
 
-/* The opening paragraph gets a raised initial and slightly larger type — the
-   convention that tells a reader the text has begun. */
+/* Opening paragraph stays crisp and readable without serif drop-caps. */
 .prose > p:first-of-type {
   font-size: var(--text-lede);
-  line-height: 1.56;
+  line-height: 1.6;
   color: var(--fg);
-}
-
-.prose > p:first-of-type::first-letter {
-  float: left;
-  font-family: var(--font-editorial);
-  font-size: 3.4em;
-  line-height: 0.82;
-  padding-right: 0.08em;
-  padding-top: 0.06em;
-  color: var(--seal);
 }
 
 .prose h2 {
@@ -298,20 +287,16 @@
 
 .prose pre {
   font-family: var(--font-ledger);
-  font-size: 0.78rem;
-  line-height: 1.7;
-  /* A dark plate, always — even in the paper edition. Printed documents set
-     code as a distinct object rather than a tinted paragraph, and a grey panel
-     on warm stock leaves grey-on-grey text. */
-  color: #eae6dd;
-  background-color: #22242c;
-  border: 1px solid #22242c;
-  border-left: 2px solid var(--seal);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: #f4f4f5;
+  background-color: #141414;
+  border: 1px solid #262626;
+  border-radius: 8px;
   padding: 1.15rem 1.35rem;
   overflow-x: auto;
   tab-size: 2;
-  margin-top: 1.6em;
-  box-shadow: var(--lift-1); /* taste-skill-ignore: code plates are interface fragments (data-ui), which keep their own shadows */
+  margin-top: 1.5em;
 }
 
 /* Comments in the shell examples are the only coloured token; everything else
