@@ -237,13 +237,13 @@ export default function CommandPalette({ entries }: Props) {
         onPointerDown={(event) => event.stopPropagation()}
       >
         <div className="palette-field">
-          <span className="label label-seal">★ Dex</span>
+          <span className="label label-seal">Search</span>
           <input
             ref={inputRef}
             type="text"
             value={query}
-            placeholder="Search pages, HitClips players, Neopedia docs, or contracts…"
-            aria-label="Search the Pocket Dex"
+            placeholder="Search pages, apps, or docs…"
+            aria-label="Search pages, apps, or docs"
             autoComplete="off"
             spellCheck={false}
             onChange={(event) => setQuery(event.target.value)}

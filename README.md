@@ -1,6 +1,4 @@
-# Haven Docs ★ Pocket Pet & HitClips Edition
-
-> **★ Y2K Digital Ownership Web Portal (`live/`):** Reimagined with a **Neopets × Tamagotchi × HitClips** digital-ownership aesthetic — featuring an interactive **FILE-GOTCHI** dot-matrix LCD pet console, clickable **HitClips** micro-cartridges, **Neopedia** protocol tome, **Quest Start** guild doors, and a neon **3D Cyber-Planetarium** (`cd live && npm run dev`).
+# Haven Docs
 
 Living architecture docs for the Haven platform — generated with [Corbell](https://github.com/corbell-ai/corbell) and checked in.
 

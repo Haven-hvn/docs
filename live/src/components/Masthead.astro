@@ -12,11 +12,11 @@ interface Props {
 const { current = 'record', tone = 'void' } = Astro.props
 
 const NAV = [
-  { label: 'Home', icon: '★', href: '/docs/', key: 'record' },
-  { label: 'Clips & Apps', icon: '♪', href: '/docs/apps', key: 'apps' },
-  { label: 'Star-Map', icon: '✦', href: '/docs/atlas', key: 'atlas' },
-  { label: 'Neopedia', icon: '▣', href: '/docs/codex', key: 'codex' },
-  { label: 'Quest Start', icon: '⚡', href: '/docs/threshold', key: 'threshold' },
+  { label: 'Home', href: '/docs/', key: 'record' },
+  { label: 'Apps', href: '/docs/apps', key: 'apps' },
+  { label: 'Network', href: '/docs/atlas', key: 'atlas' },
+  { label: 'Docs', href: '/docs/codex', key: 'codex' },
+  { label: 'Start', href: '/docs/threshold', key: 'threshold' },
 ] as const
 ---
 
@@ -25,9 +25,8 @@ const NAV = [
 
   <div class="masthead-inner">
     <a href="/docs/" class="lockup vt-wordmark" aria-label={HAVEN.name}>
-      <Mark size={30} />
+      <Mark size={28} />
       <span class="wordmark">{HAVEN.name}</span>
-      <span class="pet-tag">PET·OS</span>
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -39,7 +38,6 @@ const NAV = [
             aria-current={current === item.key ? 'page' : undefined}
             data-magnetic="3"
           >
-            <span class="nav-icon" aria-hidden="true">{item.icon}</span>
             <span class="nav-label">{item.label}</span>
           </a>
         ))
@@ -48,7 +46,7 @@ const NAV = [
 
     <div class="masthead-tail">
       <button class="chip" data-palette-open type="button" aria-keyshortcuts="Meta+K Control+K">
-        <span class="label">Dex</span>
+        <span class="label">Search</span>
         <kbd class="kbd">⌘K</kbd>
       </button>
 
@@ -98,7 +96,6 @@ const NAV = [
     padding-inline: var(--spacing-gutter);
   }
 
-  /* ── Lockup ───────────────────────────────────────────────────────────── */
   .lockup {
     display: flex;
     align-items: center;
@@ -108,7 +105,7 @@ const NAV = [
 
   .wordmark {
     font-family: var(--font-editorial);
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: #fffdf7;
@@ -116,33 +113,18 @@ const NAV = [
     line-height: 1;
   }
 
-  .pet-tag {
-    font-family: var(--font-pixel);
-    font-size: 0.65rem;
-    font-weight: 700;
-    background: #ffd400;
-    color: #171033;
-    border: 2px solid #070312;
-    border-radius: 999px;
-    padding: 0.14rem 0.45rem;
-    box-shadow: 2px 2px 0px #070312;
-    line-height: 1;
-  }
-
-  /* ── Nav Tabs (HitClips Cartridge Pills) ──────────────────────────────── */
   .nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .nav-item {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.46rem 0.9rem;
+    padding: 0.45rem 0.9rem;
     border-radius: 999px;
     border: 2px solid transparent;
     color: #e4dcff;
@@ -151,12 +133,6 @@ const NAV = [
       color 180ms ease,
       border-color 180ms ease,
       translate 160ms var(--ease-snap);
-  }
-
-  .nav-icon {
-    font-size: 0.85rem;
-    color: #ffd400;
-    line-height: 1;
   }
 
   .nav-label {
@@ -176,10 +152,6 @@ const NAV = [
     translate: -1px -1px;
   }
 
-  .nav-item:hover .nav-icon {
-    color: #171033;
-  }
-
   .nav-item[aria-current='page'] {
     color: #171033;
     background: linear-gradient(180deg, #ffe866 0%, #ffd000 100%);
@@ -187,11 +159,6 @@ const NAV = [
     box-shadow: 3px 3px 0px #070312;
   }
 
-  .nav-item[aria-current='page'] .nav-icon {
-    color: #b8005c;
-  }
-
-  /* ── Tail Controls ────────────────────────────────────────────────────── */
   .masthead-tail {
     display: flex;
     align-items: center;
@@ -257,15 +224,6 @@ const NAV = [
     border-radius: 5px;
     padding: 0.12rem 0.32rem;
     line-height: 1;
-  }
-
-  @media (max-width: 1060px) {
-    .pet-tag {
-      display: none;
-    }
-    .nav-icon {
-      display: none;
-    }
   }
 
   @media (max-width: 840px) {

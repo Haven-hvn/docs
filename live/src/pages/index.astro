@@ -6,8 +6,8 @@ const base = import.meta.env.BASE_URL;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenFileBot ★ Y2K Pocket Pet &amp; HitClips Digital Ownership</title>
-  <meta name="description" content="OpenFileBot is your autonomous cyber-pet media & file agent. Ask in encrypted chat, mint verifiable HitClips-style file cartridges on Filecoin & Arkiv, and own your library forever!">
+  <title>OpenFileBot — Autonomous Media &amp; File Agent</title>
+  <meta name="description" content="Ask OpenFileBot for any file in chat. It finds, encrypts, and stores it on Filecoin, then sends you a link to open or share.">
   <link rel="icon" href={`${base}mark.svg`} type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,6 @@ const base = import.meta.env.BASE_URL;
   <style is:global>
     :root {
       --cream: #fff9eb;
-      --cream-2: #fff0c9;
       --sky-pale: #eaf4ff;
       --lavender-pale: #f4ecff;
       --cosmic: #140c2c;
@@ -29,15 +28,11 @@ const base = import.meta.env.BASE_URL;
       --pink: #ff2e93;
       --pink-solid: #d90b70;
       --yellow: #ffd400;
-      --yellow-bright: #ffe65c;
       --cyan: #00e5ff;
       --blue: #2353ff;
       --lime: #78dc00;
-      --purple: #8b3dff;
-      --orange: #ff6b1a;
 
       --lcd-bg: #c6e26c;
-      --lcd-bg-2: #b5d455;
       --lcd-ink: #1e2f06;
 
       --font-display: 'Fredoka', system-ui, sans-serif;
@@ -91,12 +86,12 @@ const base = import.meta.env.BASE_URL;
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* ==================== Y2K TICKER MARQUEE ==================== */
+    /* ==================== Y2K TICKER ==================== */
     .y2k-ticker {
       background: linear-gradient(90deg, #ffd400 0%, #ffe65c 50%, #ffd400 100%);
       color: var(--ink);
@@ -113,7 +108,7 @@ const base = import.meta.env.BASE_URL;
     .y2k-ticker-track {
       display: inline-flex;
       gap: 36px;
-      animation: tickerScroll 32s linear infinite;
+      animation: tickerScroll 30s linear infinite;
     }
 
     @keyframes tickerScroll {
@@ -125,7 +120,7 @@ const base = import.meta.env.BASE_URL;
       color: var(--pink-solid);
     }
 
-    /* ==================== TOY PUSH BUTTONS ==================== */
+    /* ==================== 3D PUSH BUTTONS & PILLS ==================== */
     .btn-toy {
       display: inline-flex;
       align-items: center;
@@ -204,7 +199,7 @@ const base = import.meta.env.BASE_URL;
       color: var(--ink);
     }
 
-    /* ==================== HERO STAGE ==================== */
+    /* ==================== HERO ==================== */
     .hero {
       position: relative;
       background:
@@ -213,7 +208,7 @@ const base = import.meta.env.BASE_URL;
         radial-gradient(circle at 52% 85%, rgba(139, 61, 255, 0.3), transparent 50%),
         linear-gradient(180deg, #1a103a 0%, #120b29 100%);
       color: #fffdf7;
-      padding: 22px 0 88px;
+      padding: 22px 0 84px;
       border-bottom: 4px solid var(--ink);
       overflow: hidden;
     }
@@ -229,7 +224,6 @@ const base = import.meta.env.BASE_URL;
       pointer-events: none;
     }
 
-    /* Navigation Shell */
     .nav-wrap {
       position: relative;
       z-index: 10;
@@ -240,7 +234,7 @@ const base = import.meta.env.BASE_URL;
 
     .nav-pill {
       width: 100%;
-      max-width: 1152px;
+      max-width: 1132px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -262,17 +256,6 @@ const base = import.meta.env.BASE_URL;
       font-weight: 700;
       color: #fffdf7;
       text-shadow: 2px 2px 0px #060310;
-    }
-
-    .nav-version {
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      background: var(--yellow);
-      color: var(--ink);
-      border: 2px solid #060310;
-      border-radius: 999px;
-      padding: 2px 8px;
-      text-shadow: none;
     }
 
     .nav-links {
@@ -319,22 +302,21 @@ const base = import.meta.env.BASE_URL;
       background: #00e5ff;
     }
 
-    /* Hero Two-Column Stage */
     .hero-stage {
       position: relative;
       z-index: 5;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 48px;
       align-items: center;
-      margin-top: 54px;
+      margin-top: 52px;
     }
 
     .hero-stickers {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-stickers .sticker-pill {
@@ -344,7 +326,7 @@ const base = import.meta.env.BASE_URL;
 
     .hero-headline {
       font-family: var(--font-display);
-      font-size: clamp(42px, 5.4vw, 72px);
+      font-size: clamp(44px, 5.5vw, 74px);
       line-height: 1.02;
       font-weight: 700;
       letter-spacing: -0.025em;
@@ -352,24 +334,15 @@ const base = import.meta.env.BASE_URL;
       text-shadow: 4px 4px 0px #060310;
     }
 
-    .hl-yellow {
-      color: var(--yellow);
-    }
-
-    .hl-cyan {
-      color: var(--cyan);
-    }
-
-    .hl-pink {
-      color: #ff6ec4;
-    }
+    .hl-yellow { color: var(--yellow); }
+    .hl-cyan { color: var(--cyan); }
 
     .hero-lead {
-      margin-top: 22px;
-      font-size: 18px;
-      line-height: 1.6;
+      margin-top: 20px;
+      font-size: 19px;
+      line-height: 1.55;
       color: #e4dcff;
-      max-width: 560px;
+      max-width: 520px;
     }
 
     .hero-actions {
@@ -377,7 +350,7 @@ const base = import.meta.env.BASE_URL;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
     .hero-actions .btn-toy {
@@ -389,7 +362,7 @@ const base = import.meta.env.BASE_URL;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      margin-top: 36px;
+      margin-top: 34px;
     }
 
     .hero-stat-box {
@@ -402,7 +375,7 @@ const base = import.meta.env.BASE_URL;
 
     .hero-stat-val {
       font-family: var(--font-pixel);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--yellow);
     }
@@ -415,7 +388,7 @@ const base = import.meta.env.BASE_URL;
       text-transform: uppercase;
     }
 
-    /* ==================== TAMAGOTCHI CYBER-EGG CONSOLE ==================== */
+    /* ==================== HANDHELD LCD CONSOLE ==================== */
     .tama-col {
       display: flex;
       flex-direction: column;
@@ -445,19 +418,18 @@ const base = import.meta.env.BASE_URL;
       border: 4px solid #d5deef;
       outline: 2px solid #060310;
       border-radius: 999px;
-      background: transparent;
     }
 
     .tama-egg {
       position: relative;
       width: 100%;
-      max-width: 448px;
+      max-width: 444px;
       background:
         radial-gradient(circle at 26% 16%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 28%),
         linear-gradient(160deg, #ff58ad 0%, #e01279 48%, #9b0b66 100%);
       border: 4px solid #060310;
       border-radius: 180px 180px 145px 145px / 195px 195px 135px 135px;
-      padding: 34px 30px 30px;
+      padding: 34px 30px 28px;
       box-shadow:
         inset 0 8px 18px rgba(255, 255, 255, 0.35),
         inset 0 -12px 20px rgba(45, 0, 32, 0.45),
@@ -479,7 +451,7 @@ const base = import.meta.env.BASE_URL;
       font-weight: 700;
       color: #fffdf7;
       text-shadow: 2px 2px 0px #060310;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .sfx-toggle {
@@ -498,7 +470,6 @@ const base = import.meta.env.BASE_URL;
       background: var(--lime);
     }
 
-    /* Cracked-egg zig-zag yellow bezel */
     .tama-bezel {
       background: linear-gradient(180deg, #ffe552 0%, #ffc800 100%);
       border: 3.5px solid #060310;
@@ -507,7 +478,6 @@ const base = import.meta.env.BASE_URL;
       box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.65), 0 4px 0 rgba(6, 3, 16, 0.35);
     }
 
-    /* Dot-matrix sage LCD screen */
     .tama-lcd {
       position: relative;
       background-color: var(--lcd-bg);
@@ -538,13 +508,13 @@ const base = import.meta.env.BASE_URL;
       align-items: center;
       gap: 14px;
       padding: 12px 2px;
-      min-height: 98px;
+      min-height: 92px;
     }
 
     .pet-sprite-wrap {
       position: relative;
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -595,8 +565,8 @@ const base = import.meta.env.BASE_URL;
     }
 
     .lcd-meters {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      justify-content: space-between;
       gap: 8px;
       padding-top: 8px;
       border-top: 2px dashed rgba(30, 47, 6, 0.35);
@@ -605,7 +575,6 @@ const base = import.meta.env.BASE_URL;
       font-weight: 700;
     }
 
-    /* Live Chat Feed inside the Egg Bezel */
     .egg-chat-box {
       margin-top: 10px;
       background: #fffdf6;
@@ -618,7 +587,7 @@ const base = import.meta.env.BASE_URL;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 138px;
+      max-height: 132px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -654,8 +623,8 @@ const base = import.meta.env.BASE_URL;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       background: var(--pink-solid);
       color: #ffffff;
       border: 1.5px solid var(--ink);
@@ -709,13 +678,12 @@ const base = import.meta.env.BASE_URL;
       transform: scale(1.04);
     }
 
-    /* 3 Physical Rubber Tamagotchi Buttons */
     .tama-buttons {
       display: flex;
       justify-content: center;
       align-items: flex-start;
       gap: 24px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .tama-btn-wrap {
@@ -730,8 +698,8 @@ const base = import.meta.env.BASE_URL;
     }
 
     .tama-rubber-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 3px solid #060310;
       font-family: var(--font-pixel);
@@ -759,51 +727,49 @@ const base = import.meta.env.BASE_URL;
       font-weight: 700;
       color: #fffdf7;
       text-shadow: 1.5px 1.5px 0px #060310;
-      letter-spacing: 0.04em;
     }
 
-    /* ==================== HITCLIPS CARTRIDGE JUKEBOX ==================== */
+    /* ==================== MEDIA CLIPS PLAYER ==================== */
     .hitclips-sec {
       background: linear-gradient(180deg, #fff5d6 0%, #fff9eb 100%);
-      padding: 96px 0 104px;
+      padding: 88px 0 96px;
       border-bottom: 4px solid var(--ink);
     }
 
     .sec-head {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 54px;
+      max-width: 640px;
+      margin: 0 auto 48px;
     }
 
     .sec-title {
       font-family: var(--font-display);
-      font-size: clamp(34px, 4.2vw, 54px);
-      line-height: 1.06;
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1.08;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .sec-sub {
-      font-size: 18px;
-      line-height: 1.6;
+      font-size: 17.5px;
+      line-height: 1.55;
       color: var(--ink-2);
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .hitclips-workbench {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+      gap: 32px;
       align-items: stretch;
     }
 
-    /* Cartridge Rack */
     .cartridge-rack {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
     }
 
     .hitclip-cart {
@@ -812,7 +778,7 @@ const base = import.meta.env.BASE_URL;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      padding: 16px 16px 14px;
+      padding: 15px 15px 13px;
       border-radius: 18px 18px 10px 10px;
       border: 3px solid var(--ink);
       background: var(--cart-bg, #ff58ad);
@@ -824,7 +790,7 @@ const base = import.meta.env.BASE_URL;
     }
 
     .hitclip-cart:hover {
-      transform: translate(-3px, -3px) rotate(-0.8deg);
+      transform: translate(-3px, -3px);
       box-shadow:
         inset 0 4px 0 rgba(255, 255, 255, 0.6),
         8px 8px 0px var(--ink);
@@ -833,7 +799,6 @@ const base = import.meta.env.BASE_URL;
     .hitclip-cart.is-active {
       outline: 4px solid var(--blue);
       outline-offset: 3px;
-      transform: translate(-2px, -2px);
     }
 
     .cart-loop {
@@ -868,12 +833,12 @@ const base = import.meta.env.BASE_URL;
       border-radius: 11px;
       padding: 12px;
       display: grid;
-      gap: 5px;
+      gap: 4px;
     }
 
     .cart-title {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.15;
@@ -896,7 +861,7 @@ const base = import.meta.env.BASE_URL;
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-top: 11px;
+      margin-top: 10px;
     }
 
     .cart-pins span {
@@ -907,12 +872,11 @@ const base = import.meta.env.BASE_URL;
       border-radius: 2px;
     }
 
-    /* HitClips Boom-Player Boombox */
     .hitclip-player {
       background: linear-gradient(155deg, #2d63ff 0%, #1939b8 100%);
       border: 4px solid var(--ink);
       border-radius: 28px;
-      padding: 24px;
+      padding: 22px;
       color: #fffdf7;
       box-shadow:
         inset 0 5px 0 rgba(255, 255, 255, 0.35),
@@ -920,7 +884,7 @@ const base = import.meta.env.BASE_URL;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
     .player-top {
@@ -951,7 +915,7 @@ const base = import.meta.env.BASE_URL;
       background: var(--lcd-bg);
       border: 3px solid var(--ink);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       color: var(--lcd-ink);
       box-shadow: inset 0 3px 8px rgba(30, 47, 6, 0.22);
     }
@@ -965,7 +929,7 @@ const base = import.meta.env.BASE_URL;
 
     .player-track-name {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       margin-top: 4px;
       line-height: 1.15;
@@ -982,12 +946,11 @@ const base = import.meta.env.BASE_URL;
       font-weight: 700;
     }
 
-    /* Animated 8-bar pixel equalizer */
     .eq-bars {
       display: flex;
       align-items: flex-end;
       gap: 5px;
-      height: 28px;
+      height: 26px;
       margin-top: 12px;
     }
 
@@ -1027,35 +990,35 @@ const base = import.meta.env.BASE_URL;
       font-size: 11px;
     }
 
-    /* ==================== SAFETY DEPOSIT BOX PRINCIPLES ==================== */
+    /* ==================== PRINCIPLES ==================== */
     .principles {
       background: var(--sky-pale);
       background-image: radial-gradient(rgba(35, 83, 255, 0.14) 1.5px, transparent 1.5px);
       background-size: 22px 22px;
-      padding: 96px 0 104px;
+      padding: 88px 0 96px;
       border-bottom: 4px solid var(--ink);
     }
 
     .principles-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 26px;
+      gap: 24px;
     }
 
     .sdb-card {
       background: #ffffff;
       border: 3px solid var(--ink);
       border-radius: 22px;
-      padding: 26px 24px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .sdb-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
     }
 
     .sdb-card-top {
@@ -1077,41 +1040,41 @@ const base = import.meta.env.BASE_URL;
     }
 
     .sdb-icon-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
       border: 3px solid var(--ink);
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 28px;
     }
 
     .sdb-title {
       font-family: var(--font-display);
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .sdb-copy {
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.55;
       color: var(--ink-2);
     }
 
-    /* ==================== BUDDY CHAT + CARTRIDGE BURNER WORKFLOW ==================== */
+    /* ==================== WORKFLOW ==================== */
     .workflow {
       background: var(--cream);
-      padding: 96px 0 104px;
+      padding: 88px 0 96px;
       border-bottom: 4px solid var(--ink);
     }
 
     .workflow-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      gap: 30px;
       align-items: stretch;
     }
 
@@ -1172,8 +1135,8 @@ const base = import.meta.env.BASE_URL;
     }
 
     .wf-avatar {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       border: 2.5px solid var(--ink);
       box-shadow: 2px 2px 0px var(--ink);
@@ -1184,14 +1147,14 @@ const base = import.meta.env.BASE_URL;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--ink-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .wf-bubble {
       background: #fff7db;
       border: 2px solid var(--ink);
       border-radius: 14px;
-      padding: 15px;
+      padding: 14px;
       font-size: 14px;
       line-height: 1.5;
       color: var(--ink);
@@ -1199,8 +1162,8 @@ const base = import.meta.env.BASE_URL;
 
     .wf-cover-wrap {
       position: relative;
-      width: 132px;
-      height: 132px;
+      width: 124px;
+      height: 124px;
       border-radius: 12px;
       border: 2.5px solid var(--ink);
       box-shadow: var(--shadow-sm);
@@ -1257,7 +1220,6 @@ const base = import.meta.env.BASE_URL;
       padding: 8px 14px;
     }
 
-    /* Right: Cartridge Burner Pipeline */
     .burner-body {
       padding: 20px;
       background: #171033;
@@ -1265,14 +1227,14 @@ const base = import.meta.env.BASE_URL;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .burner-step {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: #23184a;
       border: 2px solid #5944a6;
@@ -1283,7 +1245,6 @@ const base = import.meta.env.BASE_URL;
     .burner-step.active {
       background: #2c1e61;
       border-color: var(--lime);
-      box-shadow: 0 0 0 2px rgba(120, 220, 0, 0.25);
     }
 
     .step-num {
@@ -1311,10 +1272,10 @@ const base = import.meta.env.BASE_URL;
       line-height: 1.55;
     }
 
-    /* ==================== CANDY OS DESKTOP & POCKET HANDHELD ==================== */
+    /* ==================== BROWSER DESKTOP ==================== */
     .desktop-sec {
       background: var(--lavender-pale);
-      padding: 96px 0 104px;
+      padding: 88px 0 96px;
       border-bottom: 4px solid var(--ink);
     }
 
@@ -1323,12 +1284,6 @@ const base = import.meta.env.BASE_URL;
       grid-template-columns: 0.95fr 1.05fr;
       gap: 44px;
       align-items: center;
-    }
-
-    .candy-desktop-stage {
-      position: relative;
-      display: grid;
-      gap: 18px;
     }
 
     .aqua-browser {
@@ -1360,13 +1315,12 @@ const base = import.meta.env.BASE_URL;
     }
 
     .aqua-screen {
-      position: relative;
       padding: 22px;
       background:
         radial-gradient(circle at 80% 15%, rgba(0, 229, 255, 0.26), transparent 45%),
         linear-gradient(135deg, #21154a 0%, #3a1866 100%);
       color: #fffdf7;
-      min-height: 250px;
+      min-height: 240px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1376,14 +1330,14 @@ const base = import.meta.env.BASE_URL;
     .desktop-icons-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .desk-app-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
+      gap: 6px;
+      padding: 7px 11px;
       background: rgba(255, 255, 255, 0.95);
       color: var(--ink);
       border: 2px solid #060310;
@@ -1423,11 +1377,11 @@ const base = import.meta.env.BASE_URL;
       background: linear-gradient(90deg, var(--lime), var(--cyan));
     }
 
-    /* ==================== 4 LANDS OF THE OPEN WEB (ECOSYSTEM) ==================== */
+    /* ==================== PUBLIC NETWORKS ==================== */
     .ecosystem {
       background: var(--cosmic);
       color: #fffdf7;
-      padding: 96px 0 104px;
+      padding: 88px 0 96px;
       border-bottom: 4px solid var(--yellow);
     }
 
@@ -1444,35 +1398,33 @@ const base = import.meta.env.BASE_URL;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
-      margin-top: 46px;
+      margin-top: 42px;
     }
 
     .land-card {
       background: var(--cosmic-2);
       border: 3px solid var(--land-color, #00e5ff);
       border-radius: 20px;
-      padding: 20px 16px;
+      padding: 20px 15px;
       text-align: center;
       box-shadow: 5px 5px 0px #060310;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .land-gem {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
       background: var(--land-color, #00e5ff);
       color: var(--ink);
       border: 2.5px solid #060310;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-pixel);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 22px;
       box-shadow: 3px 3px 0px #060310;
     }
 
@@ -1492,24 +1444,24 @@ const base = import.meta.env.BASE_URL;
 
     .land-desc {
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.45;
       color: #d8ceff;
     }
 
-    /* ==================== EVOLUTION XP ROADMAP & FAQ ==================== */
+    /* ==================== ROADMAP & FAQ ==================== */
     .roadmap-faq {
       background: var(--cream);
-      padding: 96px 0 104px;
+      padding: 88px 0 96px;
       border-bottom: 4px solid var(--ink);
     }
 
     .xp-card {
-      max-width: 780px;
-      margin: 0 auto 84px;
+      max-width: 740px;
+      margin: 0 auto 76px;
       background: #ffffff;
       border: 3.5px solid var(--ink);
       border-radius: 24px;
-      padding: 30px;
+      padding: 28px;
       box-shadow: var(--shadow-lg);
     }
 
@@ -1519,33 +1471,29 @@ const base = import.meta.env.BASE_URL;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .xp-track {
-      height: 22px;
+      height: 20px;
       background: #ece5ff;
       border: 3px solid var(--ink);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 2px;
     }
 
     .xp-fill {
-      width: 42%;
+      width: 32%;
       height: 100%;
-      background: repeating-linear-gradient(
-        -45deg,
-        #78dc00 0 12px,
-        #9ef01a 12px 24px
-      );
+      background: repeating-linear-gradient(-45deg, #78dc00 0 12px, #9ef01a 12px 24px);
       border-radius: 999px;
       border-right: 2px solid var(--ink);
     }
 
     .faq-list {
-      max-width: 820px;
+      max-width: 780px;
       margin: 0 auto;
       display: grid;
       gap: 12px;
@@ -1561,21 +1509,21 @@ const base = import.meta.env.BASE_URL;
 
     .faq-trigger {
       width: 100%;
-      padding: 18px 22px;
+      padding: 17px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       text-align: left;
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .faq-plus {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       background: var(--yellow);
       border: 2px solid var(--ink);
@@ -1583,7 +1531,7 @@ const base = import.meta.env.BASE_URL;
       align-items: center;
       justify-content: center;
       font-family: var(--font-pixel);
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
       transition: transform 180ms ease, background-color 180ms ease;
     }
@@ -1609,17 +1557,17 @@ const base = import.meta.env.BASE_URL;
     }
 
     .faq-answer {
-      padding: 0 22px 20px;
+      padding: 0 20px 18px;
       font-size: 15.5px;
-      line-height: 1.6;
+      line-height: 1.55;
       color: var(--ink-2);
     }
 
-    /* ==================== GUILD NEOMAIL & WEBRING FOOTER ==================== */
+    /* ==================== NEWSLETTER & FOOTER ==================== */
     .neomail-band {
       background: linear-gradient(135deg, #ff2e93 0%, #8b3dff 55%, #2353ff 100%);
       color: #ffffff;
-      padding: 72px 0;
+      padding: 64px 0;
       border-bottom: 4px solid var(--ink);
     }
 
@@ -1628,13 +1576,13 @@ const base = import.meta.env.BASE_URL;
       color: var(--ink);
       border: 4px solid var(--ink);
       border-radius: 26px;
-      padding: 36px;
+      padding: 32px;
       box-shadow: var(--shadow-lg);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
     }
 
     .newsletter-form {
@@ -1643,7 +1591,7 @@ const base = import.meta.env.BASE_URL;
       gap: 10px;
       flex: 1;
       min-width: 280px;
-      max-width: 460px;
+      max-width: 450px;
     }
 
     .newsletter-input {
@@ -1652,7 +1600,7 @@ const base = import.meta.env.BASE_URL;
       background: #ffffff;
       border: 2.5px solid var(--ink);
       border-radius: 999px;
-      padding: 13px 18px;
+      padding: 12px 18px;
       font-family: var(--font-body);
       font-size: 14px;
       color: var(--ink);
@@ -1670,7 +1618,7 @@ const base = import.meta.env.BASE_URL;
     .site-footer {
       background: var(--cosmic-deep);
       color: #fffdf7;
-      padding: 48px 0 56px;
+      padding: 44px 0 52px;
     }
 
     .webring-row {
@@ -1678,7 +1626,7 @@ const base = import.meta.env.BASE_URL;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
     }
 
     .badge-88x31 {
@@ -1698,13 +1646,8 @@ const base = import.meta.env.BASE_URL;
       text-align: center;
     }
 
-    .badge-88x31 small {
-      font-size: 8.5px;
-    }
-
-    .badge-88x31 strong {
-      font-size: 10px;
-    }
+    .badge-88x31 small { font-size: 8.5px; }
+    .badge-88x31 strong { font-size: 10px; }
 
     .footer-links-row {
       display: flex;
@@ -1723,10 +1666,10 @@ const base = import.meta.env.BASE_URL;
 
     .footer-wordmark {
       font-family: var(--font-pixel);
-      font-size: clamp(32px, 7.5vw, 94px);
+      font-size: clamp(32px, 7.5vw, 90px);
       line-height: 1;
       text-align: center;
-      margin: 34px 0 26px;
+      margin: 30px 0 22px;
       background: linear-gradient(90deg, #ff2e93, #ffd400, #78dc00, #00e5ff);
       -webkit-background-clip: text;
       background-clip: text;
@@ -1745,15 +1688,11 @@ const base = import.meta.env.BASE_URL;
       text-align: center;
     }
 
-    /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1040px) {
       .hero-stage,
       .hitclips-workbench,
       .workflow-grid,
-      .desktop-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .desktop-grid,
       .principles-grid {
         grid-template-columns: 1fr;
       }
@@ -1797,24 +1736,24 @@ const base = import.meta.env.BASE_URL;
 </head>
 <body>
 
-  <!-- ==================== Y2K MARQUEE TICKER ==================== -->
+  <!-- ==================== Y2K TICKER ==================== -->
   <div class="y2k-ticker" aria-hidden="true">
     <div class="y2k-ticker-track">
-      <span>★ WELCOME TO OPENFILEBOT CENTRAL ★</span>
+      <span>★ OPENFILEBOT</span>
       <span class="ticker-dot">◆</span>
-      <span>TRUE Y2K DIGITAL OWNERSHIP: CLIP IT · PIN IT · OWN IT FOREVER!</span>
+      <span>ASK IN CHAT · GET A LINK YOU OWN</span>
       <span class="ticker-dot">◆</span>
-      <span>0 CORPORATE SERVERS · 4 PUBLIC NETWORKS (FILECOIN + ARKIV + ICP VETKD + EVM L2S)</span>
+      <span>0 PRIVATE SERVERS · FILECOIN · ARKIV · ICP VETKD · EVM L2S · XMTP</span>
       <span class="ticker-dot">◆</span>
-      <span>NO FROZEN ACCOUNTS · NO DELETED LIBRARIES · POP CARTRIDGES INTO ANY PLAYER!</span>
+      <span>NO ACCOUNTS · NO HARD DRIVES · PLAY IN YOUR BROWSER</span>
       <span class="ticker-dot">◆</span>
-      <span>★ WELCOME TO OPENFILEBOT CENTRAL ★</span>
+      <span>★ OPENFILEBOT</span>
       <span class="ticker-dot">◆</span>
-      <span>TRUE Y2K DIGITAL OWNERSHIP: CLIP IT · PIN IT · OWN IT FOREVER!</span>
+      <span>ASK IN CHAT · GET A LINK YOU OWN</span>
       <span class="ticker-dot">◆</span>
-      <span>0 CORPORATE SERVERS · 4 PUBLIC NETWORKS (FILECOIN + ARKIV + ICP VETKD + EVM L2S)</span>
+      <span>0 PRIVATE SERVERS · FILECOIN · ARKIV · ICP VETKD · EVM L2S · XMTP</span>
       <span class="ticker-dot">◆</span>
-      <span>NO FROZEN ACCOUNTS · NO DELETED LIBRARIES · POP CARTRIDGES INTO ANY PLAYER!</span>
+      <span>NO ACCOUNTS · NO HARD DRIVES · PLAY IN YOUR BROWSER</span>
     </div>
   </div>
 
@@ -1823,65 +1762,63 @@ const base = import.meta.env.BASE_URL;
     <div class="nav-wrap">
       <nav class="nav-pill" aria-label="Primary">
         <a href="#top" class="nav-brand">
-          <img src={`${base}mark.svg`} alt="" width="30" height="30">
+          <img src={`${base}mark.svg`} alt="" width="28" height="28">
           <span>OpenFileBot</span>
-          <span class="nav-version">PET·v3</span>
         </a>
         <div class="nav-links">
-          <a href="#hitclips" class="nav-tab">♪ HitClips</a>
-          <a href="#workflow" class="nav-tab">★ Pet Chat</a>
-          <a href={`${base}apps/`} class="nav-tab">▣ Players</a>
-          <a href={`${base}atlas/`} class="nav-tab">✦ Star-Map</a>
-          <a href={`${base}codex/`} class="nav-tab">📖 Neopedia</a>
-          <a href={`${base}threshold/`} class="btn-nav-cta">⚡ Quest Start</a>
+          <a href="#clips" class="nav-tab">Clips</a>
+          <a href="#workflow" class="nav-tab">How It Works</a>
+          <a href={`${base}apps/`} class="nav-tab">Apps</a>
+          <a href={`${base}atlas/`} class="nav-tab">Network</a>
+          <a href={`${base}codex/`} class="nav-tab">Docs</a>
+          <a href={`${base}threshold/`} class="btn-nav-cta">Start</a>
         </div>
       </nav>
     </div>
 
     <div class="container hero-stage">
-      <!-- Left: Digital Ownership Manifesto -->
       <div>
         <div class="hero-stickers">
-          <span class="sticker-pill">★ 100% DIGITAL OWNERSHIP</span>
-          <span class="sticker-pill pink">TAMAGOTCHI AGENT</span>
-          <span class="sticker-pill cyan">HITCLIPS CARTRIDGES</span>
+          <span class="sticker-pill">★ DIGITAL OWNERSHIP</span>
+          <span class="sticker-pill pink">NO SERVERS</span>
+          <span class="sticker-pill cyan">ENCRYPTED</span>
         </div>
 
         <h1 class="hero-headline">
-          Every file you love, <span class="hl-yellow">clipped</span>, <span class="hl-cyan">owned</span> &amp; <span class="hl-pink">delivered!</span>
+          Every file you want, <span class="hl-yellow">owned</span> &amp; <span class="hl-cyan">delivered.</span>
         </h1>
 
         <p class="hero-lead">
-          Meet <strong>OpenFileBot</strong> — your autonomous pocket cyber-pet for files and media. Ask in encrypted chat and walk away: your pet hunts the release, seals it with serverless VetKD keys, pins it to Filecoin, and snaps back a shareable digital cartridge nobody can ever revoke.
+          Ask OpenFileBot for any file in chat. It finds it, encrypts it, stores it on Filecoin, and sends back a link you can open or share.
         </p>
 
         <div class="hero-actions">
-          <a href="#hero-chat-input" class="btn-toy btn-yellow">★ Feed Pet a Request</a>
-          <a href="#hitclips" class="btn-toy btn-cyan">♪ Snap a HitClip</a>
-          <a href={`${base}apps/`} class="btn-toy btn-pink">Open Players ↗</a>
+          <a href="#hero-chat-input" class="btn-toy btn-yellow">Ask in Chat</a>
+          <a href="#clips" class="btn-toy btn-cyan">Try Media Clips</a>
+          <a href={`${base}apps/`} class="btn-toy btn-pink">Browse Apps ↗</a>
         </div>
 
-        <div class="hero-stats-strip" aria-label="Protocol ownership facts">
+        <div class="hero-stats-strip" aria-label="Key facts">
           <div class="hero-stat-box">
             <div class="hero-stat-val">0 DBs</div>
             <div class="hero-stat-lbl">No Private Server</div>
           </div>
           <div class="hero-stat-box">
-            <div class="hero-stat-val">4 NETS</div>
-            <div class="hero-stat-lbl">Public Chains</div>
+            <div class="hero-stat-val">4 CHAINS</div>
+            <div class="hero-stat-lbl">Public Networks</div>
           </div>
           <div class="hero-stat-box">
             <div class="hero-stat-val">30 DAYS</div>
-            <div class="hero-stat-lbl">1-Sign Key Epoch</div>
+            <div class="hero-stat-lbl">1-Sign Unlock</div>
           </div>
           <div class="hero-stat-box">
-            <div class="hero-stat-val">100%</div>
-            <div class="hero-stat-lbl">Yours Forever</div>
+            <div class="hero-stat-val">0 LOGINS</div>
+            <div class="hero-stat-lbl">Wallet Only</div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Interactive Tamagotchi Cyber-Egg Console + Live Chat -->
+      <!-- Right: Handheld LCD Console + Live Chat -->
       <div class="tama-col">
         <div class="tama-chain" aria-hidden="true">
           <span class="chain-bead"></span>
@@ -1889,74 +1826,66 @@ const base = import.meta.env.BASE_URL;
           <span class="chain-ring"></span>
         </div>
 
-        <aside class="tama-egg" aria-label="Interactive OpenFileBot Tamagotchi Console">
+        <aside class="tama-egg" aria-label="OpenFileBot live chat console">
           <div class="tama-top-bar">
-            <span class="tama-brand-logo">★ FILE-GOTCHI · HVN-2K</span>
+            <span class="tama-brand-logo">★ OPENFILEBOT</span>
             <button type="button" class="sfx-toggle" id="sfx-toggle" aria-pressed="true">
-              🔊 8-BIT SFX: ON
+              🔊 SFX: ON
             </button>
           </div>
 
           <div class="tama-bezel">
-            <!-- Dot-Matrix Sage LCD -->
             <div class="tama-lcd">
               <div class="lcd-icons-row">
-                <span id="lcd-hearts">♥ HAPPY: ♥♥♥♥</span>
-                <span>🔒 VETKD</span>
-                <span>💾 PIN: OK</span>
+                <span id="lcd-hearts">● ONLINE</span>
+                <span>🔒 ENCRYPTED</span>
+                <span>💾 FILECOIN</span>
               </div>
 
               <div class="lcd-stage">
                 <div class="pet-sprite-wrap">
-                  <span class="pet-hearts" id="pet-pop-heart">♥♥!</span>
-                  <!-- Crisp Pixel-Art Cyber-Pet SVG -->
-                  <svg width="68" height="68" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="Pixel FileBot Pet">
-                    <!-- Antenna ears -->
+                  <span class="pet-hearts" id="pet-pop-heart">★!</span>
+                  <svg width="66" height="66" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="OpenFileBot pixel mascot">
                     <rect x="3" y="1" width="2" height="2" fill="#1e2f06"/>
                     <rect x="11" y="1" width="2" height="2" fill="#1e2f06"/>
                     <rect x="4" y="3" width="1" height="1" fill="#1e2f06"/>
                     <rect x="11" y="3" width="1" height="1" fill="#1e2f06"/>
-                    <!-- Head outline -->
                     <rect x="3" y="4" width="10" height="1" fill="#1e2f06"/>
                     <rect x="2" y="5" width="1" height="7" fill="#1e2f06"/>
                     <rect x="13" y="5" width="1" height="7" fill="#1e2f06"/>
                     <rect x="3" y="12" width="10" height="1" fill="#1e2f06"/>
-                    <!-- Eyes / Goggles -->
                     <rect x="4" y="7" width="3" height="2" fill="#1e2f06"/>
                     <rect x="9" y="7" width="3" height="2" fill="#1e2f06"/>
-                    <!-- Cute pixel smile -->
                     <rect x="6" y="10" width="4" height="1" fill="#1e2f06"/>
                     <rect x="5" y="9" width="1" height="1" fill="#1e2f06"/>
                     <rect x="10" y="9" width="1" height="1" fill="#1e2f06"/>
-                    <!-- Little feet -->
                     <rect x="4" y="13" width="2" height="2" fill="#1e2f06"/>
                     <rect x="10" y="13" width="2" height="2" fill="#1e2f06"/>
                   </svg>
                 </div>
 
                 <div class="lcd-readout">
-                  <div class="lcd-mood" id="lcd-mood">[MOOD: HYPER-READY ★]</div>
+                  <div class="lcd-mood" id="lcd-mood">[AGENT READY]</div>
                   <div class="lcd-speech" id="lcd-speech">
-                    BEEP! Feed me a file request below or press [A] [B] [C]!
+                    Ask for a file below, or press A / B / C.
                   </div>
                 </div>
               </div>
 
               <div class="lcd-meters">
-                <span id="lcd-stat-left">CARTRIDGES: 142 PINNED</span>
-                <span id="lcd-stat-right">GATE: WALLET KEY</span>
+                <span id="lcd-stat-left">STORAGE: FILECOIN</span>
+                <span id="lcd-stat-right">ACCESS: WALLET</span>
               </div>
             </div>
 
-            <!-- Live Interactive Chat inside the Egg -->
             <div class="egg-chat-box">
               <div class="egg-chat-messages" id="hero-chat-messages">
                 <div class="hero-bubble">
-                  Find me the latest synthwave drop from Neon Dreams so I can clip it to a friend!
+                  Find me the latest synthwave drop from Neon Dreams
                 </div>
                 <div class="hero-file-chip">
                   <span class="chip-cart-icon">♪</span>
-                  <span>neon-dreams-drop.flac · HITCLIP READY</span>
+                  <span>neon-dreams-drop.flac · Ready</span>
                 </div>
               </div>
 
@@ -1964,28 +1893,27 @@ const base = import.meta.env.BASE_URL;
                 <input
                   id="hero-chat-input"
                   type="text"
-                  placeholder="Ask your FileBot pet for any file..."
+                  placeholder="Ask for any file..."
                   aria-label="Ask OpenFileBot for a file"
                   autocomplete="off"
                 >
-                <button type="submit" class="chat-send">SEND ★</button>
+                <button type="submit" class="chat-send">Send</button>
               </form>
             </div>
           </div>
 
-          <!-- 3 Physical Tamagotchi A / B / C Buttons -->
-          <div class="tama-buttons" role="group" aria-label="Tamagotchi LCD buttons">
+          <div class="tama-buttons" role="group" aria-label="Console controls">
             <div class="tama-btn-wrap">
-              <button type="button" class="tama-rubber-btn btn-a" id="tama-btn-a" aria-label="Button A: Feed Byte Snack">A</button>
-              <span class="tama-btn-lbl">FEED</span>
+              <button type="button" class="tama-rubber-btn btn-a" id="tama-btn-a" aria-label="Button A: Sample requests">A</button>
+              <span class="tama-btn-lbl">DEMO</span>
             </div>
             <div class="tama-btn-wrap">
-              <button type="button" class="tama-rubber-btn btn-b" id="tama-btn-b" aria-label="Button B: Scan Filecoin Radar">B</button>
-              <span class="tama-btn-lbl">RADAR</span>
+              <button type="button" class="tama-rubber-btn btn-b" id="tama-btn-b" aria-label="Button B: Network status">B</button>
+              <span class="tama-btn-lbl">NETS</span>
             </div>
             <div class="tama-btn-wrap">
-              <button type="button" class="tama-rubber-btn btn-c" id="tama-btn-c" aria-label="Button C: Inspect Protocol Stats">C</button>
-              <span class="tama-btn-lbl">STATS</span>
+              <button type="button" class="tama-rubber-btn btn-c" id="tama-btn-c" aria-label="Button C: System stats">C</button>
+              <span class="tama-btn-lbl">INFO</span>
             </div>
           </div>
         </aside>
@@ -1994,27 +1922,26 @@ const base = import.meta.env.BASE_URL;
   </header>
 
   <main>
-    <!-- ==================== HITCLIPS CARTRIDGE JUKEBOX ==================== -->
-    <section class="hitclips-sec" id="hitclips" aria-labelledby="hitclips-heading">
+    <!-- ==================== MEDIA CLIPS PLAYER ==================== -->
+    <section class="hitclips-sec" id="clips" aria-labelledby="clips-heading">
       <div class="container">
         <div class="sec-head">
-          <span class="sticker-pill pink">♪ POCKET HITCLIPS™ DIGITAL OWNERSHIP</span>
-          <h2 class="sec-title" id="hitclips-heading">Snap in a file cartridge. Own the media for real.</h2>
+          <span class="sticker-pill pink">♪ MEDIA CLIPS</span>
+          <h2 class="sec-title" id="clips-heading">Click a file. Play it in your browser.</h2>
           <p class="sec-sub">
-            In 2000, owning a song meant clipping a translucent cartridge onto your keychain. OpenFileBot brings tangible media ownership back: every encrypted file on Filecoin + Arkiv acts like a pocket cartridge unlocked by the token in your wallet. Click any clip below to test-spin it!
+            Files live on Filecoin and unlock in your browser with your wallet—no downloads and no accounts.
           </p>
         </div>
 
         <div class="hitclips-workbench">
-          <!-- 4 Translucent Micro-Cartridges -->
-          <div class="cartridge-rack" role="listbox" aria-label="Collectible Media Cartridges">
+          <div class="cartridge-rack" role="listbox" aria-label="Sample files">
             <button
               type="button"
               class="hitclip-cart is-active"
               style="--cart-bg: linear-gradient(150deg, #ff62b0, #e01279);"
-              data-clip-title="Neon Dreams '01 — Synthwave Drop"
-              data-clip-fmt="FLAC · 24-BIT LOSSLESS"
-              data-clip-gate="Base L2 · Hold ≥ 1 NEON NFT"
+              data-clip-title="Neon Dreams '01"
+              data-clip-fmt="FLAC · Lossless Audio"
+              data-clip-gate="Base · ≥ 1 NEON NFT"
               data-clip-cid="ipfs://bafybeig9f2c...a41e"
               data-clip-url="https://haven-tunes.pinme.dev/"
               data-clip-notes="523.25,659.25,783.99,1046.5"
@@ -2024,9 +1951,9 @@ const base = import.meta.env.BASE_URL;
                 <span class="cart-fmt">.FLAC</span>
               </div>
               <div class="cart-sticker">
-                <span class="cart-gate">★ AUDIO HITCLIP #01</span>
+                <span class="cart-gate">MUSIC PLAYER</span>
                 <span class="cart-title">Neon Dreams '01</span>
-                <span class="cart-cid">Gate: 1 NEON · Filecoin PDP</span>
+                <span class="cart-cid">Base · 1 NFT</span>
               </div>
               <div class="cart-pins" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
@@ -2037,9 +1964,9 @@ const base = import.meta.env.BASE_URL;
               type="button"
               class="hitclip-cart"
               style="--cart-bg: linear-gradient(150deg, #5ef2ff, #00b8e6);"
-              data-clip-title="Cyber Knights OVA — Episode 04"
-              data-clip-fmt="MP4 · ENCRYPTED MSE STREAM"
-              data-clip-gate="Ethereum · Hold ≥ 100 KNIGHT"
+              data-clip-title="Cyber Knights Ep. 04"
+              data-clip-fmt="MP4 · Encrypted Video"
+              data-clip-gate="Ethereum · ≥ 100 KNIGHT"
               data-clip-cid="ipfs://bafybeih44a1...88d2"
               data-clip-url="https://haven.pinme.dev/"
               data-clip-notes="440,554.37,659.25,880"
@@ -2049,9 +1976,9 @@ const base = import.meta.env.BASE_URL;
                 <span class="cart-fmt">.MP4</span>
               </div>
               <div class="cart-sticker">
-                <span class="cart-gate">★ VIDEO CARTRIDGE #02</span>
-                <span class="cart-title">Cyber Knights OVA</span>
-                <span class="cart-cid">Gate: 100 KNIGHT · 30d Key</span>
+                <span class="cart-gate">VIDEO PLAYER</span>
+                <span class="cart-title">Cyber Knights Ep. 04</span>
+                <span class="cart-cid">Ethereum · 100 KNIGHT</span>
               </div>
               <div class="cart-pins" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
@@ -2062,9 +1989,9 @@ const base = import.meta.env.BASE_URL;
               type="button"
               class="hitclip-cart"
               style="--cart-bg: linear-gradient(150deg, #a6ff4d, #68c700);"
-              data-clip-title="FeetOnFire — Y2K DDR Song Pack"
-              data-clip-fmt="ZIP · .SM / .SSC STEP CHARTS"
-              data-clip-gate="Open Commons · Free Public Clip"
+              data-clip-title="FeetOnFire Song Pack"
+              data-clip-fmt="ZIP · StepMania Charts"
+              data-clip-gate="Public · Free to open"
               data-clip-cid="ipfs://bafybeic77e0...31f9"
               data-clip-url="https://feetonfire.pinme.dev/"
               data-clip-notes="587.33,739.99,880,1174.66"
@@ -2074,9 +2001,9 @@ const base = import.meta.env.BASE_URL;
                 <span class="cart-fmt">.ZIP</span>
               </div>
               <div class="cart-sticker">
-                <span class="cart-gate">★ RHYTHM GAME PACK #03</span>
-                <span class="cart-title">FeetOnFire DDR Pack</span>
-                <span class="cart-cid">Playable in Browser Tab!</span>
+                <span class="cart-gate">RHYTHM GAME</span>
+                <span class="cart-title">FeetOnFire Song Pack</span>
+                <span class="cart-cid">Public · Play in tab</span>
               </div>
               <div class="cart-pins" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
@@ -2087,21 +2014,21 @@ const base = import.meta.env.BASE_URL;
               type="button"
               class="hitclip-cart"
               style="--cart-bg: linear-gradient(150deg, #ffea6e, #ffb700);"
-              data-clip-title="Neopia Underground Zine #99"
-              data-clip-fmt="BOARD + ZINE · CHRONO GRID"
-              data-clip-gate="Optimism · Hold ≥ 1 ZINE PASS"
+              data-clip-title="Design Zine #99"
+              data-clip-fmt="IMAGES · Visual Grid"
+              data-clip-gate="Optimism · ≥ 1 PASS"
               data-clip-cid="ipfs://bafybeid12b8...60c4"
               data-clip-url="https://fairhaven.pinme.dev/"
               data-clip-notes="392,493.88,587.33,783.99"
             >
               <div class="cart-loop">
                 <span class="cart-hole" aria-hidden="true"></span>
-                <span class="cart-fmt">.ZINE</span>
+                <span class="cart-fmt">.IMG</span>
               </div>
               <div class="cart-sticker">
-                <span class="cart-gate">★ COMMUNITY ARCHIVE #04</span>
-                <span class="cart-title">Underground Zine #99</span>
-                <span class="cart-cid">Imageboard &amp; Feed Ready</span>
+                <span class="cart-gate">IMAGEBOARD</span>
+                <span class="cart-title">Design Zine #99</span>
+                <span class="cart-cid">Optimism · 1 PASS</span>
               </div>
               <div class="cart-pins" aria-hidden="true">
                 <span></span><span></span><span></span><span></span><span></span>
@@ -2109,21 +2036,20 @@ const base = import.meta.env.BASE_URL;
             </button>
           </div>
 
-          <!-- Pocket HitClips Keychain Boom-Player -->
           <div class="hitclip-player" id="hitclip-player">
             <div class="player-top">
-              <span class="player-badge">HIT-PLAYER · KEYCHAIN OS</span>
-              <span class="player-slot-status" id="player-slot-status">● CLIP LOCKED IN</span>
+              <span class="player-badge">MINI PLAYER</span>
+              <span class="player-slot-status" id="player-slot-status">● FILE SELECTED</span>
             </div>
 
             <div class="player-lcd">
-              <div class="player-now-lbl">LOADED DIGITAL CARTRIDGE:</div>
-              <div class="player-track-name" id="player-track-name">Neon Dreams '01 — Synthwave Drop</div>
+              <div class="player-now-lbl">SELECTED FILE:</div>
+              <div class="player-track-name" id="player-track-name">Neon Dreams '01</div>
 
               <div class="player-meta-grid">
-                <div>FORMAT: <span id="player-fmt">FLAC · 24-BIT LOSSLESS</span></div>
-                <div>ACCESS: <span id="player-gate">Base L2 · Hold ≥ 1 NEON NFT</span></div>
-                <div>FILECOIN: <span id="player-cid">ipfs://bafybeig9f2c...a41e</span></div>
+                <div>FORMAT: <span id="player-fmt">FLAC · Lossless Audio</span></div>
+                <div>ACCESS: <span id="player-gate">Base · ≥ 1 NEON NFT</span></div>
+                <div>CID: <span id="player-cid">ipfs://bafybeig9f2c...a41e</span></div>
               </div>
 
               <div class="eq-bars" aria-hidden="true">
@@ -2134,7 +2060,7 @@ const base = import.meta.env.BASE_URL;
 
             <div class="player-controls">
               <button type="button" class="btn-toy btn-yellow" id="player-play-btn">
-                ▶ Test-Chime Clip
+                ▶ Play Tone
               </button>
               <a
                 href="https://haven-tunes.pinme.dev/"
@@ -2143,7 +2069,7 @@ const base = import.meta.env.BASE_URL;
                 class="btn-toy btn-white"
                 id="player-open-link"
               >
-                Launch Viewer ↗
+                Open Player ↗
               </a>
             </div>
           </div>
@@ -2151,14 +2077,14 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <!-- ==================== SAFETY DEPOSIT BOX PRINCIPLES ==================== -->
+    <!-- ==================== PRINCIPLES ==================== -->
     <section class="principles" aria-labelledby="sdb-heading">
       <div class="container">
         <div class="sec-head">
-          <span class="sticker-pill cyan">▣ NEOPIA SAFETY DEPOSIT BOX RULES</span>
-          <h2 class="sec-title" id="sdb-heading">Your inventory. Never frozen. Never deleted.</h2>
+          <span class="sticker-pill cyan">WHY IT MATTERS</span>
+          <h2 class="sec-title" id="sdb-heading">Your files stay yours.</h2>
           <p class="sec-sub">
-            Streaming sites rent you temporary access and pull items whenever licenses expire. OpenFileBot stores encrypted bytes on public networks so your collection stays in your Safety Deposit Box forever.
+            No company holds your library, so nobody can lock your account or delete your links.
           </p>
         </div>
 
@@ -2166,55 +2092,54 @@ const base = import.meta.env.BASE_URL;
           <article class="sdb-card">
             <div class="sdb-card-top">
               <div class="sdb-icon-box" style="background: #ffd400;" aria-hidden="true">🤖</div>
-              <span class="rarity-tag">RARITY 99 · PET AGENT</span>
+              <span class="rarity-tag">AGENT-FIRST</span>
             </div>
-            <h3 class="sdb-title">Loyal Cyber-Pet Agent</h3>
+            <h3 class="sdb-title">One Agent</h3>
             <p class="sdb-copy">
-              One autonomous buddy handles the whole quest: hunting sources, verifying hashes, encrypting with VetKD, pinning to Filecoin, and dropping a playable cartridge link back in chat.
+              Ask in chat and walk away. OpenFileBot finds, verifies, encrypts, and stores the file for you.
             </p>
           </article>
 
           <article class="sdb-card">
             <div class="sdb-card-top">
-              <div class="sdb-icon-box" style="background: #00e5ff;" aria-hidden="true">🔐</div>
-              <span class="rarity-tag">RARITY 100 · ARTIFACT</span>
+              <div class="sdb-icon-box" style="background: #00e5ff;" aria-hidden="true">💾</div>
+              <span class="rarity-tag">0 LOCAL DISK</span>
             </div>
-            <h3 class="sdb-title">Infinite Safety Deposit Box</h3>
+            <h3 class="sdb-title">No Hard Drives</h3>
             <p class="sdb-copy">
-              Zero local hard drives to fill and zero home servers to babysit. Ciphertext is pinned under cryptographic proof on Filecoin and indexed publicly on Arkiv Network.
+              Encrypted files live on Filecoin. Nothing fills up your laptop or phone unless you save it offline.
             </p>
           </article>
 
           <article class="sdb-card">
             <div class="sdb-card-top">
-              <div class="sdb-icon-box" style="background: #ff62b0;" aria-hidden="true">🎫</div>
-              <span class="rarity-tag">RARITY 99 · GUILD KEY</span>
+              <div class="sdb-icon-box" style="background: #ff62b0;" aria-hidden="true">🔑</div>
+              <span class="rarity-tag">NO ACCOUNTS</span>
             </div>
-            <h3 class="sdb-title">Wallet = Membership Card</h3>
+            <h3 class="sdb-title">Wallet Access</h3>
             <p class="sdb-copy">
-              No usernames, emails, or passwords to leak. Hold a community's ERC-20 token or NFT on any EVM Layer 2, sign once every 30 days for zero gas, and unlock the entire guild archive!
+              No emails or passwords. Hold a community token or NFT to unlock shared libraries for 30 days.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== WORKFLOW (AIM BUDDY CHAT + BURNER) ==================== -->
+    <!-- ==================== WORKFLOW ==================== -->
     <section class="workflow" id="workflow" aria-labelledby="wf-heading">
       <div class="container">
         <div class="sec-head">
-          <span class="sticker-pill lime">★ INSTANT BUDDY MESSENGER</span>
-          <h2 class="sec-title" id="wf-heading">One chat message mints a playable archive.</h2>
+          <span class="sticker-pill lime">HOW IT WORKS</span>
+          <h2 class="sec-title" id="wf-heading">One message. One shareable link.</h2>
           <p class="sec-sub">
-            Message OpenFileBot over end-to-end encrypted XMTP chat and walk away. Watch how your pet turns a plain request into a sovereign Filecoin HitClip:
+            Send a request in encrypted XMTP chat. OpenFileBot handles the rest in the background.
           </p>
         </div>
 
         <div class="workflow-grid">
-          <!-- Left: Y2K Buddy Messenger Window -->
           <div class="aim-window">
             <div class="win-titlebar">
-              <span>★ BUDDY CHAT — OpenFileBot [ONLINE]</span>
+              <span>CHAT — OpenFileBot [ONLINE]</span>
               <div class="win-btns" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
             <div class="aim-body">
@@ -2223,60 +2148,58 @@ const base = import.meta.env.BASE_URL;
                   <img
                     class="wf-avatar"
                     src={`${base}assets/2.jpg`}
-                    alt="Cartoon robot head avatar"
+                    alt="OpenFileBot robot icon"
                   >
                   <div>
                     <strong style="font-family: var(--font-display); font-size: 20px;">OpenFileBot</strong>
-                    <div class="aim-away">Away Msg: ~*~ pinning rare FLACs to Filecoin ~*~</div>
+                    <div class="aim-away">Encrypted XMTP chat</div>
                   </div>
                 </div>
 
                 <div class="wf-bubble" id="wf-chat-body" style="margin-top: 16px;">
-                  <p><strong>You:</strong> Find me the latest synthwave album drop so I can share a cartridge with my guild!</p>
+                  <p><strong>You:</strong> Find me the latest synthwave album drop so I can send it to a friend</p>
                   <div class="wf-cover-wrap">
                     <img
                       class="wf-cover-img"
                       src={`${base}assets/3.jpg`}
-                      alt="Neon Dreams synthwave cover art"
+                      alt="Neon Dreams cover art"
                     >
-                    <span class="wf-cover-label">NEON DREAMS.FLAC</span>
+                    <span class="wf-cover-label">NEON DREAMS</span>
                   </div>
                 </div>
               </div>
 
               <form class="wf-composer" id="wf-chat-form">
-                <input type="text" id="wf-chat-input" placeholder="IM OpenFileBot a new quest..." aria-label="Ask OpenFileBot in buddy chat" autocomplete="off">
-                <button type="submit" class="wf-send-btn">PING ★</button>
+                <input type="text" id="wf-chat-input" placeholder="Ask for anything..." aria-label="Ask OpenFileBot in chat" autocomplete="off">
+                <button type="submit" class="wf-send-btn">Send</button>
               </form>
             </div>
           </div>
 
-          <!-- Right: Cartridge Burner Pipeline -->
           <div class="aim-window">
             <div class="win-titlebar">
-              <span>▣ HITCLIP CARTRIDGE BURNER · PIPELINE</span>
+              <span>AGENT PIPELINE</span>
               <div class="win-btns" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
             <div class="burner-body">
               <div class="burner-step">
                 <span class="step-num">01</span>
-                <span>Hunting release &amp; verifying SHA-256 integrity</span>
+                <span>Find source &amp; verify file hash</span>
               </div>
               <div class="burner-step active">
                 <span class="step-num">02</span>
-                <span>VetKD AES-GCM seal + Filecoin Warm Storage pin</span>
+                <span>Encrypt &amp; pin to Filecoin</span>
               </div>
               <div class="burner-step">
                 <span class="step-num">03</span>
-                <span>Arkiv 0x44…0044 entity registered · HitClip ready!</span>
+                <span>Index on Arkiv &amp; reply with link</span>
               </div>
 
               <div class="burner-lcd-log" id="burner-lcd-log">
-                <div>&gt; PET AGENT: OpenFileBot [AUTONOMOUS]</div>
-                <div>&gt; ENCRYPTING: accessol_v3 epoch key... OK</div>
-                <div>&gt; PINNING TO FILECOIN FEVM (USDFC)... OK</div>
-                <div>&gt; INDEXING ARKIV ENTITY REGISTRY... OK</div>
-                <div>&gt; STATUS: CARTRIDGE LINK SENT TO CHAT ★</div>
+                <div>&gt; Fetching release... OK</div>
+                <div>&gt; Encrypting file... OK</div>
+                <div>&gt; Pinning to Filecoin... OK</div>
+                <div>&gt; Link sent in chat.</div>
               </div>
             </div>
           </div>
@@ -2284,50 +2207,50 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <!-- ==================== CANDY OS DESKTOP & POCKET PLAYERS ==================== -->
+    <!-- ==================== BROWSER DESKTOP ==================== -->
     <section class="desktop-sec" id="desktop" aria-labelledby="desktop-heading">
       <div class="container">
         <div class="desktop-grid">
           <div>
-            <span class="sticker-pill">▣ POP INTO ANY PLAYER</span>
+            <span class="sticker-pill">VIEWERS</span>
             <h2 class="sec-title" id="desktop-heading">
-              Play right in a browser tab — or pocket it offline on Android.
+              Open anything in a tab.
             </h2>
             <p class="sec-sub">
-              Because your files aren't trapped in a walled-garden app, the exact same cartridge opens inside our all-in-one Web3 Desktop, Music Player, Video Player, Imageboard, Community Feed, DDR Rhythm Game, or native Android offline viewer!
+              Stream music, video, imageboards, feeds, and rhythm games right in your browser—or use the Android app offline.
             </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;">
-              <a href={`${base}apps/`} class="btn-toy btn-pink">Explore All 8 Players ↗</a>
-              <a href="https://web3-desktop.pinme.dev/" target="_blank" rel="noopener noreferrer" class="btn-toy btn-white">Boot Candy Desktop ↗</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px;">
+              <a href={`${base}apps/`} class="btn-toy btn-pink">View All Apps ↗</a>
+              <a href="https://web3-desktop.pinme.dev/" target="_blank" rel="noopener noreferrer" class="btn-toy btn-white">Open Desktop ↗</a>
             </div>
           </div>
 
-          <div class="candy-desktop-stage">
-            <div class="aqua-browser" aria-label="Candy OS Built-in Browser Desktop">
+          <div>
+            <div class="aqua-browser" aria-label="Built-in browser desktop">
               <div class="win-titlebar">
-                <span>★ WEB3-DESKTOP.PINME.DEV</span>
+                <span>WEB3-DESKTOP.PINME.DEV</span>
                 <div class="win-btns" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
               <div class="aqua-urlbar">
                 <span>🔒</span>
-                <span class="aqua-pill-url">https://web3-desktop.pinme.dev/vault/synthwave</span>
+                <span class="aqua-pill-url">https://web3-desktop.pinme.dev/</span>
               </div>
               <div class="aqua-screen">
                 <div class="desktop-icons-grid">
-                  <span class="desk-app-chip">🎵 Music HitClip</span>
-                  <span class="desk-app-chip">🎬 Video Deck</span>
-                  <span class="desk-app-chip">🕹️ DDR Rhythm</span>
+                  <span class="desk-app-chip">🎵 Music</span>
+                  <span class="desk-app-chip">🎬 Video</span>
+                  <span class="desk-app-chip">🕹️ Rhythm Game</span>
                   <span class="desk-app-chip">🖼️ Imageboard</span>
-                  <span class="desk-app-chip">📱 Android APK</span>
+                  <span class="desk-app-chip">📱 Android</span>
                 </div>
 
                 <div class="aqua-now-card">
                   <div>
-                    <div style="font-family: var(--font-pixel); font-size: 10px; color: #b00058;">UNLOCKED IN MEMORY · 0 DISK</div>
+                    <div style="font-family: var(--font-pixel); font-size: 10px; color: #b00058;">STREAMING FROM FILECOIN</div>
                     <strong style="font-family: var(--font-display); font-size: 17px;">synthwave-collection.zip</strong>
-                    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">2.4 GB · FLAC · 14 tracks · Filecoin Stream</div>
+                    <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">2.4 GB · FLAC · 14 tracks</div>
                   </div>
-                  <div class="dl-meter" aria-label="Buffer 82%">
+                  <div class="dl-meter" aria-label="Progress 82%">
                     <div class="dl-meter-fill"></div>
                   </div>
                 </div>
@@ -2338,14 +2261,14 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <!-- ==================== 4 LANDS OF THE OPEN WEB ==================== -->
+    <!-- ==================== PUBLIC NETWORKS ==================== -->
     <section class="ecosystem" id="ecosystem" aria-labelledby="eco-heading">
       <div class="container">
         <div class="sec-head">
-          <span class="sticker-pill">✦ WORLD MAP OF SOVEREIGN MEDIA</span>
-          <h2 class="sec-title" id="eco-heading">Five open realms underneath. Zero corporate landlords.</h2>
+          <span class="sticker-pill">OPEN NETWORKS</span>
+          <h2 class="sec-title" id="eco-heading">Public rails underneath.</h2>
           <p class="sec-sub">
-            OpenFileBot composes public networks like realms on a world map — each doing one job verifiably so nobody owns your library except you.
+            Each network does one job. No single server can take your files offline.
           </p>
         </div>
 
@@ -2353,109 +2276,109 @@ const base = import.meta.env.BASE_URL;
           <article class="land-card" style="--land-color: #4de8ff;">
             <div class="land-gem">💾</div>
             <h3 class="land-name">Filecoin</h3>
-            <span class="land-role">The Infinite Vault</span>
-            <p class="land-desc">Stores encrypted media cartridges with cryptographic Proof of Data Possession (PDP) &amp; USDFC settlement.</p>
+            <span class="land-role">Storage</span>
+            <p class="land-desc">Stores encrypted files with on-chain storage proofs.</p>
           </article>
 
           <article class="land-card" style="--land-color: #4dff9d;">
             <div class="land-gem">🗂️</div>
-            <h3 class="land-name">Arkiv Network</h3>
-            <span class="land-role">Public Catalogue</span>
-            <p class="land-desc">On-chain entity trie (`0x44…0044`) indexing titles, formats, and token-gate rules with zero private database.</p>
+            <h3 class="land-name">Arkiv</h3>
+            <span class="land-role">Public Index</span>
+            <p class="land-desc">Stores public file metadata and search records.</p>
           </article>
 
           <article class="land-card" style="--land-color: #c78dff;">
             <div class="land-gem">🔑</div>
             <h3 class="land-name">DFINITY ICP</h3>
-            <span class="land-role">VetKD Key Shrine</span>
-            <p class="land-desc">Derives threshold decryption keys directly to your browser once your wallet proves it holds the gate token.</p>
+            <span class="land-role">Keys (VetKD)</span>
+            <p class="land-desc">Derives decryption keys after checking your wallet.</p>
           </article>
 
           <article class="land-card" style="--land-color: #ffd400;">
             <div class="land-gem">🛡️</div>
-            <h3 class="land-name">Any EVM L2</h3>
-            <span class="land-role">Guild Badges</span>
-            <p class="land-desc">Ethereum, Base &amp; Optimism ERC-20 tokens or NFTs act as unrevokable DataDAO membership cards.</p>
+            <h3 class="land-name">EVM L2s</h3>
+            <span class="land-role">Token Gates</span>
+            <p class="land-desc">Checks token or NFT balances for shared access.</p>
           </article>
 
           <article class="land-card" style="--land-color: #ff62b0;">
             <div class="land-gem">💬</div>
-            <h3 class="land-name">XMTP Chat</h3>
-            <span class="land-role">Encrypted Pet Link</span>
-            <p class="land-desc">End-to-end encrypted wallet messaging so only you and your autonomous FileBot pet see your requests.</p>
+            <h3 class="land-name">XMTP</h3>
+            <span class="land-role">Private Chat</span>
+            <p class="land-desc">Encrypts messages between you and OpenFileBot.</p>
           </article>
         </div>
 
-        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 44px;">
-          <a href={`${base}atlas/`} class="btn-toy btn-cyan">✦ Fly the 3D Star-Map</a>
-          <a href={`${base}codex/`} class="btn-toy btn-yellow">📖 Read the Neopedia Docs</a>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 40px;">
+          <a href={`${base}atlas/`} class="btn-toy btn-cyan">Explore Network</a>
+          <a href={`${base}codex/`} class="btn-toy btn-yellow">Read the Docs</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PET EVOLUTION XP & FAQ ==================== -->
+    <!-- ==================== ROADMAP & FAQ ==================== -->
     <section class="roadmap-faq" id="roadmap">
       <div class="container">
         <div class="xp-card" aria-labelledby="xp-heading">
           <div class="xp-top">
-            <span class="sticker-pill lime">⚡ PET EVOLUTION METER · LVL 42</span>
-            <span style="font-family: var(--font-pixel); font-size: 11px; color: var(--ink-muted);">NEXT FORM: CURATOR-BOT</span>
+            <span class="sticker-pill lime">ROADMAP</span>
+            <span style="font-family: var(--font-pixel); font-size: 11px; color: var(--ink-muted);">32% COMPLETE</span>
           </div>
-          <h2 class="sec-title" id="xp-heading" style="font-size: clamp(26px, 3vw, 36px); margin-top: 4px;">
-            Evolving next: Proactive Crate-Digging &amp; Taste Discovery
+          <h2 class="sec-title" id="xp-heading" style="font-size: clamp(25px, 3vw, 34px); margin-top: 4px;">
+            Next: Automatic content discovery
           </h2>
           <p class="sec-sub" style="font-size: 16px;">
-            Your cyber-pet learns your favorite genres, zines, and DataDAO guilds — proactively spotting rare drops and queuing encrypted HitClips before you even ask!
+            OpenFileBot spots new releases that match your past requests and queues them automatically.
           </p>
-          <div class="xp-track" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Evolution XP 42%">
+          <div class="xp-track" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100" aria-label="Roadmap progress 32%">
             <div class="xp-fill"></div>
           </div>
         </div>
 
         <div id="faq">
-          <div class="sec-head" style="margin-bottom: 36px;">
-            <span class="sticker-pill">📖 PET CARE MANUAL &amp; FAQ</span>
-            <h2 class="sec-title">Newbie Guide to Digital Ownership</h2>
+          <div class="sec-head" style="margin-bottom: 32px;">
+            <span class="sticker-pill">FAQ</span>
+            <h2 class="sec-title">Common questions</h2>
           </div>
 
           <div class="faq-list">
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>What is OpenFileBot, in Tamagotchi &amp; HitClips terms?</span>
+                <span>What is OpenFileBot?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel"><div class="faq-panel-inner">
-                <p class="faq-answer">OpenFileBot is your autonomous file-fetching cyber-pet! Tell it what media or archive you want in encrypted chat; it hunts, verifies, encrypts, and pins it to Filecoin in the background, then hands you a HitClip-style link you truly own and can play in any viewer tab.</p>
+                <p class="faq-answer">An autonomous agent that finds files you ask for in chat, encrypts and stores them on Filecoin, and sends back a playable link.</p>
               </div></div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Why can't anyone freeze my account or delete my items?</span>
+                <span>Where do my files live?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel"><div class="faq-panel-inner">
-                <p class="faq-answer">Because there is no OpenFileBot account server! Ciphertext lives on Filecoin, metadata lives in the Arkiv public state trie, and decryption keys derive on-the-fly from an ICP VetKD canister whenever your wallet proves it holds the gating token or NFT.</p>
+                <p class="faq-answer">Encrypted files live on Filecoin and metadata lives on Arkiv, so no company can delete your library or lock you out.</p>
               </div></div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>Do I or my friends need to install anything to play a clip?</span>
+                <span>Do I need to install anything?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel"><div class="faq-panel-inner">
-                <p class="faq-answer">Zero install and zero sign-ups! Audio, video, imageboards, feeds, DDR rhythm packs, and the Candy Web3 Desktop all stream and decrypt directly in your browser tab — plus native Android apps when you want offline caching for flights.</p>
+                <p class="faq-answer">No—chat, music, video, feeds, and the browser desktop all run in a tab, with optional Android apps for offline playback.</p>
               </div></div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
-                <span>How is this better than self-hosting a NAS or torrent box?</span>
+                <span>How is this different from self-hosting?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel"><div class="faq-panel-inner">
-                <p class="faq-answer">You never buy hard drives, babysit Docker stacks, configure indexers, or expose a home IP. Your autonomous agent runs with its own wallet and Filecoin storage pipeline and hands you clean links any friend or guildmate can open immediately.</p>
+                <p class="faq-answer">You never run a home server, configure indexers, or buy hard drives—the agent handles storage and sends you a link.</p>
               </div></div>
             </div>
           </div>
@@ -2463,17 +2386,17 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <!-- ==================== GUILD NEOMAIL NEWSLETTER ==================== -->
-    <section class="neomail-band" aria-labelledby="neomail-heading">
+    <!-- ==================== EMAIL UPDATES ==================== -->
+    <section class="neomail-band" aria-labelledby="updates-heading">
       <div class="container">
         <div class="neomail-box">
-          <div style="max-width: 470px;">
-            <span class="sticker-pill pink">✉ GUILD NEOMAIL DISPATCH</span>
-            <h2 class="sec-title" id="neomail-heading" style="font-size: clamp(28px, 3.2vw, 40px);">
-              Get rare cartridge drops &amp; pet updates!
+          <div style="max-width: 440px;">
+            <span class="sticker-pill pink">UPDATES</span>
+            <h2 class="sec-title" id="updates-heading" style="font-size: clamp(26px, 3vw, 38px);">
+              Stay up to date.
             </h2>
-            <p style="margin-top: 8px; font-size: 15px; color: var(--ink-2);">
-              New viewer apps, DataDAO launches, and network upgrades. Zero spam, unsubscribe anytime.
+            <p style="margin-top: 6px; font-size: 15px; color: var(--ink-2);">
+              New apps and network updates. No spam.
             </p>
           </div>
           <div>
@@ -2482,11 +2405,11 @@ const base = import.meta.env.BASE_URL;
                 type="email"
                 class="newsletter-input"
                 id="newsletter-email"
-                placeholder="you@neomail.org"
+                placeholder="you@email.com"
                 aria-label="Email address"
                 required
               >
-              <button type="submit" class="btn-toy btn-pink">Join Guild ★</button>
+              <button type="submit" class="btn-toy btn-pink">Subscribe</button>
             </form>
             <div class="newsletter-msg" id="newsletter-msg" aria-live="polite"></div>
           </div>
@@ -2495,39 +2418,38 @@ const base = import.meta.env.BASE_URL;
     </section>
   </main>
 
-  <!-- ==================== Y2K WEBRING FOOTER ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="webring-row" aria-label="Y2K Digital Ownership Badges">
-        <div class="badge-88x31" style="background:#00e5ff; color:#171033;"><small>POWERED BY</small><strong>FILECOIN</strong></div>
-        <div class="badge-88x31" style="background:#ff2e93; color:#ffffff;"><small>ICP VETKD</small><strong>SEALED!</strong></div>
-        <div class="badge-88x31" style="background:#ffd400; color:#171033;"><small>100% TRUE</small><strong>OWNERSHIP</strong></div>
-        <div class="badge-88x31" style="background:#78dc00; color:#171033;"><small>0 SERVERS</small><strong>NO FREEZE</strong></div>
-        <div class="badge-88x31" style="background:#c6e26c; color:#1e2f06;"><small>TAMAGOTCHI</small><strong>PET · v3</strong></div>
-        <div class="badge-88x31" style="background:#9d5cff; color:#171033;"><small>HITCLIPS</small><strong>READY ♪</strong></div>
+      <div class="webring-row" aria-label="Protocol badges">
+        <div class="badge-88x31" style="background:#00e5ff; color:#171033;"><small>FILECOIN</small><strong>STORAGE</strong></div>
+        <div class="badge-88x31" style="background:#ff2e93; color:#ffffff;"><small>ICP VETKD</small><strong>ENCRYPTED</strong></div>
+        <div class="badge-88x31" style="background:#ffd400; color:#171033;"><small>ARKIV</small><strong>INDEX</strong></div>
+        <div class="badge-88x31" style="background:#78dc00; color:#171033;"><small>0 PRIVATE</small><strong>SERVERS</strong></div>
+        <div class="badge-88x31" style="background:#c6e26c; color:#1e2f06;"><small>EVM L2</small><strong>GATES</strong></div>
+        <div class="badge-88x31" style="background:#9d5cff; color:#171033;"><small>WALLET</small><strong>OWNED</strong></div>
       </div>
 
       <div class="footer-links-row">
         <a href="https://github.com/Haven-hvn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href={`${base}apps/`}>Clips &amp; Players</a>
-        <a href={`${base}atlas/`}>3D Star-Map</a>
-        <a href={`${base}codex/`}>Neopedia Docs</a>
-        <a href={`${base}threshold/`}>Quest Start</a>
+        <a href={`${base}apps/`}>Apps</a>
+        <a href={`${base}atlas/`}>Network</a>
+        <a href={`${base}codex/`}>Docs</a>
+        <a href={`${base}threshold/`}>Start</a>
       </div>
 
-      <div class="footer-wordmark" aria-hidden="true">OPENFILEBOT★2K</div>
+      <div class="footer-wordmark" aria-hidden="true">OPENFILEBOT</div>
 
       <div class="footer-legal">
-        <span>★ OpenFileBot Autonomous Pocket Pet &amp; Sovereign Media Protocol</span>
-        <span>Built on Filecoin · Arkiv · ICP VetKD · EVM L2s</span>
-        <span>© 2026 OpenFileBot · Own Your Bytes Forever!</span>
+        <span>OpenFileBot — Autonomous Media &amp; File Agent</span>
+        <span>Filecoin · Arkiv · ICP VetKD · EVM L2s</span>
+        <span>© 2026 OpenFileBot</span>
       </div>
     </div>
   </footer>
 
   <script is:inline>
     (function () {
-      // ── Optional 8-Bit Chiptune Synthesizer (Web Audio API, zero external files) ──
       var sfxEnabled = true;
       var audioCtx = null;
       var sfxBtn = document.getElementById('sfx-toggle');
@@ -2550,7 +2472,7 @@ const base = import.meta.env.BASE_URL;
           var gain = ctx.createGain();
           osc.type = 'square';
           osc.frequency.setValueAtTime(f, now + i * (stepMs / 1000));
-          gain.gain.setValueAtTime(0.045, now + i * (stepMs / 1000));
+          gain.gain.setValueAtTime(0.04, now + i * (stepMs / 1000));
           gain.gain.exponentialRampToValueAtTime(0.001, now + (i + 0.95) * (stepMs / 1000));
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -2563,35 +2485,33 @@ const base = import.meta.env.BASE_URL;
         sfxBtn.addEventListener('click', function () {
           sfxEnabled = !sfxEnabled;
           sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
-          sfxBtn.textContent = sfxEnabled ? '🔊 8-BIT SFX: ON' : '🔇 8-BIT SFX: OFF';
+          sfxBtn.textContent = sfxEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
           if (sfxEnabled) playChime([523.25, 783.99], 80);
         });
       }
 
-      // ── Tamagotchi Physical Buttons [A] FEED · [B] RADAR · [C] STATS ──
       var lcdMood = document.getElementById('lcd-mood');
       var lcdSpeech = document.getElementById('lcd-speech');
-      var lcdHearts = document.getElementById('lcd-hearts');
       var lcdLeft = document.getElementById('lcd-stat-left');
       var lcdRight = document.getElementById('lcd-stat-right');
       var popHeart = document.getElementById('pet-pop-heart');
 
-      var snacks = [
-        'YUM!! Ate a lossless .FLAC berry! Pin power +100% ★',
-        'CRUNCH! Munched a rare .MP4 anime seed! Ready to hunt!',
-        'BEEP-BOP! Slurped a DDR .SM chart snack! Happiness MAX!'
+      var demos = [
+        'Sample: "Grab the lossless Neon Dreams FLAC album"',
+        'Sample: "Pin Cyber Knights Ep. 04 for my group"',
+        'Sample: "Fetch the FeetOnFire StepMania ZIP pack"'
       ];
-      var radars = [
-        'RADAR: 16 DataDAO guilds orbiting on Ethereum, Base & OP!',
-        'RADAR: Filecoin Warm Storage PDP proofs verified green!',
-        'RADAR: ICP VetKD canister 3gzy3...cai deriving 30d keys!'
+      var nets = [
+        'Filecoin: stores encrypted files with storage proofs.',
+        'ICP VetKD: derives keys when your wallet qualifies.',
+        'Arkiv + EVM: public metadata index & token gates.'
       ];
-      var statsIdx = 0;
+      var idx = 0;
 
-      function flashHearts() {
+      function flashStar() {
         if (!popHeart) return;
         popHeart.classList.add('pop');
-        setTimeout(function () { popHeart.classList.remove('pop'); }, 750);
+        setTimeout(function () { popHeart.classList.remove('pop'); }, 700);
       }
 
       var btnA = document.getElementById('tama-btn-a');
@@ -2601,34 +2521,32 @@ const base = import.meta.env.BASE_URL;
       if (btnA) {
         btnA.addEventListener('click', function () {
           playChime([587.33, 783.99, 1046.5], 75);
-          flashHearts();
-          if (lcdMood) lcdMood.textContent = '[MOOD: OVERJOYED ♥♥♥]';
-          if (lcdHearts) lcdHearts.textContent = '♥ HAPPY: ♥♥♥♥♥';
-          if (lcdSpeech) lcdSpeech.textContent = snacks[statsIdx % snacks.length];
-          statsIdx++;
+          flashStar();
+          if (lcdMood) lcdMood.textContent = '[SAMPLE REQUEST]';
+          if (lcdSpeech) lcdSpeech.textContent = demos[idx % demos.length];
+          idx++;
         });
       }
 
       if (btnB) {
         btnB.addEventListener('click', function () {
           playChime([440, 659.25, 880], 70);
-          if (lcdMood) lcdMood.textContent = '[MOOD: HUNTING RADAR ✦]';
-          if (lcdSpeech) lcdSpeech.textContent = radars[statsIdx % radars.length];
-          statsIdx++;
+          if (lcdMood) lcdMood.textContent = '[PUBLIC NETWORKS]';
+          if (lcdSpeech) lcdSpeech.textContent = nets[idx % nets.length];
+          idx++;
         });
       }
 
       if (btnC) {
         btnC.addEventListener('click', function () {
           playChime([659.25, 523.25, 783.99], 70);
-          if (lcdMood) lcdMood.textContent = '[MOOD: SOVEREIGN STATS]';
-          if (lcdSpeech) lcdSpeech.textContent = 'SERVICES: 5 · PRIVATE DBs: 0 · 100% ON-CHAIN OWNERSHIP!';
-          if (lcdLeft) lcdLeft.textContent = 'EPOCH: 2,592,000 SEC';
-          if (lcdRight) lcdRight.textContent = 'ARKIV: 0x44…0044';
+          if (lcdMood) lcdMood.textContent = '[SYSTEM INFO]';
+          if (lcdSpeech) lcdSpeech.textContent = '5 services · 0 private databases · 30-day session keys.';
+          if (lcdLeft) lcdLeft.textContent = 'KEY TTL: 30 DAYS';
+          if (lcdRight) lcdRight.textContent = 'SERVERS: 0';
         });
       }
 
-      // ── Live Tamagotchi Egg Chat ──
       var heroForm = document.getElementById('hero-chat-form');
       var heroInput = document.getElementById('hero-chat-input');
       var heroMessages = document.getElementById('hero-chat-messages');
@@ -2647,31 +2565,30 @@ const base = import.meta.env.BASE_URL;
           heroInput.value = '';
           heroMessages.scrollTop = heroMessages.scrollHeight;
 
-          if (lcdMood) lcdMood.textContent = '[MOOD: FETCHING QUEST!]';
-          if (lcdSpeech) lcdSpeech.textContent = 'Hunting "' + text.slice(0, 26) + '" & sealing VetKD clip...';
+          if (lcdMood) lcdMood.textContent = '[WORKING...]';
+          if (lcdSpeech) lcdSpeech.textContent = 'Encrypting & storing "' + text.slice(0, 26) + '"...';
 
-          var slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20) || 'rare-drop';
+          var slug = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 20) || 'archive';
           setTimeout(function () {
             playChime([659.25, 783.99, 1046.5], 80);
-            flashHearts();
+            flashStar();
             var chip = document.createElement('div');
             chip.className = 'hero-file-chip';
             var icon = document.createElement('span');
             icon.className = 'chip-cart-icon';
             icon.textContent = '★';
             var label = document.createElement('span');
-            label.textContent = slug + '.clip · PINNED TO FILECOIN!';
+            label.textContent = slug + ' · Stored on Filecoin';
             chip.appendChild(icon);
             chip.appendChild(label);
             heroMessages.appendChild(chip);
             heroMessages.scrollTop = heroMessages.scrollHeight;
-            if (lcdMood) lcdMood.textContent = '[MOOD: HITCLIP MINTED ★]';
-            if (lcdSpeech) lcdSpeech.textContent = 'DONE! "' + slug + '" pinned & ready to share!';
-          }, 620);
+            if (lcdMood) lcdMood.textContent = '[LINK READY]';
+            if (lcdSpeech) lcdSpeech.textContent = 'Done! "' + slug + '" is ready to open.';
+          }, 600);
         });
       }
 
-      // ── Interactive HitClips Cartridge Rack & Keychain Boom-Player ──
       var carts = document.querySelectorAll('.hitclip-cart');
       var playerBox = document.getElementById('hitclip-player');
       var trackName = document.getElementById('player-track-name');
@@ -2693,10 +2610,9 @@ const base = import.meta.env.BASE_URL;
           if (trackGate) trackGate.textContent = cart.getAttribute('data-clip-gate') || '';
           if (trackCid) trackCid.textContent = cart.getAttribute('data-clip-cid') || '';
           if (openLink) openLink.setAttribute('href', cart.getAttribute('data-clip-url') || '#');
-          if (slotStatus) slotStatus.textContent = '● SNAP! CARTRIDGE LOCKED';
-          var rawNotes = (cart.getAttribute('data-clip-notes') || '523.25,659.25,783.99,1046.5').split(',').map(Number);
-          activeNotes = rawNotes;
-          playChime([rawNotes[0], rawNotes[2]], 75);
+          if (slotStatus) slotStatus.textContent = '● FILE SELECTED';
+          activeNotes = (cart.getAttribute('data-clip-notes') || '523.25,659.25,783.99,1046.5').split(',').map(Number);
+          playChime([activeNotes[0], activeNotes[2]], 75);
         });
       });
 
@@ -2704,22 +2620,21 @@ const base = import.meta.env.BASE_URL;
         playBtn.addEventListener('click', function () {
           if (playerBox.classList.contains('is-playing')) {
             playerBox.classList.remove('is-playing');
-            playBtn.textContent = '▶ Test-Chime Clip';
+            playBtn.textContent = '▶ Play Tone';
             if (playTimer) clearTimeout(playTimer);
             return;
           }
           playerBox.classList.add('is-playing');
-          playBtn.textContent = '■ Stop Clip';
+          playBtn.textContent = '■ Stop';
           var melody = activeNotes.concat([activeNotes[2], activeNotes[3], activeNotes[1], activeNotes[3]]);
           playChime(melody, 130);
           playTimer = setTimeout(function () {
             playerBox.classList.remove('is-playing');
-            playBtn.textContent = '▶ Test-Chime Clip';
+            playBtn.textContent = '▶ Play Tone';
           }, melody.length * 135 + 150);
         });
       }
 
-      // ── Workflow AIM Buddy Chat ──
       var wfForm = document.getElementById('wf-chat-form');
       var wfInput = document.getElementById('wf-chat-input');
       var wfBody = document.getElementById('wf-chat-body');
@@ -2737,18 +2652,17 @@ const base = import.meta.env.BASE_URL;
           note.style.fontSize = '12px';
           note.style.color = '#b00058';
           note.style.fontWeight = '700';
-          note.textContent = '★ FileBot Pet: Hunting "' + text + '" → sealing VetKD HitClip on Filecoin...';
+          note.textContent = 'Queued: "' + text + '" — encrypting & pinning to Filecoin...';
           wfBody.appendChild(note);
           if (burnerLog) {
             var line = document.createElement('div');
-            line.textContent = '> QUEUED: "' + text.slice(0, 28) + '" -> MINTING CLIP!';
+            line.textContent = '> Queued "' + text.slice(0, 26) + '"';
             burnerLog.appendChild(line);
           }
           wfInput.value = '';
         });
       }
 
-      // ── FAQ Accordion ──
       document.querySelectorAll('.faq-trigger').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var item = btn.closest('.faq-item');
@@ -2758,7 +2672,6 @@ const base = import.meta.env.BASE_URL;
         });
       });
 
-      // ── Guild Neomail Form ──
       var nlForm = document.getElementById('newsletter-form');
       var nlEmail = document.getElementById('newsletter-email');
       var nlMsg = document.getElementById('newsletter-msg');
@@ -2768,7 +2681,7 @@ const base = import.meta.env.BASE_URL;
           e.preventDefault();
           if (!nlEmail.value.trim()) return;
           playChime([523.25, 659.25, 783.99, 1046.5], 75);
-          nlMsg.textContent = '★ NEOMAIL REGISTERED! WELCOME TO THE GUILD!';
+          nlMsg.textContent = 'Subscribed!';
           nlEmail.value = '';
         });
       }

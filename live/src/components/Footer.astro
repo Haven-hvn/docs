@@ -7,18 +7,18 @@ const YEAR = new Date().getFullYear()
 
 const COLUMNS = [
   {
-    heading: 'Pet Central',
+    heading: 'OpenFileBot',
     links: [
-      { label: 'Home Portal', href: '/docs/' },
-      { label: 'How FileBot Works', href: '/docs/#workflow' },
-      { label: 'Pocket HitClips', href: '/docs/#hitclips' },
-      { label: 'Candy OS Desktop', href: '/docs/#desktop' },
-      { label: 'Open Web Lands', href: '/docs/#ecosystem' },
-      { label: 'Pet Care FAQ', href: '/docs/#faq' },
+      { label: 'Home', href: '/docs/' },
+      { label: 'Media clips', href: '/docs/#clips' },
+      { label: 'How it works', href: '/docs/#workflow' },
+      { label: 'Browser desktop', href: '/docs/#desktop' },
+      { label: 'Networks', href: '/docs/#ecosystem' },
+      { label: 'FAQ', href: '/docs/#faq' },
     ],
   },
   {
-    heading: 'Neopedia (Docs)',
+    heading: 'Docs',
     links: [
       { label: 'What OpenFileBot is', href: '/docs/codex/what-haven-is' },
       { label: 'Open networks underneath', href: '/docs/codex/layers' },
@@ -29,31 +29,31 @@ const COLUMNS = [
     ],
   },
   {
-    heading: 'Quest Start',
+    heading: 'Start',
     links: [
-      { label: 'Choose your quest', href: '/docs/threshold' },
+      { label: 'Choose a path', href: '/docs/threshold' },
       { label: 'Open a shared archive', href: '/docs/threshold/read' },
       { label: 'Publish & pin files', href: '/docs/threshold/publish' },
-      { label: 'Start a DataDAO Guild', href: '/docs/threshold/found' },
+      { label: 'Start a DataDAO', href: '/docs/threshold/found' },
     ],
   },
   {
-    heading: 'Cartridge Players',
+    heading: 'Apps',
     links: [
-      { label: 'Browser Players', href: '/docs/apps#browser-apps' },
-      { label: 'Pocket Android Apps', href: '/docs/apps#mobile-apps' },
-      { label: 'Web3 Desktop', href: 'https://web3-desktop.pinme.dev/', external: true },
-      { label: 'Music HitClip Player', href: 'https://haven-tunes.pinme.dev/', external: true },
-      { label: 'Video Cartridge Player', href: 'https://haven.pinme.dev/', external: true },
-      { label: 'Imageboard Grid', href: 'https://fairhaven.pinme.dev/', external: true },
-      { label: 'DDR Rhythm Game', href: 'https://feetonfire.pinme.dev/', external: true },
+      { label: 'Browser apps', href: '/docs/apps#browser-apps' },
+      { label: 'Android apps', href: '/docs/apps#mobile-apps' },
+      { label: 'Desktop', href: 'https://web3-desktop.pinme.dev/', external: true },
+      { label: 'Music player', href: 'https://haven-tunes.pinme.dev/', external: true },
+      { label: 'Video player', href: 'https://haven.pinme.dev/', external: true },
+      { label: 'Imageboard', href: 'https://fairhaven.pinme.dev/', external: true },
+      { label: 'Rhythm game', href: 'https://feetonfire.pinme.dev/', external: true },
     ],
   },
   {
-    heading: 'Verify On-Chain',
+    heading: 'Verify',
     links: [
       { label: 'Ethereum & L2s', href: CHAINS.ethereum.explorer, external: true },
-      { label: 'Filecoin Explorer', href: CHAINS.filecoin.explorer, external: true },
+      { label: 'Filecoin', href: CHAINS.filecoin.explorer, external: true },
       { label: 'VetKD canister (ICP)', href: ICP.dashboard, external: true },
       { label: 'Warm Storage contract', href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.warmStorage), external: true },
       { label: 'Filecoin Pay', href: CHAINS.filecoin.explorerAddress(STORAGE.mainnet.filecoinPay), external: true },
@@ -63,21 +63,20 @@ const COLUMNS = [
 ] as const
 
 const WEBRING_BADGES = [
-  { top: 'POWERED BY', bottom: 'FILECOIN', bg: '#00d8ff', fg: '#171033' },
+  { top: 'FILECOIN', bottom: 'STORAGE', bg: '#00d8ff', fg: '#171033' },
   { top: 'ICP VETKD', bottom: 'ENCRYPTED', bg: '#ff2e93', fg: '#ffffff' },
-  { top: '100% TRUE', bottom: 'OWNERSHIP', bg: '#ffd400', fg: '#171033' },
-  { top: '0 SERVERS', bottom: 'NO FREEZE!', bg: '#78dc00', fg: '#171033' },
-  { top: 'HITCLIPS', bottom: 'CARTRIDGE', bg: '#9d5cff', fg: '#171033' },
-  { top: 'POCKET PET', bottom: 'READY 2K+26', bg: '#c6e26c', fg: '#1e2f06' },
+  { top: 'ARKIV', bottom: 'INDEX', bg: '#ffd400', fg: '#171033' },
+  { top: '0 PRIVATE', bottom: 'SERVERS', bg: '#78dc00', fg: '#171033' },
+  { top: 'EVM L2', bottom: 'GATES', bg: '#9d5cff', fg: '#171033' },
+  { top: 'WALLET', bottom: 'OWNED', bg: '#c6e26c', fg: '#1e2f06' },
 ] as const
 ---
 
 <footer class="colophon" data-tone="void">
-  {/* ── Safety Deposit Network Cartridges ─────────────────────────────────── */}
   <div class="frame-wide colophon-register">
     <div class="register-banner">
-      <span class="folio">★ SAFETY DEPOSIT RAILS</span>
-      <span class="register-sub">4 public networks · 0 corporate servers · items never vanish!</span>
+      <span class="folio">PUBLIC NETWORKS</span>
+      <span class="register-sub">4 public chains · 0 private servers</span>
     </div>
     <dl class="register">
       {
@@ -95,8 +94,7 @@ const WEBRING_BADGES = [
     </dl>
   </div>
 
-  {/* ── Y2K 88x31 Pixel Badge Webring Strip ───────────────────────────────── */}
-  <div class="frame-wide webring-strip" aria-label="Digital Ownership Webring Badges">
+  <div class="frame-wide webring-strip" aria-label="Protocol badges">
     {
       WEBRING_BADGES.map((b) => (
         <div class="pixel-badge" style={`--b-bg:${b.bg}; --b-fg:${b.fg};`}>
@@ -107,16 +105,15 @@ const WEBRING_BADGES = [
     }
   </div>
 
-  {/* ── Sitemap ──────────────────────────────────────────────────────────── */}
   <div class="frame-wide colophon-body">
     <div class="colophon-lockup">
       <a href="/docs/" class="lockup colophon-brand" aria-label={HAVEN.name}>
-        <Mark size={34} />
+        <Mark size={32} />
         <span class="colophon-wordmark">{HAVEN.name}</span>
       </a>
       <p class="colophon-thesis editorial">{HAVEN.thesis}</p>
       <p class="colophon-pet-blurb">
-        Your autonomous cyber-pet &amp; Safety Deposit Box on the open web. Clip files like HitClips, unlock with tokens you hold, and play anywhere!
+        Encrypted files on public networks. No accounts, no lock-in.
       </p>
     </div>
 
@@ -145,14 +142,13 @@ const WEBRING_BADGES = [
     </nav>
   </div>
 
-  {/* ── Imprint ──────────────────────────────────────────────────────────── */}
   <div class="frame-wide colophon-imprint">
     <p class="colophon-note">
-      ★ Figures are read live in your browser from public RPC nodes — zero accounts, zero API keys, 100% digital ownership.
+      Figures are read live in your browser from public RPC endpoints.
     </p>
     <div class="colophon-meta">
       <button class="colophon-edition label" type="button" data-edition-toggle>
-        Toggle Night-Light Shell
+        Switch theme
       </button>
       <span class="label">© {YEAR} {HAVEN.name}</span>
     </div>
@@ -234,7 +230,6 @@ const WEBRING_BADGES = [
     overflow-wrap: anywhere;
   }
 
-  /* ── Y2K 88x31 Pixel Webring Strip ─────────────────────────────────────── */
   .webring-strip {
     display: flex;
     flex-wrap: wrap;
@@ -276,7 +271,6 @@ const WEBRING_BADGES = [
     letter-spacing: 0.04em;
   }
 
-  /* ── Body ─────────────────────────────────────────────────────────────── */
   .colophon-body {
     display: grid;
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
@@ -286,7 +280,7 @@ const WEBRING_BADGES = [
 
   .colophon-lockup {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
     align-content: start;
   }
 
@@ -314,9 +308,9 @@ const WEBRING_BADGES = [
 
   .colophon-pet-blurb {
     font-size: var(--text-fine);
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--fg-3);
-    max-width: 34ch;
+    max-width: 32ch;
   }
 
   .colophon-columns {
