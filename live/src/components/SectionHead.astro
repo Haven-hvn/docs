@@ -14,7 +14,7 @@ const { folio, running, annotation, class: className = '' } = Astro.props
 
 <div class:list={['head', className]} data-reveal>
   <div class="head-meta">
-    <span class="folio">{folio}</span>
+    <span class="folio">★ {folio}</span>
     <span class="label label-ink">{running}</span>
   </div>
   {annotation && <span class="label head-annotation">{annotation}</span>}
@@ -23,41 +23,42 @@ const { folio, running, annotation, class: className = '' } = Astro.props
 <style>
   .head {
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-    padding-bottom: 0.75rem;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px dashed var(--line);
   }
 
-  /* Hidden only when scripting can reveal it again. */
   :global(html[data-js]) .head {
     opacity: 0;
     translate: 0 0.75rem;
   }
 
-  /* The `:global(html[data-js])` prefix has to be repeated here.
-     Astro scopes both selectors with a `[data-astro-cid-…]` attribute, which
-     makes the hide rule (one type + two attributes + one class) outrank a bare
-     `.head[data-shown='true']` (one class + two attributes). Without the prefix
-     the reveal never wins and every section head on every surface stays at
-     opacity 0 — silently, because the markup and the JS are both correct. */
   :global(html[data-js]) .head[data-shown='true'] {
     opacity: 1;
     translate: 0 0;
     transition:
-      opacity 800ms var(--ease-out-expo),
-      translate 900ms var(--ease-out-expo);
+      opacity 650ms var(--ease-out-expo),
+      translate 700ms var(--ease-snap);
   }
 
   .head-meta {
     display: flex;
-    align-items: baseline;
-    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
     min-width: 0;
   }
 
   .head-annotation {
-    color: var(--fg-3);
+    color: var(--seal-text);
+    background-color: var(--seal-wash);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
     text-align: right;
   }
 

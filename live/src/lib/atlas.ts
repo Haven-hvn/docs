@@ -89,10 +89,10 @@ export interface BodyDetail {
    Constellations are tinted, but within a narrow range: the map should read as
    one instrument lit from one source, not a bag of coloured marbles. */
 const CONSTELLATION_HUE: Record<Constellation, [number, number, number]> = {
-  Lore: [1.0, 0.52, 0.28],
-  Art: [1.0, 0.76, 0.44],
-  Culture: [0.98, 0.6, 0.82],
-  Governance: [0.6, 0.84, 1.0],
+  Lore: [1.0, 0.83, 0.0],
+  Art: [1.0, 0.18, 0.58],
+  Culture: [0.0, 0.9, 1.0],
+  Governance: [0.47, 0.86, 0.0],
 }
 
 /* ── Scaling ────────────────────────────────────────────────────────────────

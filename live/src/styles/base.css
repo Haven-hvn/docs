@@ -1,11 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════════════
-   HAVEN — BASE
-   Reset, typographic registers, and the document apparatus.
-
-   "Apparatus" is the vocabulary an institutional document uses to establish
-   authority: folio numbers, engraved rules, figure plates, marginalia, running
-   heads, footnotes, seals, specimen tables. Those are the components below.
-   They are the design language — not cards and pills.
+   HAVEN — Y2K TOY-TECH BASE
+   Chunky rounded Fredoka headings, crisp Silkscreen pixel stamps, Space Grotesk
+   body prose, 2px ink borders, glossy candy pills, and tactile 3D push-buttons!
    ════════════════════════════════════════════════════════════════════════════ */
 
 @layer base {
@@ -24,7 +20,6 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* The Record's chrome is sticky; anchor targets must clear it. */
     scroll-padding-top: calc(var(--chrome-h) + 2.5rem);
   }
 
@@ -36,12 +31,14 @@
 
   body {
     background-color: var(--surface);
+    background-image: radial-gradient(var(--toy-dot) 1.35px, transparent 1.35px);
+    background-size: 20px 20px;
     color: var(--fg);
     font-family: var(--font-institution);
     font-size: var(--text-body);
     font-weight: 400;
-    line-height: 1.62;
-    letter-spacing: -0.011em;
+    line-height: 1.64;
+    letter-spacing: -0.008em;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -50,13 +47,10 @@
     overflow-x: clip;
     min-height: 100dvh;
     transition:
-      background-color 600ms var(--ease-in-out-quint),
-      color 600ms var(--ease-in-out-quint);
+      background-color 450ms var(--ease-in-out-quint),
+      color 450ms var(--ease-in-out-quint);
   }
 
-  /* Every figure in an institutional document is set in tabular numerals so
-     columns of numbers align. This is one of those details nobody names but
-     everybody feels. */
   :where(table, .tabular, .ledger, .datum, time, output) {
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum' 1;
@@ -68,9 +62,10 @@
   h4,
   h5,
   h6 {
-    font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: -0.022em;
+    font-family: var(--font-editorial);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.018em;
     text-wrap: balance;
   }
 
@@ -107,16 +102,14 @@
   }
 
   ::selection {
-    background-color: var(--seal);
-    color: var(--surface);
+    background-color: var(--candy-yellow);
+    color: #171033;
   }
 
-  /* A single, deliberate focus treatment across the whole system: the seal,
-     offset, squared. Institutional documents don't use rounded glows. */
   :focus-visible {
-    outline: 2px solid var(--seal);
-    outline-offset: 3px;
-    border-radius: 1px;
+    outline: 3px solid var(--candy-cyan);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
   :where(hr) {
@@ -125,8 +118,6 @@
     margin-block: 2.5em;
   }
 
-  /* Available to any surface whose visible heading is drawn rather than typeset
-     — the Atlas, for instance, whose title is the map itself. */
   .sr-only {
     position: absolute;
     width: 1px;
@@ -139,7 +130,6 @@
     border: 0;
   }
 
-  /* Long documents: let the engine skip offscreen work. */
   .contain-paint {
     content-visibility: auto;
     contain-intrinsic-size: auto 640px;
@@ -147,141 +137,129 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
-   TYPOGRAPHIC REGISTERS
-   Four voices, each with a strict job. Mixing them is how the document reads
-   as edited rather than assembled.
+   Y2K TYPOGRAPHIC REGISTERS
    ════════════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* ── Statement: the headline register. ───────────────────────────────────
-     Grotesk, very large, very tight, weight 500. At 100px+ a grotesk needs
-     negative tracking or the counters read as gaps; at 240px it needs more
-     still. That is why tracking is authored per size rather than globally. */
   .statement-monument {
-    font-family: var(--font-institution);
+    font-family: var(--font-editorial);
     font-size: var(--text-monument);
-    font-weight: 500;
-    line-height: 0.86;
-    letter-spacing: -0.045em;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
 
   .statement-colossus {
-    font-family: var(--font-institution);
+    font-family: var(--font-editorial);
     font-size: var(--text-colossus);
-    font-weight: 500;
-    line-height: 0.92;
-    letter-spacing: -0.038em;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
 
   .statement-display {
-    font-family: var(--font-institution);
+    font-family: var(--font-editorial);
     font-size: var(--text-display);
-    font-weight: 500;
-    line-height: 0.97;
-    letter-spacing: -0.032em;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
   .statement-headline {
-    font-family: var(--font-institution);
+    font-family: var(--font-editorial);
     font-size: var(--text-headline);
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.026em;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.018em;
     text-wrap: balance;
   }
 
   .statement-title {
-    font-family: var(--font-institution);
+    font-family: var(--font-editorial);
     font-size: var(--text-title);
-    font-weight: 500;
-    line-height: 1.14;
-    letter-spacing: -0.021em;
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
-  /* Optical correction: a line that begins with a quote, a T or a V hangs into
-     the margin in properly typeset display copy. */
   .optical-hang {
-    text-indent: -0.055em;
+    text-indent: -0.03em;
   }
 
-  /* A subordinate clause set in the editorial face, mid-sentence. This single
-     mixed-register move is the signature of the whole type system. */
   .statement-monument .voice-editorial,
   .statement-colossus .voice-editorial,
   .statement-display .voice-editorial,
-  .statement-headline .voice-editorial {
-    font-family: var(--font-editorial);
-    font-weight: 400;
-    font-style: italic;
-    letter-spacing: -0.03em;
+  .statement-headline .voice-editorial,
+  .statement-colossus em,
+  .statement-headline em {
+    font-style: normal;
+    color: var(--seal-text);
+    text-decoration: underline wavy var(--candy-yellow);
+    text-underline-offset: 0.14em;
+    text-decoration-thickness: 3px;
   }
 
-  /* ── Editorial: the argument. Serif, optical, tight. ───────────────────── */
   .editorial {
     font-family: var(--font-editorial);
-    font-weight: 400;
-    letter-spacing: -0.024em;
-    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -0.016em;
+    line-height: 1.08;
     text-wrap: balance;
-    font-feature-settings: 'liga' 1, 'kern' 1;
   }
 
   .editorial-monument {
     font-family: var(--font-editorial);
     font-size: var(--text-monument);
-    font-weight: 400;
-    line-height: 0.87;
-    letter-spacing: -0.042em;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
 
   .editorial-colossus {
     font-family: var(--font-editorial);
     font-size: var(--text-colossus);
-    font-weight: 400;
-    line-height: 0.93;
-    letter-spacing: -0.036em;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
 
   .editorial-display {
     font-family: var(--font-editorial);
     font-size: var(--text-display);
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
   .editorial-headline {
     font-family: var(--font-editorial);
     font-size: var(--text-headline);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.026em;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.018em;
     text-wrap: balance;
   }
 
-  /* Italic in this family is a genuinely different drawing, so it earns its
-     place as an emphasis register rather than a slant. */
   .editorial em,
   .editorial-monument em,
   .editorial-colossus em,
   .editorial-display em,
   .editorial-headline em,
   .voice-italic {
-    font-style: italic;
-    letter-spacing: -0.028em;
+    font-style: normal;
+    color: var(--seal-text);
   }
 
-  /* ── Institution: the explanation. Grotesk, quiet, exact. ──────────────── */
   .lede {
     font-size: var(--text-lede);
-    line-height: 1.55;
-    letter-spacing: -0.016em;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
     color: var(--fg);
     text-wrap: pretty;
   }
@@ -294,15 +272,15 @@
     text-wrap: pretty;
   }
 
-  /* ── Small annotations. Sentence case, set in the text face, at a size a
-     reader can actually read — never a tiny tracked-out mono shout. ──────── */
+  /* ── Pixel & Toy Labels ────────────────────────────────────────────────── */
   .label {
-    font-family: var(--font-institution);
-    font-size: var(--text-fine);
-    font-weight: 500;
-    letter-spacing: -0.008em;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
     color: var(--fg-3);
-    line-height: 1.35;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
   .label-seal {
@@ -314,53 +292,55 @@
   }
 
   .datum {
-    font-family: var(--font-institution);
+    font-family: var(--font-ledger);
     font-size: var(--text-small);
     letter-spacing: -0.008em;
     color: var(--fg-2);
     font-variant-numeric: tabular-nums;
   }
 
-  /* Real identifiers — canister IDs, contract addresses — set in the UI face
-     with tabular numerals: they are data the reader may copy, not code to run. */
   .addr {
-    font-family: var(--font-institution);
+    font-family: var(--font-ledger);
     font-size: 0.8125rem;
-    letter-spacing: -0.011em;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
     color: var(--fg-3);
     word-break: break-all;
   }
 
-  /* ── Folio: kept for genuine cross-references inside prose, never as a
-     decorative index above a heading. ────────────────────────────────────── */
+  /* ── Folio: Y2K HitClip / Rarity Sticker Pill! ─────────────────────────── */
   .folio {
-    font-family: var(--font-ledger);
-    font-size: var(--text-fine);
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    color: var(--seal-text);
-    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: var(--candy-yellow);
+    color: #171033;
+    border: 2px solid #171033;
+    border-radius: 999px;
+    padding: 0.22rem 0.62rem;
+    box-shadow: 2px 2px 0px #171033;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     RULES — engraved, not drawn
-     A hairline in print has weight and a little shadow. Two stacked hairlines
-     at different alphas read as engraved; one flat line reads as a CSS border.
-     ══════════════════════════════════════════════════════════════════════════ */
   .rule-heavy {
     border: none;
-    height: 2px;
+    height: 3px;
     width: 100%;
-    background-color: var(--line-heavy);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--candy-pink) 0 18px,
+      var(--candy-yellow) 18px 36px,
+      var(--candy-cyan) 36px 54px,
+      var(--candy-lime) 54px 72px
+    );
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     THE FRAME — an exposed grid
-     A twelve-column measure with visible gutter rules. Institutional documents
-     show their construction; the grid is part of the credibility.
-     ══════════════════════════════════════════════════════════════════════════ */
   .frame {
     width: 100%;
     max-width: var(--container-record);
@@ -381,23 +361,27 @@
     column-gap: clamp(1rem, 1.4vw, 2rem);
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     MARGINALIA
-     The side channel. Cross-references, definitions, dissent. Set small, in a
-     narrow measure, with a hanging rule — the critical-edition convention.
-     ══════════════════════════════════════════════════════════════════════════ */
   .marginalia {
     font-size: var(--text-fine);
-    line-height: 1.55;
-    color: var(--fg-3);
-    max-width: 26ch;
+    line-height: 1.58;
+    color: var(--fg-2);
+    max-width: 28ch;
+    padding: 0.9rem 1rem;
+    background-color: var(--surface-raised);
+    border: 2px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: var(--lift-1);
     text-wrap: pretty;
   }
 
   .marginalia strong,
   .marginalia b {
-    color: var(--fg-2);
-    font-weight: 500;
+    color: var(--fg);
+    font-family: var(--font-pixel);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.35rem;
   }
 
   .footnote {
@@ -410,30 +394,27 @@
   }
 
   .footnote-mark {
-    font-family: var(--font-ledger);
+    font-family: var(--font-pixel);
     font-size: var(--text-nano);
-    letter-spacing: 0.1em;
     color: var(--seal-text);
     padding-top: 0.2em;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     THE SEAL
-     A stamped mark. Squared, overprinted, slightly rotated — as if applied by
-     hand after the sheet was printed.
-     ══════════════════════════════════════════════════════════════════════════ */
+  /* ── Y2K Collectible Holographic / Blister Stickers ────────────────────── */
   .seal-mark {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0.6rem;
-    border: 1px solid var(--seal-edge);
-    color: var(--seal);
-    background-color: var(--seal-wash);
-    font-family: var(--font-ledger);
-    font-size: var(--text-nano);
-    font-weight: 500;
-    letter-spacing: 0.18em;
+    gap: 0.45rem;
+    padding: 0.34rem 0.72rem;
+    border: 2px solid #171033;
+    border-radius: 999px;
+    color: #171033;
+    background: linear-gradient(180deg, #ffe863 0%, #ffd000 100%);
+    box-shadow: 2px 2px 0px #171033;
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     line-height: 1;
   }
@@ -442,37 +423,33 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid var(--seal-edge);
-    color: var(--seal);
-    font-family: var(--font-ledger);
-    font-size: var(--text-nano);
-    letter-spacing: 0.14em;
+    border: 2px solid #171033;
+    border-radius: 10px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff2e93 0%, #8438ff 100%);
+    box-shadow: 3px 3px 0px #171033;
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0.45rem 0.7rem;
+    padding: 0.45rem 0.75rem;
     rotate: -2.4deg;
-    background-color: color-mix(in oklab, var(--seal) 6%, transparent);
   }
 
-  /* Overprint: the ember-on-ink mark used for the one word per page that
-     carries the argument. Uses a real underline offset, not a border. */
   .overprint {
     color: var(--seal-text);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration: underline wavy var(--candy-pink);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.22em;
-    text-decoration-color: var(--seal-edge);
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     PLATES & FIGURES
-     Technical drawings are rendered live to canvas (see lib/plates.ts) and
-     framed like patent illustrations: hairline box, corner marks, numbered
-     caption underneath in mono.
-     ══════════════════════════════════════════════════════════════════════════ */
+  /* ── Plates & Toy Blister Cards ────────────────────────────────────────── */
   .plate {
     position: relative;
-    border: 1px solid var(--line);
-    background-color: color-mix(in oklab, var(--surface-deep) 60%, transparent);
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    background-color: var(--surface-raised);
+    box-shadow: var(--lift-2);
     overflow: hidden;
   }
 
@@ -489,18 +466,14 @@
   }
 
   .plate-number {
-    font-family: var(--font-institution);
-    font-size: var(--text-fine);
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
     color: var(--seal-text);
     white-space: nowrap;
     flex-shrink: 0;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     SPECIMEN TABLES
-     Dense evidence. Hairline rows, mono figures, uppercase micro headers. No
-     zebra striping, no rounded corners — this is a register, not a dashboard.
-     ══════════════════════════════════════════════════════════════════════════ */
+  /* ── Specimen / Inventory Tables ───────────────────────────────────────── */
   .specimen {
     width: 100%;
     border-collapse: collapse;
@@ -508,34 +481,35 @@
   }
 
   .specimen thead th {
-    font-family: var(--font-institution);
-    font-size: var(--text-small);
-    font-weight: 500;
-    letter-spacing: -0.011em;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--fg-3);
     text-align: left;
-    padding: 0 0.9rem 0.55rem 0;
-    border-bottom: 1px solid var(--line-strong);
+    padding: 0 0.9rem 0.65rem 0;
+    border-bottom: 2px solid var(--line-strong);
     white-space: nowrap;
   }
 
   .specimen tbody td {
-    padding: 0.7rem 0.9rem 0.7rem 0;
-    border-bottom: 1px solid var(--line-soft);
+    padding: 0.75rem 0.9rem 0.75rem 0;
+    border-bottom: 1px dashed var(--line);
     color: var(--fg-2);
     vertical-align: baseline;
   }
 
   .specimen tbody tr:last-child td {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--line-strong);
   }
 
   .specimen tbody tr {
-    transition: background-color var(--dur-1, 140ms) ease;
+    transition: background-color 140ms ease;
   }
 
   .specimen tbody tr:hover {
-    background-color: color-mix(in oklab, var(--seal) 3.5%, transparent);
+    background-color: var(--seal-wash);
   }
 
   .specimen td:first-child,
@@ -543,129 +517,124 @@
     padding-left: 0;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     KEYLINE PANELS
-     The Record's container. A hairline box on stock, with an optional inset
-     second line — the "double keyline" of a certificate.
-     ══════════════════════════════════════════════════════════════════════════ */
+  /* ── Toy Shell Panels ──────────────────────────────────────────────────── */
   .panel {
-    border: 1px solid var(--line);
-    background-color: color-mix(in oklab, var(--surface-raised) 70%, transparent);
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    background-color: var(--surface-raised);
+    box-shadow: var(--lift-2);
   }
 
   .panel-double {
-    border: 1px solid var(--line-strong);
-    outline: 1px solid var(--line-soft);
-    outline-offset: 4px;
-    background-color: color-mix(in oklab, var(--surface-raised) 70%, transparent);
+    border: 2.5px solid var(--line-strong);
+    border-radius: 18px;
+    background-color: var(--surface-raised);
+    box-shadow: var(--lift-3);
   }
 
   .panel-sunk {
-    border: 1px solid var(--line);
-    background-color: color-mix(in oklab, var(--surface-sunk) 55%, transparent);
+    border: 2px solid var(--line-strong);
+    border-radius: 14px;
+    background-color: var(--surface-sunk);
   }
 
   /* ══════════════════════════════════════════════════════════════════════════
-     ACTIONS
-     Two buttons in the whole system. A sealed primary (filled, squared, with a
-     mono label) and a keyline secondary. Anything else is a link.
+     CANDY GEL / TAMAGOTCHI PUSH BUTTONS
+     Chunky 2px ink rim, glossy specular top highlight, hard 3D offset press!
      ══════════════════════════════════════════════════════════════════════════ */
   .action {
-    --_shift: 0px;
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.95rem 1.5rem;
-    font-family: var(--font-institution);
-    font-size: var(--text-small);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1;
+    gap: 0.65rem;
+    padding: 0.9rem 1.45rem;
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
     white-space: nowrap;
+    border-radius: 999px;
     isolation: isolate;
     transition:
-      translate 400ms var(--ease-out-expo),
-      background-color 300ms var(--ease-out-expo),
-      color 300ms var(--ease-out-expo),
-      border-color 300ms var(--ease-out-expo);
+      translate 160ms var(--ease-snap),
+      box-shadow 160ms var(--ease-snap),
+      background-color 200ms ease,
+      color 200ms ease;
   }
 
   .action-sealed {
-    /* Solid fills use their own ember pair rather than --seal/--surface: on a
-       light ground the plain seal is not dark enough to carry white text at AA,
-       and the ordinary hover lift made it lighter still. See --seal-solid. */
-    background-color: var(--seal-solid);
-    color: var(--seal-solid-text);
-    border: 1px solid var(--seal-solid);
-  }
-
-  .action-sealed::after {
-    /* A hard offset shadow-block — letterpress, not glow. */
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 1px solid var(--seal-solid);
-    translate: 5px 5px;
-    transition: translate 400ms var(--ease-out-expo);
+    background: linear-gradient(180deg, #ff47a3 0%, var(--seal-solid) 48%, #b8005c 100%);
+    color: #ffffff;
+    border: 2.5px solid var(--toy-ink);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.45),
+      4px 4px 0px var(--toy-ink);
   }
 
   .action-sealed:hover {
-    background-color: var(--seal-solid-lift);
-    border-color: var(--seal-solid-lift);
-    translate: -1px -1px;
-  }
-
-  .action-sealed:hover::after {
-    translate: 8px 8px;
+    background: linear-gradient(180deg, #ff5fb0 0%, var(--seal-solid-lift) 52%, #c90466 100%);
+    translate: -2px -2px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.55),
+      6px 6px 0px var(--toy-ink);
   }
 
   .action-sealed:active {
     translate: 2px 2px;
-  }
-
-  .action-sealed:active::after {
-    translate: 2px 2px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.3),
+      1px 1px 0px var(--toy-ink);
   }
 
   .action-keyline {
-    border: 1px solid var(--line-strong);
+    background-color: var(--surface-raised);
+    border: 2.5px solid var(--line-strong);
     color: var(--fg);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.4),
+      4px 4px 0px var(--toy-ink);
   }
 
   .action-keyline:hover {
     border-color: var(--seal);
-    color: var(--seal);
-    background-color: var(--seal-wash);
+    background-color: var(--candy-yellow);
+    color: #171033;
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0px var(--toy-ink);
   }
 
-  /* Text link with a rule that grows from the left on hover. */
+  .action-keyline:active {
+    translate: 2px 2px;
+    box-shadow: 1px 1px 0px var(--toy-ink);
+  }
+
   .link-rule {
-    color: var(--fg);
+    color: var(--seal-text);
+    font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--seal) 55%, transparent);
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--seal);
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
-    transition: text-decoration-color 480ms var(--ease-out-expo), color 300ms ease;
+    transition: color 200ms ease;
   }
 
   .link-rule:hover {
-    text-decoration-color: var(--seal);
-    color: var(--seal);
+    color: var(--fg);
+    background-color: rgba(255, 212, 0, 0.32);
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     NETWORK MARKS
-     Where a network hue is allowed to appear.
-     ══════════════════════════════════════════════════════════════════════════ */
+  /* ── Network Gem Marks ─────────────────────────────────────────────────── */
   .net-dot {
     display: inline-block;
-    width: 7px;
-    height: 7px;
+    width: 10px;
+    height: 10px;
     flex-shrink: 0;
     background-color: var(--net, var(--fg-3));
-    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 3px;
+    transform: rotate(45deg);
   }
 
   .net-arkiv {
@@ -684,12 +653,11 @@
     --net: var(--seal);
   }
 
-  /* A live status pip: two rings, the outer one breathing. */
   .pip {
     position: relative;
     display: inline-flex;
-    width: 7px;
-    height: 7px;
+    width: 9px;
+    height: 9px;
     flex-shrink: 0;
   }
 
@@ -699,11 +667,11 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background-color: var(--net, var(--seal));
+    background-color: var(--net, var(--candy-lime));
   }
 
   .pip::after {
-    animation: pip-breathe 2.6s var(--ease-in-out-quint) infinite;
+    animation: pip-breathe 2.2s var(--ease-in-out-quint) infinite;
   }
 
   .pip-idle::after {
@@ -713,153 +681,55 @@
 
   @keyframes pip-breathe {
     0% {
-      opacity: 0.7;
+      opacity: 0.75;
       scale: 1;
     }
     70%,
     100% {
       opacity: 0;
-      scale: 3.4;
+      scale: 3.1;
     }
   }
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
-   MATERIAL
-   Grain and reading light. These two effects are why the surface reads as a
-   physical sheet rather than an RGB rectangle. Both are fixed overlays that
-   never intercept pointer events.
+   REVEALS & VIEW TRANSITIONS
    ════════════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* Removed: the fixed grain and pointer-light overlays sat above the text,
-     which read as texture lying on top of headlines. The paper feel now lives
-     in the stock colour alone. */
-}
-
-/* ════════════════════════════════════════════════════════════════════════════
-   REVEALS
-   Authored twice on purpose. Where scroll-driven animations are supported the
-   browser owns the timeline entirely (no JS, no observer, perfectly scrubbed).
-   Everywhere else an IntersectionObserver flips [data-shown] once.
-   ════════════════════════════════════════════════════════════════════════════ */
-@layer components {
-  /* The reveal API is the `data-reveal` ATTRIBUTE, and every hidden state below
-     is gated on html[data-js]. Without scripting the document renders complete —
-     which matters most for the hero, whose headline is masked rather than faded
-     and would otherwise be invisible. */
   html[data-js] [data-reveal] {
-    --_y: 1.35rem;
-    --_blur: 0px;
+    --_y: 1.15rem;
     opacity: 0;
     translate: 0 var(--_y);
-    filter: blur(var(--_blur));
   }
 
   html[data-js] [data-reveal][data-shown='true'] {
     opacity: 1;
     translate: 0 0;
-    filter: blur(0);
     transition:
-      opacity 900ms var(--ease-out-expo),
-      translate 1000ms var(--ease-out-expo),
-      filter 900ms var(--ease-out-expo);
+      opacity 650ms var(--ease-out-expo),
+      translate 750ms var(--ease-snap);
     transition-delay: var(--delay, 0ms);
   }
 
-  /* Line-mask reveal: type rises out of its own baseline. The premium tell —
-     fades read as generic, masks read as typeset. */
   .mask-line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.08em;
+    padding-bottom: 0.12em;
   }
 
   html[data-js] .mask-line > * {
     display: block;
     translate: 0 105%;
-    rotate: 1.1deg;
     transform-origin: left top;
   }
 
   html[data-js] [data-shown='true'] .mask-line > *,
   html[data-js] .mask-line[data-shown='true'] > * {
     translate: 0 0;
-    rotate: 0deg;
-    transition:
-      translate 1150ms var(--ease-out-expo),
-      rotate 1150ms var(--ease-out-expo);
+    transition: translate 800ms var(--ease-out-expo);
     transition-delay: var(--delay, 0ms);
   }
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .scroll-rise {
-        animation: scroll-rise linear both;
-        animation-timeline: view();
-        animation-range: entry 4% cover 26%;
-      }
-
-      .scroll-fade-edges {
-        animation: scroll-fade-edges linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 34%;
-      }
-
-      /* Parallax authored declaratively against the scroll progress of the
-         nearest scroll container. */
-      .scroll-drift {
-        animation: scroll-drift linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-
-      .scroll-rule {
-        animation: scroll-rule linear both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 30%;
-      }
-    }
-  }
-
-  @keyframes scroll-rise {
-    from {
-      opacity: 0;
-      translate: 0 2.25rem;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-
-  @keyframes scroll-fade-edges {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes scroll-drift {
-    from {
-      translate: 0 var(--drift-from, 3rem);
-    }
-    to {
-      translate: 0 var(--drift-to, -3rem);
-    }
-  }
-
-  @keyframes scroll-rule {
-    from {
-      scale: 0 1;
-    }
-    to {
-      scale: 1 1;
-    }
-  }
-
-  /* Reading progress driven by the document's own scroll timeline. */
   @supports (animation-timeline: scroll(root)) {
     .progress-rule {
       animation: progress-rule linear both;
@@ -878,68 +748,22 @@
   }
 }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   VIEW TRANSITIONS
-   The Record → Observatory jump is the one theatrical moment in the system: the
-   sheet is wiped away and the void is revealed beneath it. Authored as a real
-   cross-document transition so it survives a full navigation.
-   ════════════════════════════════════════════════════════════════════════════ */
 @layer components {
   @view-transition {
     navigation: auto;
   }
 
   ::view-transition-group(root) {
-    animation-duration: 720ms;
+    animation-duration: 520ms;
     animation-timing-function: var(--ease-in-out-quint);
   }
 
-  ::view-transition-old(root) {
-    animation: sheet-lift 620ms var(--ease-in-out-quint) both;
-  }
-
-  ::view-transition-new(root) {
-    animation: void-reveal 720ms var(--ease-out-expo) both;
-  }
-
-  @keyframes sheet-lift {
-    from {
-      opacity: 1;
-      scale: 1;
-      filter: blur(0);
-    }
-    to {
-      opacity: 0;
-      scale: 1.035;
-      filter: blur(7px);
-    }
-  }
-
-  @keyframes void-reveal {
-    from {
-      opacity: 0;
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      opacity: 1;
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  /* Elements that persist across the navigation, morphing rather than
-     re-entering: the wordmark and the primary action. */
   .vt-wordmark {
     view-transition-name: haven-wordmark;
   }
 
   .vt-chrome {
     view-transition-name: haven-chrome;
-  }
-
-  ::view-transition-group(haven-wordmark),
-  ::view-transition-group(haven-chrome) {
-    animation-duration: 620ms;
-    animation-timing-function: var(--ease-out-expo);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -951,11 +775,6 @@
   }
 }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   REDUCED MOTION — a real implementation, not a blanket kill switch.
-   Movement is removed; opacity and colour transitions are kept so the
-   interface still communicates state.
-   ════════════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
   .mask-line > * {
@@ -963,10 +782,6 @@
     translate: none !important;
     rotate: none !important;
     filter: none !important;
-  }
-
-  .rule-draw {
-    transform: none !important;
   }
 
   .pip::after {

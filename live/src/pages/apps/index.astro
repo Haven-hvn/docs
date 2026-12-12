@@ -171,24 +171,24 @@ const ANDROID_APPS: ViewerApp[] = [
     {/* ── Hero ────────────────────────────────────────────────────────────── */}
     <section class="act act-opening" data-tone="void" aria-labelledby="apps-title">
       <div class="act-body frame">
-        <SectionHead folio="Apps" running="Read-Only Viewers" annotation="Browser & Mobile (Android)" />
+        <SectionHead folio="HitClips & Players" running="Cartridge Viewers" annotation="Browser & Pocket Android" />
 
         <h1 class="statement-colossus optical-hang" id="apps-title">
-          <span class="mask-line" data-reveal><span>Ask in chat.</span></span>
-          <span class="mask-line" data-reveal style="--delay: 90ms"><span>Open in any <em>viewer</em>.</span></span>
+          <span class="mask-line" data-reveal><span>Ask your pet.</span></span>
+          <span class="mask-line" data-reveal style="--delay: 90ms"><span>Pop into any <em>player</em>!</span></span>
         </h1>
 
         <p class="lede" data-reveal style="--delay: 160ms">
-          OpenFileBot handles finding, encrypting, and storing files when you ask in chat. Once a file is stored, open it instantly in your browser with zero install, or cache it offline on Android. Every viewer below is read-only and named plainly for what it does.
+          OpenFileBot hunts, encrypts, and pins your files to Filecoin like collectible HitClips cartridges. Once pinned, snap the exact same library into any read-only browser player with zero install — or pocket it offline on Android!
         </p>
 
         <div class="apps-jump-bar" data-reveal style="--delay: 240ms">
           <a class="apps-jump-pill" href="#browser-apps">
-            <span>Browser</span>
+            <span>♪ Browser Players</span>
             <span class="apps-jump-count">{BROWSER_APPS.length + 1}</span>
           </a>
           <a class="apps-jump-pill" href="#mobile-apps">
-            <span>Mobile (Android)</span>
+            <span>📱 Pocket Android</span>
             <span class="apps-jump-count">{ANDROID_APPS.length}</span>
           </a>
         </div>
@@ -435,26 +435,30 @@ const ANDROID_APPS: ViewerApp[] = [
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.65rem 1.1rem;
+    padding: 0.65rem 1.15rem;
     border-radius: 999px;
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.04);
+    border: 2.5px solid #00e5ff;
+    background: #23184a;
+    box-shadow: 3px 3px 0px #070312;
     color: var(--fg);
-    font-size: var(--text-small);
-    font-weight: 500;
-    transition: border-color 180ms ease, background-color 180ms ease;
+    font-family: var(--font-pixel);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: transform 150ms var(--ease-snap), background-color 180ms ease;
   }
 
   .apps-jump-pill:hover {
-    border-color: var(--seal);
-    background: var(--seal-wash);
+    background: #00e5ff;
+    color: #171033;
+    transform: translate(-2px, -2px);
   }
 
   .apps-jump-count {
-    font-family: var(--font-ledger);
-    font-size: 0.75rem;
-    color: var(--seal-text);
-    background: rgba(124, 114, 255, 0.16);
+    font-family: var(--font-pixel);
+    font-size: 0.72rem;
+    color: #171033;
+    background: #ffd400;
+    border: 1.5px solid #070312;
     padding: 0.1rem 0.45rem;
     border-radius: 999px;
   }
@@ -471,9 +475,10 @@ const ANDROID_APPS: ViewerApp[] = [
     align-items: center;
     margin-top: 2rem;
     padding: clamp(1.5rem, 3vw, 2.75rem);
-    background-color: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #fff6d9 100%);
+    border: 3px solid var(--line-strong);
+    border-radius: 22px;
+    box-shadow: var(--lift-3);
   }
 
   .apps-featured-copy {
@@ -528,13 +533,15 @@ const ANDROID_APPS: ViewerApp[] = [
   }
 
   .apps-tag {
-    font-family: var(--font-ledger);
-    font-size: 0.75rem;
-    color: var(--fg-3);
-    background-color: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 0.25rem 0.55rem;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #171033;
+    background-color: #ffe866;
+    border: 2px solid #171033;
+    border-radius: 999px;
+    padding: 0.22rem 0.6rem;
+    box-shadow: 2px 2px 0px #171033;
   }
 
   .apps-actions {
@@ -689,13 +696,15 @@ const ANDROID_APPS: ViewerApp[] = [
     gap: 0.9rem;
     padding: 1.6rem 1.75rem;
     background: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    transition: border-color 200ms ease, transform 200ms ease;
+    border: 3px solid var(--line-strong);
+    border-radius: 20px;
+    box-shadow: var(--lift-2);
+    transition: transform 170ms var(--ease-snap), box-shadow 170ms ease;
   }
 
   .app-card:hover {
-    border-color: var(--seal-edge);
+    transform: translate(-3px, -3px);
+    box-shadow: var(--lift-3);
   }
 
   .app-card-top {

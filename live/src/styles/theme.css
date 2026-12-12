@@ -1,76 +1,96 @@
 @import 'tailwindcss';
 
 /* ════════════════════════════════════════════════════════════════════════════
-   OPENFILEBOT — UNIFIED DESIGN SYSTEM
-   Aligned with the OpenFileBot lander: crisp #fafafa body, #141414 dark chrome,
-   #6257ff electric indigo accent, Inter + Libre Baskerville + Roboto Mono.
+   OPENFILEBOT — Y2K NEOPETS × TAMAGOTCHI × HITCLIPS DESIGN SYSTEM
+   Tactile digital ownership! Translucent candy shells, dot-matrix sage LCDs,
+   collectible HitClips micro-cartridges, Neopets Safety Deposit Box borders,
+   chunky 2px cosmic-navy outlines, and 3D hard-offset sticker shadows.
    ════════════════════════════════════════════════════════════════════════════ */
 
 @theme {
   /* ── Typefaces ───────────────────────────────────────────────────────────── */
-  --font-editorial: 'Libre Baskerville', Georgia, serif;
-  --font-institution: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ledger: 'Roboto Mono', 'SFMono-Regular', Menlo, monospace;
+  --font-editorial: 'Fredoka', 'Space Grotesk', system-ui, sans-serif;
+  --font-institution: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ledger: 'Space Mono', 'SFMono-Regular', Menlo, monospace;
+  --font-pixel: 'Silkscreen', 'Space Mono', monospace;
+  --font-display: var(--font-editorial);
+  --font-ui: var(--font-pixel);
   --font-sans: var(--font-institution);
   --font-serif: var(--font-editorial);
-  --font-mono: var(--font-ledger); /* taste-skill-ignore: token definition — the mono face is reserved for literal code */
+  --font-mono: var(--font-ledger);
 
-  /* ── Stock & ink ─────────────────────────────────────────────────────────── */
-  --color-stock: #fafafa;
-  --color-stock-deep: #f2f2f2;
-  --color-stock-sunk: #eae8eb;
+  /* ── Y2K Candy & Translucent Hardware Palette ────────────────────────────── */
+  --color-stock: #fff9eb;
+  --color-stock-deep: #fff1cf;
+  --color-stock-sunk: #eef4ff;
   --color-stock-raised: #ffffff;
-  --color-stock-invert: #141414;
+  --color-stock-invert: #130d29;
 
-  --color-ink: #151515;
-  --color-ink-2: #3f3f46;
-  --color-ink-3: #666666;
-  --color-ink-4: #767676;
-  --color-ink-5: #999999;
+  --color-ink: #171033;
+  --color-ink-2: #2b2056;
+  --color-ink-3: #4a3d7a;
+  --color-ink-4: #5c4e8e;
+  --color-ink-5: #786aa8;
 
-  --color-rule: #dddddd;
-  --color-rule-soft: #eeeeee;
-  --color-rule-strong: #cccccc;
-  --color-rule-heavy: #999999;
+  --color-rule: #171033;
+  --color-rule-soft: #d7cdf5;
+  --color-rule-strong: #171033;
+  --color-rule-heavy: #171033;
 
-  /* ── Accent (Electric Indigo — matches OpenFileBot lander) ──────────────── */
-  --color-ember: #6257ff;
-  --color-ember-lift: #7061e9;
-  --color-ember-deep: #4e44d8;
-  --color-ember-wash: rgba(98, 87, 255, 0.085);
-  --color-ember-edge: rgba(98, 87, 255, 0.34);
+  /* ── Toy-Tech Accents (HitClips Berry, Neopia Gold, Cyber Blue, LCD Lime) ─ */
+  --color-ember: #d90b70;
+  --color-ember-lift: #ff2e93;
+  --color-ember-deep: #ad0557;
+  --color-ember-wash: rgba(255, 46, 147, 0.12);
+  --color-ember-edge: #171033;
 
-  /* ── Protocol hues ─────────────────────────────────────────────────────────
-     Four public networks, four fixed hues. These encode DATA. They appear only
-     on marks that mean a network — never as decoration, never as a gradient
-     for its own sake. */
-  --color-arkiv: oklch(0.6 0.16 152);
-  --color-icp: oklch(0.53 0.19 284);
-  --color-evm: oklch(0.63 0.15 66);
-  --color-filecoin: oklch(0.59 0.13 220);
+  --candy-pink: #ff2e93;
+  --candy-pink-deep: #b8005c;
+  --candy-blue: #2454ff;
+  --candy-cyan: #00d8ff;
+  --candy-lime: #78dc00;
+  --candy-yellow: #ffd400;
+  --candy-orange: #ff6b1a;
+  --candy-purple: #8438ff;
 
-  /* ── Type scale ────────────────────────────────────────────────────────────
-     Desktop-first. The lower clamp bound is a safety floor; the design target
-     is 1440–2560px, where the display sizes get genuinely architectural. */
-  --text-monument: clamp(4rem, -0.5rem + 13vw, 17rem);
-  --text-colossus: clamp(2.375rem, 0.4rem + 8.2vw, 10.5rem);
-  --text-display: clamp(2.5rem, 0.9rem + 5vw, 6.75rem);
-  --text-headline: clamp(2rem, 1.1rem + 2.8vw, 4rem);
-  --text-title: clamp(1.5rem, 1.1rem + 1.3vw, 2.375rem);
-  --text-subtitle: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
-  --text-lede: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
-  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-small: 1rem;
-  --text-fine: 0.8125rem;
-  --text-micro: 0.8125rem;
-  --text-nano: 0.8125rem;
+  /* ── Classic Tamagotchi Dot-Matrix LCD ───────────────────────────────────── */
+  --lcd-bg: #c6e26c;
+  --lcd-bg-dim: #b4d257;
+  --lcd-grid: rgba(30, 47, 6, 0.08);
+  --lcd-ink: #1e2f06;
+  --lcd-ink-soft: rgba(30, 47, 6, 0.58);
 
-  /* ── Motion ────────────────────────────────────────────────────────────────
-     One curve for entrances, one for symmetric moves, one true spring authored
-     with linear(). Consistency is what separates designed from animated. */
+  /* ── Four Public Networks (Candy Gems!) ──────────────────────────────────── */
+  --color-arkiv: #00a859;
+  --color-icp: #7b2cbf;
+  --color-evm: #e06d00;
+  --color-filecoin: #0077e6;
+
+  /* ── Type Scale + Fluid Steps ────────────────────────────────────────────── */
+  --text-monument: clamp(3.4rem, 0.5rem + 10vw, 11rem);
+  --text-colossus: clamp(2.35rem, 0.8rem + 5.8vw, 6.2rem);
+  --text-display: clamp(2.15rem, 1rem + 4vw, 4.75rem);
+  --text-headline: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+  --text-title: clamp(1.375rem, 1.05rem + 1.1vw, 2.05rem);
+  --text-subtitle: clamp(1.125rem, 1.02rem + 0.45vw, 1.4rem);
+  --text-lede: clamp(1.0625rem, 0.98rem + 0.45vw, 1.3rem);
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+  --text-small: 0.96875rem;
+  --text-fine: 0.84375rem;
+  --text-micro: 0.78125rem;
+  --text-nano: 0.75rem;
+
+  --step--2: 0.75rem;
+  --step--1: 0.9375rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.75rem;
+
+  /* ── Motion ──────────────────────────────────────────────────────────────── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out-quint: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-snap: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-spring: linear(
     0, 0.0039, 0.0157, 0.0352, 0.0625, 0.0977, 0.1407, 0.1914, 0.25, 0.3164,
     0.3906, 0.4727, 0.5625, 0.6602, 0.7656, 0.8789, 1, 1.0742, 1.1211, 1.1426,
@@ -78,18 +98,13 @@
     1.0034, 1.0049, 1.0029, 1
   );
 
-  /* ── Measure ───────────────────────────────────────────────────────────────
-     The Record exposes its grid: 12 columns, visible gutters, crop marks. */
-  --spacing-gutter: clamp(1.5rem, 0.4rem + 3.4vw, 5.5rem);
-  --container-record: 1560px;
-  --container-prose: 62ch;
-  --container-wide: 1840px;
+  /* ── Measure ─────────────────────────────────────────────────────────────── */
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 4.5rem);
+  --container-record: 1460px;
+  --container-prose: 64ch;
+  --container-wide: 1740px;
 }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   Registered custom properties — needed so gradients, sweeps and glows can be
-   interpolated by the compositor instead of snapping.
-   ════════════════════════════════════════════════════════════════════════════ */
 @property --sweep {
   syntax: '<percentage>';
   inherits: false;
@@ -112,8 +127,9 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
-   Semantic aliases. Components reference these, never the raw ramp — which is
-   what lets the Observatory invert the whole system by redefining ten values.
+   NEOPIA SUNNY SHELL (DEFAULT LIGHT WORLD)
+   Creamy blister-pack ground, crisp dark-navy 2px comic/toy borders, hard 3D
+   offset sticker shadows, and hyper-berry + sunny-gold accents.
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: light;
@@ -124,99 +140,102 @@
   --surface-raised: var(--color-stock-raised);
 
   --fg: var(--color-ink);
+  --fg-0: var(--color-ink);
+  --fg-1: #23184a;
   --fg-2: var(--color-ink-2);
   --fg-3: var(--color-ink-3);
   --fg-4: var(--color-ink-4);
   --fg-5: var(--color-ink-5);
 
-  --line: var(--color-rule);
-  --line-soft: var(--color-rule-soft);
-  --line-strong: var(--color-rule-strong);
-  --line-heavy: var(--color-rule-heavy);
+  --line: #cfc3f2;
+  --line-soft: #e6defc;
+  --line-strong: #171033;
+  --line-heavy: #171033;
 
   --seal: var(--color-ember);
   --seal-lift: var(--color-ember-lift);
   --seal-deep: var(--color-ember-deep);
-  --seal-wash: var(--color-ember-wash);
-  --seal-edge: var(--color-ember-edge);
-  --seal-text: #5346e8;
+  --seal-wash: rgba(255, 46, 147, 0.13);
+  --seal-edge: #171033;
+  --seal-text: #b00058;
 
-  --seal-solid: #6257ff;
-  --seal-solid-lift: #7061e9;
+  --seal-solid: #d90b70;
+  --seal-solid-lift: #ef1881;
   --seal-solid-text: #ffffff;
 
-  /* Paper does not glow. A lifted fragment rests on the stock: a short, warm,
-     tight cast, applied only to interface fragments and real overlays. */
-  --lift-1: 0 1px 1px oklch(0.19 0.013 264 / 0.04), /* taste-skill-ignore: lift tokens are applied only to interface fragments and real overlays */
-    0 2px 6px oklch(0.19 0.013 264 / 0.035);
-  --lift-2: 0 1px 2px oklch(0.19 0.013 264 / 0.05),
-    0 10px 26px -10px oklch(0.19 0.013 264 / 0.1);
-  --lift-3: 0 2px 6px oklch(0.19 0.013 264 / 0.06),
-    0 30px 60px -20px oklch(0.19 0.013 264 / 0.16);
+  --toy-ink: #171033;
+  --toy-shadow-sm: 3px 3px 0px #171033;
+  --toy-shadow: 5px 5px 0px #171033;
+  --toy-shadow-lg: 8px 8px 0px #171033;
+  --toy-dot: rgba(36, 84, 255, 0.11);
 
-  --chrome-h: 4.25rem;
-  --grain-opacity: 0.055;
-  --plate-ink: oklch(0.19 0.013 264 / 0.55);
-  --plate-ink-faint: oklch(0.19 0.013 264 / 0.16);
+  --lift-1: 3px 3px 0px #171033;
+  --lift-2: 5px 5px 0px #171033;
+  --lift-3: 8px 8px 0px #171033;
+
+  --chrome-h: 4.6rem;
+  --grain-opacity: 0.05;
+  --plate-ink: rgba(23, 16, 51, 0.65);
+  --plate-ink-faint: rgba(23, 16, 51, 0.18);
 }
 
-/* ── THE OBSERVATORY / VOID TONE ────────────────────────────────────────────
-   Applied either to the whole document (<html data-world="observatory">) or to
-   a single section (<section data-tone="void">). Ten redefinitions invert the
-   world, which is what lets one component library serve both.  */
+/* ── ATOMIC TRANSLUCENT MIDNIGHT (OBSERVATORY / VOID TONE) ──────────────────
+   Like a translucent atomic-purple Game Boy Color / Tamagotchi Connection lit
+   up at midnight with hot neon cyber-pink, laser cyan, and acid lime LEDs! */
 [data-world='observatory'],
 [data-tone='void'] {
   color-scheme: dark;
 
-  --surface: #141414;
-  --surface-deep: #111213;
-  --surface-sunk: #080a0b;
-  --surface-raised: #1c1d20;
+  --surface: #150e2e;
+  --surface-deep: #0e0920;
+  --surface-sunk: #090516;
+  --surface-raised: #221747;
 
-  --fg: #ffffff;
-  --fg-2: #d4d4d8;
-  --fg-3: #999999;
-  --fg-4: #888888;
-  --fg-5: #555555;
+  --fg: #fffdf7;
+  --fg-0: #fffdf7;
+  --fg-1: #efeaff;
+  --fg-2: #ded5ff;
+  --fg-3: #b7a8eb;
+  --fg-4: #a594e0;
+  --fg-5: #7d6bb8;
 
-  --line: #262626;
-  --line-soft: #1e1e1e;
-  --line-strong: #383838;
-  --line-heavy: #555555;
+  --line: #3d2c75;
+  --line-soft: #2c1e59;
+  --line-strong: #6f57bf;
+  --line-heavy: #00e5ff;
 
-  --seal: #7c72ff;
-  --seal-lift: #948bff;
-  --seal-deep: #6257ff;
-  --seal-wash: rgba(124, 114, 255, 0.14);
-  --seal-edge: rgba(124, 114, 255, 0.42);
-  --seal-text: #9b93ff;
+  --seal: #ff5cb0;
+  --seal-lift: #ff82c3;
+  --seal-deep: #d90b70;
+  --seal-wash: rgba(255, 92, 176, 0.18);
+  --seal-edge: #ff5cb0;
+  --seal-text: #ff7ec2;
 
-  --seal-solid: #6257ff;
-  --seal-solid-lift: #746aff;
+  --seal-solid: #d90b70;
+  --seal-solid-lift: #f01680;
   --seal-solid-text: #ffffff;
 
-  /* Network hues run hot: in the observatory they ARE the light. */
-  --color-arkiv: oklch(0.83 0.2 152);
-  --color-icp: oklch(0.75 0.17 274);
-  --color-evm: oklch(0.86 0.17 78);
-  --color-filecoin: oklch(0.84 0.135 208);
+  --color-arkiv: #4dff9d;
+  --color-icp: #c78dff;
+  --color-evm: #ffc43d;
+  --color-filecoin: #4de8ff;
 
-  /* In the void, elevation is emission, not shadow. */
-  --lift-1: 0 0 0 1px oklch(0.98 0.01 90 / 0.06),
-    0 8px 24px -12px oklch(0 0 0 / 0.7);
-  --lift-2: 0 0 0 1px oklch(0.98 0.01 90 / 0.08),
-    0 20px 48px -18px oklch(0 0 0 / 0.8);
-  --lift-3: 0 0 0 1px oklch(0.98 0.01 90 / 0.1),
-    0 48px 96px -28px oklch(0 0 0 / 0.9);
+  --toy-ink: #070312;
+  --toy-shadow-sm: 3px 3px 0px #070312;
+  --toy-shadow: 5px 5px 0px #070312;
+  --toy-shadow-lg: 8px 8px 0px #070312;
+  --toy-dot: rgba(0, 229, 255, 0.09);
 
-  --grain-opacity: 0.07;
-  --plate-ink: oklch(0.98 0.01 90 / 0.55);
-  --plate-ink-faint: oklch(0.98 0.01 90 / 0.14);
+  --lift-1: 3px 3px 0px #070312;
+  --lift-2: 5px 5px 0px #070312;
+  --lift-3: 8px 8px 0px #070312;
+
+  --grain-opacity: 0.065;
+  --plate-ink: rgba(255, 253, 247, 0.65);
+  --plate-ink-faint: rgba(255, 253, 247, 0.16);
 }
 
-/* ── STOCK TONE ─────────────────────────────────────────────────────────────
-   Forces the paper ramp back on, for a light panel nested inside a void act.
-   Explicitly re-declared rather than inherited so nesting depth never matters. */
+/* ── STOCK TONE (SUNNY NEOPIA SHELL RESTORED INSIDE A VOID SECTION) ───────── */
 [data-tone='stock'] {
   color-scheme: light;
 
@@ -226,79 +245,80 @@
   --surface-raised: var(--color-stock-raised);
 
   --fg: var(--color-ink);
+  --fg-0: var(--color-ink);
+  --fg-1: #23184a;
   --fg-2: var(--color-ink-2);
   --fg-3: var(--color-ink-3);
   --fg-4: var(--color-ink-4);
   --fg-5: var(--color-ink-5);
 
-  --line: var(--color-rule);
-  --line-soft: var(--color-rule-soft);
-  --line-strong: var(--color-rule-strong);
-  --line-heavy: var(--color-rule-heavy);
+  --line: #cfc3f2;
+  --line-soft: #e6defc;
+  --line-strong: #171033;
+  --line-heavy: #171033;
 
   --seal: var(--color-ember);
   --seal-lift: var(--color-ember-lift);
   --seal-deep: var(--color-ember-deep);
-  --seal-wash: var(--color-ember-wash);
-  --seal-edge: var(--color-ember-edge);
-  --seal-text: #5346e8;
+  --seal-wash: rgba(255, 46, 147, 0.13);
+  --seal-edge: #171033;
+  --seal-text: #b00058;
 
-  --seal-solid: #6257ff;
-  --seal-solid-lift: #7061e9;
+  --seal-solid: #d90b70;
+  --seal-solid-lift: #ef1881;
   --seal-solid-text: #ffffff;
 
-  --grain-opacity: 0.055;
-  --plate-ink: oklch(0.19 0.013 264 / 0.55);
-  --plate-ink-faint: oklch(0.19 0.013 264 / 0.16);
+  --toy-ink: #171033;
+  --toy-shadow-sm: 3px 3px 0px #171033;
+  --toy-shadow: 5px 5px 0px #171033;
+  --toy-shadow-lg: 8px 8px 0px #171033;
+  --toy-dot: rgba(36, 84, 255, 0.11);
+
+  --grain-opacity: 0.05;
+  --plate-ink: rgba(23, 16, 51, 0.65);
+  --plate-ink-faint: rgba(23, 16, 51, 0.18);
 }
 
-/* ── INK EDITION ────────────────────────────────────────────────────────────
-   An accessibility affordance, not a theme. The Record is light by design;
-   readers who need dark get the Observatory's lightness ramp on the story
-   surfaces via ⌘K → "Ink edition". */
+/* ── NIGHT-LIGHT / INK EDITION ────────────────────────────────────────────── */
 html[data-edition='ink'] {
   color-scheme: dark;
 
-  --surface: #141414;
-  --surface-deep: #111213;
-  --surface-sunk: #080a0b;
-  --surface-raised: #1c1d20;
+  --surface: #150e2e;
+  --surface-deep: #0e0920;
+  --surface-sunk: #090516;
+  --surface-raised: #221747;
 
-  --fg: #ffffff;
-  --fg-2: #d4d4d8;
-  --fg-3: #999999;
-  --fg-4: #888888;
-  --fg-5: #555555;
+  --fg: #fffdf7;
+  --fg-0: #fffdf7;
+  --fg-1: #efeaff;
+  --fg-2: #ded5ff;
+  --fg-3: #b7a8eb;
+  --fg-4: #a594e0;
+  --fg-5: #7d6bb8;
 
-  --line: #262626;
-  --line-soft: #1e1e1e;
-  --line-strong: #383838;
-  --line-heavy: #555555;
+  --line: #3d2c75;
+  --line-soft: #2c1e59;
+  --line-strong: #6f57bf;
+  --line-heavy: #00e5ff;
 
-  --seal: #7c72ff;
-  --seal-lift: #948bff;
-  --seal-deep: #6257ff;
-  --seal-wash: rgba(124, 114, 255, 0.14);
-  --seal-edge: rgba(124, 114, 255, 0.42);
-  --seal-text: #9b93ff;
+  --seal: #ff5cb0;
+  --seal-lift: #ff82c3;
+  --seal-deep: #d90b70;
+  --seal-wash: rgba(255, 92, 176, 0.18);
+  --seal-edge: #ff5cb0;
+  --seal-text: #ff7ec2;
 
-  --seal-solid: #6257ff;
-  --seal-solid-lift: #746aff;
+  --seal-solid: #d90b70;
+  --seal-solid-lift: #f01680;
   --seal-solid-text: #ffffff;
 
-  --color-arkiv: oklch(0.83 0.2 152);
-  --color-icp: oklch(0.75 0.17 274);
-  --color-evm: oklch(0.86 0.17 78);
-  --color-filecoin: oklch(0.84 0.135 208);
+  --color-arkiv: #4dff9d;
+  --color-icp: #c78dff;
+  --color-evm: #ffc43d;
+  --color-filecoin: #4de8ff;
 
-  --lift-1: 0 0 0 1px oklch(0.98 0.01 90 / 0.06),
-    0 8px 24px -12px oklch(0 0 0 / 0.6);
-  --lift-2: 0 0 0 1px oklch(0.98 0.01 90 / 0.08),
-    0 20px 48px -18px oklch(0 0 0 / 0.72);
-  --lift-3: 0 0 0 1px oklch(0.98 0.01 90 / 0.1),
-    0 48px 96px -28px oklch(0 0 0 / 0.86);
-
-  --grain-opacity: 0.075;
-  --plate-ink: oklch(0.98 0.01 90 / 0.55);
-  --plate-ink-faint: oklch(0.98 0.01 90 / 0.14);
+  --toy-ink: #070312;
+  --lift-1: 3px 3px 0px #070312;
+  --lift-2: 5px 5px 0px #070312;
+  --lift-3: 8px 8px 0px #070312;
 }

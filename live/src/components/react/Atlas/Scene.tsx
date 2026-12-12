@@ -146,29 +146,29 @@ function Void() {
     <group>
       <mesh raycast={NO_PICK}>
         <sphereGeometry args={[3.1, 64, 64]} />
-        <meshStandardMaterial color="#0a0b10" roughness={0.42} metalness={0.65} />
+        <meshStandardMaterial color="#1a0f3b" roughness={0.35} metalness={0.68} />
       </mesh>
 
       <mesh ref={inner} scale={1} raycast={NO_PICK}>
         <sphereGeometry args={[3.32, 48, 48]} />
         <meshBasicMaterial
-          color="#e8613a"
+          color="#ff2e93"
           transparent
-          opacity={0.13}
+          opacity={0.22}
           blending={THREE.AdditiveBlending}
           side={THREE.BackSide}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Equatorial rim — a machined edge, not a glow. */}
+      {/* Equatorial Y2K cyber rings — Hyper-Berry & Laser Cyan */}
       <mesh ref={rim} rotation={[Math.PI / 2, 0, 0]} raycast={NO_PICK}>
-        <torusGeometry args={[3.42, 0.022, 8, 160]} />
-        <meshBasicMaterial color="#ff8a5c" toneMapped={false} />
+        <torusGeometry args={[3.42, 0.028, 8, 160]} />
+        <meshBasicMaterial color="#00e5ff" toneMapped={false} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} raycast={NO_PICK}>
-        <torusGeometry args={[4.5, 0.008, 6, 160]} />
-        <meshBasicMaterial color="#e8613a" transparent opacity={0.32} toneMapped={false} />
+        <torusGeometry args={[4.5, 0.014, 6, 160]} />
+        <meshBasicMaterial color="#ffd400" transparent opacity={0.5} toneMapped={false} />
       </mesh>
     </group>
   )
@@ -770,17 +770,16 @@ export default function Scene({
         onSelect(null)
       }}
     >
-      <color attach="background" args={['#08090d']} />
+      <color attach="background" args={['#0e0920']} />
       {/* Fog starts well beyond the outer stations so it only softens the
           starfield, never the bodies. */}
-      <fog attach="fog" args={['#08090d', 120, 340]} />
+      <fog attach="fog" args={['#0e0920', 120, 340]} />
 
-      {/* Lighting: one key from above-left, one cool fill from below-right, and
-          an ember point at the core so bodies are rimmed by the archive itself. */}
-      <ambientLight intensity={0.85} />
-      <directionalLight position={[24, 34, 18]} intensity={2.1} color="#fff4e8" />
-      <directionalLight position={[-28, -14, -20]} intensity={0.75} color="#8fa8dc" />
-      <pointLight position={[0, 0, 0]} intensity={34} distance={46} decay={2} color="#ff8a5c" />
+      {/* Lighting: Y2K Cyber-Planetarium key, cool cyan fill, and hyper-berry core! */}
+      <ambientLight intensity={0.92} />
+      <directionalLight position={[24, 34, 18]} intensity={2.15} color="#fff7d6" />
+      <directionalLight position={[-28, -14, -20]} intensity={0.88} color="#00e5ff" />
+      <pointLight position={[0, 0, 0]} intensity={38} distance={50} decay={2} color="#ff2e93" />
 
       <Starfield count={quality === 'high' ? 900 : 380} />
       <Lanes radii={lanes} />

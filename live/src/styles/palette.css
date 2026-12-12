@@ -1,8 +1,6 @@
 /* ════════════════════════════════════════════════════════════════════════════
-   THE INDEX — command palette
-   Positioned high rather than centred: a reader's eye is already at the top of
-   the page when they reach for ⌘K, and a dialog that appears where they are
-   looking feels instant even at the same animation duration.
+   POCKET DEX — Y2K COMMAND PALETTE (⌘K)
+   Styled like a translucent Tamagotchi / Neopia Quick-Jump Finder!
    ════════════════════════════════════════════════════════════════════════════ */
 
 .palette-scrim {
@@ -12,11 +10,11 @@
   display: grid;
   align-items: start;
   justify-items: center;
-  padding: clamp(3rem, 8vh, 8rem) var(--spacing-gutter) var(--spacing-gutter);
-  background-color: color-mix(in oklab, var(--surface-sunk) 55%, transparent);
-  backdrop-filter: blur(8px) saturate(1.2);
-  -webkit-backdrop-filter: blur(8px) saturate(1.2);
-  animation: palette-scrim-in 260ms var(--ease-out-expo) both;
+  padding: clamp(3rem, 8vh, 7.5rem) var(--spacing-gutter) var(--spacing-gutter);
+  background-color: rgba(15, 9, 36, 0.62);
+  backdrop-filter: blur(8px) saturate(1.3);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
+  animation: palette-scrim-in 220ms var(--ease-out-expo) both;
 }
 
 @keyframes palette-scrim-in {
@@ -29,23 +27,23 @@
 }
 
 .palette {
-  width: min(42rem, 100%);
-  max-height: min(34rem, 76vh);
+  width: min(43rem, 100%);
+  max-height: min(35rem, 78vh);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   background-color: var(--surface-raised);
-  border: 1px solid var(--line-strong);
-  outline: 1px solid var(--line-soft);
-  outline-offset: 4px;
-  box-shadow: var(--lift-3); /* taste-skill-ignore: the palette is a real overlay */
-  animation: palette-in 380ms var(--ease-out-expo) both;
+  border: 3px solid var(--line-strong);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0px var(--toy-ink);
+  overflow: hidden;
+  animation: palette-in 300ms var(--ease-snap) both;
 }
 
 @keyframes palette-in {
   from {
     opacity: 0;
     translate: 0 -0.75rem;
-    scale: 0.985;
+    scale: 0.96;
   }
   to {
     opacity: 1;
@@ -54,19 +52,21 @@
   }
 }
 
-/* ── Field ────────────────────────────────────────────────────────────────── */
 .palette-field {
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  padding: 0.9rem 1.125rem;
+  padding: 0.95rem 1.25rem;
+  background: linear-gradient(90deg, rgba(255, 46, 147, 0.12), rgba(0, 216, 255, 0.12));
+  border-bottom: 2px solid var(--line-strong);
 }
 
 .palette-field input {
   flex: 1;
   min-width: 0;
+  font-family: var(--font-editorial);
   font-size: var(--text-subtitle);
-  letter-spacing: -0.018em;
+  font-weight: 600;
   color: var(--fg);
   padding: 0.15rem 0;
 }
@@ -80,17 +80,19 @@
 }
 
 .palette-kbd {
-  font-family: var(--font-ledger);
-  font-size: var(--text-nano);
-  letter-spacing: 0.06em;
-  color: var(--fg-4);
-  border: 1px solid var(--line);
-  padding: 0.16rem 0.34rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #171033;
+  background-color: var(--candy-yellow);
+  border: 2px solid #171033;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0px #171033;
+  padding: 0.2rem 0.45rem;
   line-height: 1;
   flex-shrink: 0;
 }
 
-/* ── Results ──────────────────────────────────────────────────────────────── */
 .palette-results {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -99,11 +101,11 @@
 }
 
 .palette-group {
-  padding: 0.9rem 1.125rem 0.45rem;
-  color: var(--fg-4);
+  padding: 0.85rem 1.25rem 0.4rem;
+  color: var(--seal-text);
   position: sticky;
   top: 0;
-  background-color: color-mix(in oklab, var(--surface-raised) 94%, transparent);
+  background-color: color-mix(in oklab, var(--surface-raised) 95%, transparent);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   z-index: 1;
@@ -116,22 +118,22 @@
   gap: 0.875rem;
   width: 100%;
   text-align: left;
-  padding: 0.6rem 1.125rem;
-  border-left: 2px solid transparent;
+  padding: 0.65rem 1.25rem;
+  border-left: 4px solid transparent;
   transition:
-    background-color 160ms linear,
-    border-color 160ms linear;
+    background-color 140ms linear,
+    border-color 140ms linear;
 }
 
 .palette-item[data-active='true'] {
-  background-color: color-mix(in oklab, var(--seal) 9%, transparent);
+  background-color: var(--seal-wash);
   border-left-color: var(--seal);
 }
 
 .palette-item-label {
-  font-size: var(--text-small);
-  font-weight: 500;
-  letter-spacing: -0.016em;
+  font-family: var(--font-editorial);
+  font-size: 1.02rem;
+  font-weight: 600;
   color: var(--fg);
   white-space: nowrap;
 }
@@ -147,8 +149,8 @@
 .palette-item-arrow {
   color: transparent;
   transition:
-    color 200ms ease,
-    translate 320ms var(--ease-out-expo);
+    color 180ms ease,
+    translate 240ms var(--ease-snap);
 }
 
 .palette-item[data-active='true'] .palette-item-arrow {
@@ -157,18 +159,19 @@
 }
 
 .palette-empty {
-  padding: 1.5rem 1.125rem;
+  padding: 1.5rem 1.25rem;
   font-size: var(--text-small);
   color: var(--fg-3);
 }
 
-/* ── Foot ─────────────────────────────────────────────────────────────────── */
 .palette-foot {
   display: flex;
   gap: 1.25rem;
-  padding: 0.7rem 1.125rem;
+  padding: 0.7rem 1.25rem;
+  border-top: 2px solid var(--line-soft);
+  background-color: var(--surface-sunk);
 }
 
 .palette-foot .label {
-  color: var(--fg-4);
+  color: var(--fg-3);
 }

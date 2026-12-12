@@ -1,32 +1,30 @@
 /* ════════════════════════════════════════════════════════════════════════════
-   HAVEN — MATERIAL
-   Acts, canvas stages, and the atlas HUD's panels.
-
-   Surfaces separate by tone, not by drawn edges or lifted shadows. A screen
-   is a light source, so nothing here pretends to be lit from a window: no
-   gradients, no glows, no simulated depth. Flat stock, void acts, and panels
-   that sit on the void by being a step lighter than it.
+   HAVEN — Y2K TOY SHELL MATERIAL
+   Acts with bold candy stitch borders, translucent cyber-plastic HUD panels,
+   and interactive WebGL stages.
    ════════════════════════════════════════════════════════════════════════════ */
 
 @layer components {
-  /* ══════════════════════════════════════════════════════════════════════════
-     ACTS
-     The page is divided into acts, each with its own tone. The act is the
-     unit of field-colour change; everything inside is relative to it.
-     ══════════════════════════════════════════════════════════════════════════ */
   .act {
     position: relative;
     background-color: var(--surface);
+    background-image: radial-gradient(var(--toy-dot) 1.35px, transparent 1.35px);
+    background-size: 20px 20px;
     color: var(--fg);
+    border-bottom: 3px solid var(--line-strong);
     isolation: isolate;
   }
 
+  .act-opening {
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem) clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  }
+
   .act-pad {
-    padding-block: clamp(5rem, 3rem + 8vw, 12rem);
+    padding-block: clamp(4rem, 2.5rem + 6vw, 8.5rem);
   }
 
   .act-pad-tall {
-    padding-block: clamp(7rem, 4rem + 12vw, 18rem);
+    padding-block: clamp(4.75rem, 3rem + 7vw, 10rem);
   }
 
   .act > .act-body {
@@ -34,17 +32,15 @@
     z-index: 1;
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     GLASS
-     The atlas HUD panels: instrument furniture floating over the stage.
-     Squared, tonal, never rounded, never lifted. In the void, elevation is
-     emission — so these simply read a step lighter than their ground.
-     ══════════════════════════════════════════════════════════════════════════ */
+  /* ── Translucent Atomic-Shell HUD Panels (Atlas & Overlays) ─────────────── */
   .glass {
     position: relative;
-    background-color: color-mix(in oklab, var(--surface-raised) 78%, transparent);
-    backdrop-filter: blur(14px) saturate(1.08);
-    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    background-color: color-mix(in oklab, var(--surface-raised) 88%, transparent);
+    border: 2px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: var(--lift-2);
+    backdrop-filter: blur(14px) saturate(1.25);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -54,11 +50,6 @@
     }
   }
 
-  /* ══════════════════════════════════════════════════════════════════════════
-     CANVAS STAGES
-     Every WebGL/2D surface sits in one of these: absolutely positioned, behind
-     content, never interactive unless explicitly enabled.
-     ══════════════════════════════════════════════════════════════════════════ */
   .stage {
     position: absolute;
     inset: 0;
@@ -78,21 +69,13 @@
     display: block;
   }
 
-  /* While a WebGL island is hydrating, hold the space with a plate of the same
-     tone so there is never a flash of empty background.
-
-     It must never be hit-testable. It covers the full stage and only fades to
-     transparent when ready — it is not removed — so without this it silently
-     swallows every pointer event bound for the canvas underneath: no picking,
-     no hover, no orbit drag. An invisible element that still takes the pointer
-     is the most expensive kind of decoration there is. */
   .stage-placeholder {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: var(--surface);
     opacity: 1;
-    transition: opacity 900ms var(--ease-out-expo);
+    transition: opacity 700ms var(--ease-out-expo);
   }
 
   .stage-placeholder[data-ready='true'] {

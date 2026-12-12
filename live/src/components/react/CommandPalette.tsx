@@ -13,7 +13,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
  */
 
 export interface PaletteEntry {
-  group: 'Surfaces' | 'Start' | 'Docs' | 'Verify' | 'Display'
+  group:
+    | 'Pages'
+    | 'Browser Apps'
+    | 'Mobile (Android)'
+    | 'Surfaces'
+    | 'Start'
+    | 'Docs'
+    | 'Verify'
+    | 'Display'
   label: string
   hint?: string
   href?: string
@@ -95,7 +103,16 @@ export default function CommandPalette({ entries }: Props) {
     // Preserve the authored grouping when nothing has been typed; rank purely by
     // match once the reader starts filtering.
     if (!query) {
-      const order: PaletteEntry['group'][] = ['Surfaces', 'Start', 'Docs', 'Verify', 'Display']
+      const order: PaletteEntry['group'][] = [
+        'Pages',
+        'Browser Apps',
+        'Mobile (Android)',
+        'Surfaces',
+        'Start',
+        'Docs',
+        'Verify',
+        'Display',
+      ]
       kept.sort((a, b) => order.indexOf(a.entry.group) - order.indexOf(b.entry.group))
     }
     return kept.map((row) => row.entry)
@@ -220,13 +237,13 @@ export default function CommandPalette({ entries }: Props) {
         onPointerDown={(event) => event.stopPropagation()}
       >
         <div className="palette-field">
-          <span className="label label-seal">Index</span>
+          <span className="label label-seal">★ Dex</span>
           <input
             ref={inputRef}
             type="text"
             value={query}
-            placeholder="Jump to a surface, an entry, or a contract…"
-            aria-label="Search the index"
+            placeholder="Search pages, HitClips players, Neopedia docs, or contracts…"
+            aria-label="Search the Pocket Dex"
             autoComplete="off"
             spellCheck={false}
             onChange={(event) => setQuery(event.target.value)}

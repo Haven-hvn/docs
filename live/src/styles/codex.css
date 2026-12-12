@@ -29,7 +29,12 @@
 
 .codex-index-inner {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem;
+  background-color: var(--surface-raised);
+  border: 2.5px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 1.15rem;
+  box-shadow: var(--lift-2);
 }
 
 .codex-index-home {
@@ -279,9 +284,10 @@
   font-size: 0.84em;
   letter-spacing: -0.01em;
   color: var(--fg);
-  border: 1px solid var(--line);
-  background-color: color-mix(in oklab, var(--surface-sunk) 45%, transparent);
-  padding: 0.1em 0.32em;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background-color: #fff3b8;
+  padding: 0.1em 0.38em;
   overflow-wrap: anywhere;
 }
 
@@ -289,11 +295,12 @@
   font-family: var(--font-ledger);
   font-size: 0.8125rem;
   line-height: 1.65;
-  color: #f4f4f5;
-  background-color: #141414;
-  border: 1px solid #262626;
-  border-radius: 8px;
-  padding: 1.15rem 1.35rem;
+  color: #fffdf7;
+  background-color: #150e2e;
+  border: 3px solid #171033;
+  border-radius: 16px;
+  box-shadow: var(--lift-2);
+  padding: 1.2rem 1.4rem;
   overflow-x: auto;
   tab-size: 2;
   margin-top: 1.5em;
@@ -372,9 +379,14 @@
 .codex-pager-link {
   display: grid;
   gap: 0.4rem;
-  padding: 1.1rem 1.25rem;
-  background-color: color-mix(in oklab, var(--surface-sunk) 40%, transparent);
-  transition: background-color 320ms var(--ease-out-expo);
+  padding: 1.15rem 1.3rem;
+  background-color: var(--surface-raised);
+  border: 2.5px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: var(--lift-1);
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease-snap);
 }
 
 .codex-pager-next {
@@ -383,7 +395,8 @@
 }
 
 .codex-pager-link:hover {
-  background-color: color-mix(in oklab, var(--seal) 4%, transparent);
+  background-color: #fff3b8;
+  transform: translate(-2px, -2px);
 }
 
 .codex-pager-title {

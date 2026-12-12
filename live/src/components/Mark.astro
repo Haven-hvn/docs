@@ -6,27 +6,40 @@ interface Props {
   animate?: boolean
 }
 
-const { size = 22, class: className = '' } = Astro.props
+const { size = 28, class: className = '' } = Astro.props
 ---
 
 <svg
   class:list={['mark', className]}
-  viewBox="0 0 24 24"
+  viewBox="0 0 36 36"
   width={size}
   height={size}
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.75"
-  stroke-linecap="round"
-  stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
 >
-  <rect x="4" y="8" width="16" height="12" rx="4" />
-  <line x1="8" y1="4" x2="8" y2="8" />
-  <line x1="16" y1="4" x2="16" y2="8" />
-  <circle cx="9.5" cy="14" r="1.5" />
-  <circle cx="14.5" cy="14" r="1.5" />
+  <circle cx="18" cy="3.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+  <path
+    d="M18 5.5C10.4 5.5 5 12.2 5 20.5C5 28.2 10.5 33.5 18 33.5C25.5 33.5 31 28.2 31 20.5C31 12.2 25.6 5.5 18 5.5Z"
+    fill="#ff2e93"
+    stroke="#171033"
+    stroke-width="2.2"
+  />
+  <path
+    d="M11 10.5C12.8 8.6 15.2 7.8 17.5 7.8"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2"
+    stroke-linecap="round"
+    opacity="0.8"
+  />
+  <rect x="9.5" y="12.5" width="17" height="12.5" rx="2.5" fill="#ffd400" stroke="#171033" stroke-width="1.8" />
+  <rect x="11.2" y="14.2" width="13.6" height="9.1" rx="1.2" fill="#c7e46b" stroke="#1e2f06" stroke-width="1.2" />
+  <rect class="pet-eye" x="13.6" y="16.6" width="2.3" height="2.3" fill="#1e2f06" />
+  <rect class="pet-eye" x="20.1" y="16.6" width="2.3" height="2.3" fill="#1e2f06" />
+  <rect x="15.8" y="20.1" width="4.4" height="1.5" fill="#1e2f06" />
+  <circle cx="13" cy="28.6" r="1.6" fill="#00e5ff" stroke="#171033" stroke-width="1.3" />
+  <circle cx="18" cy="29.6" r="1.6" fill="#ffd400" stroke="#171033" stroke-width="1.3" />
+  <circle cx="23" cy="28.6" r="1.6" fill="#70e000" stroke="#171033" stroke-width="1.3" />
 </svg>
 
 <style>
@@ -34,5 +47,28 @@ const { size = 22, class: className = '' } = Astro.props
     display: block;
     flex-shrink: 0;
     overflow: visible;
+    filter: drop-shadow(2px 2px 0px rgba(7, 3, 18, 0.75));
+  }
+
+  .pet-eye {
+    transform-origin: center 17.7px;
+    animation: pet-blink 4.2s infinite;
+  }
+
+  @keyframes pet-blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+    95% {
+      transform: scaleY(0.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pet-eye {
+      animation: none;
+    }
   }
 </style>
