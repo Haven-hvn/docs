@@ -12,7 +12,7 @@ OpenFileBot is designed so that storage providers, indexers, and network operato
 | Layer | How it is protected |
 | --- | --- |
 | **Chat messages** | Requests and replies travel over **XMTP**, providing end-to-end encrypted messaging tied to EVM wallet identities. |
-| **Stored files** | Gated media is encrypted before upload using **Filecoin Encryption Envelope (FRC-0120)** — chunked `AES-256-GCM` (256 KiB chunks) with a fresh per-file key wrapped under DFINITY ICP VetKD Identity-Based Encryption (IBE). Only ciphertext reaches Filecoin. |
+| **Stored files** | Gated media is encrypted before upload using **Filecoin Encryption Envelope (FRC-0120)** — Scheme 2 chunked `AES-256-GCM` STREAM (Haven-default 260,080-byte chunks; FRC-0120 permits a chunk-size range) with a fresh per-file CEK wrapped by A256KW (alg `-5`) under a DFINITY ICP VetKD-derived key-encryption key. Only ciphertext reaches Filecoin. Decoders additionally accept Scheme 1, Tag 16 `COSE_Encrypt0`, and ECDH-ES + A256KW (X25519) envelopes for interoperability, with strict CBOR validation. |
 | **Decryption keys** | Keys are never stored at rest on a server. Canister `3gzy3-kaaaa-aaaan-q6y6q-cai` derives key shares on demand via VetKD and encrypts the response to an ephemeral `transportPublicKey` generated in your browser or app memory. |
 | **Access checks** | Proving you belong to a DataDAO requires signing a gasless EIP-712 message (`GateRequestV3`). There are no accounts, emails, passwords, or session cookies to leak. |
 | **Playback** | Ciphertext from Filecoin and the derived key from ICP meet only inside your local browser tab or mobile device. No telemetry reports what you opened or watched. |

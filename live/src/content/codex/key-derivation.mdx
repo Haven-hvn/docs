@@ -12,20 +12,28 @@ OpenFileBot solves this with **DFINITY ICP VetKD** (Verifiably Encrypted Thresho
 ## How sealing and unlocking work
 
 1. **Sealing without a secret server:** When OpenFileBot or the publisher CLI encrypts a file for a DataDAO, it fetches the canister's public verification key (`getVetKDPublicKeyV3`). Using Identity-Based Encryption (`@icp-sdk/vetkeys`), anyone can *encrypt* to a specific gate identity (`chain + token + threshold + epoch`) using only public information — without ever holding the decryption key.
-2. **Chunked streaming encryption (FRC-0120):** Each file gets a fresh 32-byte Content Encryption Key (CEK) that encrypts the payload in 256 KiB `AES-256-GCM` chunks (`COSE_Encrypt` Tag 96). That per-file CEK is wrapped inside the envelope header under the VetKD key.
+2. **Chunked streaming encryption (FRC-0120):** Each file gets a fresh 32-byte Content Encryption Key (CEK) that encrypts the payload in Haven-default 260,080-byte `AES-256-GCM` STREAM chunks (Scheme 2, COSE alg `-65793`; FRC-0120 permits a chunk-size range, and Haven aligns this default to its retrieval layer). The envelope is `COSE_Encrypt` Tag 96. The per-file CEK is wrapped inside the envelope header with A256KW (recipient alg `-5`) under the VetKD-derived key-encryption key (KEK) — i.e. key management is composed at the wrapped-CEK boundary, and the VetKD key itself does not directly encrypt file bytes.
 3. **Threshold derivation on demand:** When an eligible holder wants to open the file, ICP subnet nodes collaborate to compute encrypted key shares for that exact gate identity. No single ICP node — and not even the canister itself — ever sees the assembled key in plaintext.
 4. **Transport-encrypted delivery:** The derived key is encrypted directly to the user's ephemeral `transportPublicKey` and unwrapped only inside their local browser tab or app.
 
-## V1 vs. V3 key derivation
+## Implemented FRC-0120 (FEE) profile
 
-OpenFileBot supports backwards-compatible V1 archives and defaults to V3 for all new DataDAO releases:
+All Haven ciphertext uses the Filecoin Encryption Envelope (FEE) wire format `COSE envelope (CBOR, Tag 96 or 16) || detached ciphertext`:
 
-| Feature | V1 (`accessol_v1`) | V3 (`accessol_v3` — default) |
-| --- | --- | --- |
-| **Derivation input** | `SHA-256("accessol:" + chain + ":" + token + ":" + threshold + ":" + cid)` | `SHA-256("accessol_v3:" + chain + ":" + token + ":" + threshold + ":" + effectiveEpoch)` |
-| **Key scope** | One key per individual CID | One key per `(chain, token, threshold, epoch)` |
-| **RPC balance check** | Once per CID | Once per 30-day epoch, then cached |
-| **Batch unlock** | Up to 20 separate derivations | One derivation unlocks the whole DataDAO library |
+- **Encoder:** Scheme 2 — chunked `AES-256-GCM` with the STREAM construction (COSE alg `-65793`), `COSE_Encrypt` Tag 96, with an A256KW (alg `-5`) recipient wrapping a fresh per-file 32-byte CEK. This supports full, streaming, and O(chunk_size) byte-range decryption.
+- **Decoder (interoperability):** also accepts Scheme 1 (alg `3`, single-shot `AES-256-GCM`, for `filecoin-encryption-envelope` TS interop), both Tag 96 (`COSE_Encrypt`) and Tag 16 (`COSE_Encrypt0`), and ECDH-ES + A256KW recipients (alg `-31`) over X25519 (for `go-fee` interop).
+- **Validation:** strict RFC 8949 / FRC-0120 CBOR — definite-length items only, shortest-form encodings, no floats, no trailing bytes, and no duplicate keys within or across header buckets. Invalid envelopes are rejected rather than partially parsed.
+
+## V1 vs. V3 vs. V4 key derivation
+
+OpenFileBot supports backwards-compatible V1 archives, defaults to V3 for new DataDAO releases, and supports V4 for market-cap drip gates. All three V1/V3/V4 modes share the identical FEE wire format; they differ only in KEK derivation and gate metadata:
+
+| Feature | V1 (`accessol_v1`) | V3 (`accessol_v3` — default) | V4 (`accessol_v4`) |
+| --- | --- | --- | --- |
+| **Derivation input** | `SHA-256("accessol:" + chain + ":" + token + ":" + threshold + ":" + cid)` | `SHA-256("accessol_v3:" + chain + ":" + token + ":" + threshold + ":" + effectiveEpoch)` | Bound to `(chain, token, threshold, epoch, marketCapTarget)` under context `accessol_v4` |
+| **Key scope** | One key per individual CID; gate carries no `epoch` | One key per `(chain, token, threshold, epoch)` | One key per market-cap stage/target within an epoch |
+| **RPC balance check** | Once per CID | Once per 30-day epoch, then cached | Per-epoch check plus verified market-cap target (fail-closed when unverifiable) |
+| **Batch unlock** | Up to 20 separate derivations | One derivation unlocks the whole DataDAO library | Stages unlock as verified market capitalisation reaches each `marketCapTarget` |
 
 ## Why every parameter is bound into the hash
 
@@ -41,3 +49,4 @@ Every segment is cryptographically enforced:
 - **`token`** binds the key to the exact `0x…` contract address.
 - **`threshold`** ensures holding `1` token cannot derive a key meant for `1,000`-token holders.
 - **`effectiveEpoch`** (`floor(unix_timestamp / 2_592_000)`) rotates keys every 30 days so former holders cannot derive keys for new epochs. Future epochs are rejected with `#InvalidEpoch`.
+- **`marketCapTarget`** (V4 only) binds the derived key to a specific drip stage, so a later stage's key cannot be derived before its verified market-cap target is reached.

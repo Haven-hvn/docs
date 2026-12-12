@@ -38,4 +38,4 @@ Not every file needs a token gate:
 
 - **Public shareable links** allow anyone with the link to open and play the file immediately in the browser desktop.
 - **Signature-only gates (`threshold = 0`)** require a valid wallet signature without requiring a paid token balance.
-- **DataDAO gates (`threshold > 0`)** restrict decryption strictly to verified token or NFT holders — and even support staged market-cap drops ("drips") that unlock automatically as a community token grows.
+- **DataDAO gates (`threshold > 0`)** restrict decryption strictly to verified token or NFT holders — and even support staged market-cap drops ("drips") that unlock automatically as a community token grows. Drip gates use gate mode 4: the VetKD key is bound to `(chain, token, threshold, epoch, marketCapTarget)` under context `accessol_v4`, so each stage's key only becomes derivable once its verified market-cap target is reached (fail-closed if the target cannot be verified).

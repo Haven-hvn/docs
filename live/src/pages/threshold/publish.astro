@@ -191,7 +191,7 @@ const mainnet = ledger.mainnet
             <div>
               <h3 class="path-step-title">Encrypt locally &amp; pin to Filecoin</h3>
               <p class="path-step-body">
-                Files are sealed in 256 KiB AES-256-GCM chunks under DFINITY ICP (VetKD) and pinned to Filecoin Warm Storage with continuous PDP possession proofs.
+                Files are sealed in 260,080-byte AES-256-GCM STREAM chunks (Filecoin Encryption Envelope, FRC-0120 Scheme 2) under a DFINITY ICP VetKD-derived key and pinned to Filecoin Warm Storage with continuous PDP possession proofs.
               </p>
               <dl class="path-facts">
                 <div>
